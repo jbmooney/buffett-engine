@@ -110,7 +110,7 @@ DEI_SHARES = "EntityCommonStockSharesOutstanding"
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "20-F", "40-F"}
 
 
-def _annual_series(units: dict, flow: bool, unit_pref=("USD", "shares", "USD/shares")) -> pd.Series:
+def _annual_series(units: dict, flow: bool, unit_pref=("USD", "shares", "USD/shares"), as_of: str | None = None) -> pd.Series:
     unit = next((u for u in unit_pref if u in units), None)
     if unit is None:
         return pd.Series(dtype=float)
@@ -118,6 +118,8 @@ def _annual_series(units: dict, flow: bool, unit_pref=("USD", "shares", "USD/sha
     for f in units[unit]:
         if f.get("form") not in ANNUAL_FORMS:
             continue
+        if as_of and f.get("filed", "") > as_of:
+            continue  # point-in-time: only what had been filed by then
         end = f.get("end")
         if flow:
             if "start" not in f:
@@ -136,13 +138,13 @@ def _annual_series(units: dict, flow: bool, unit_pref=("USD", "shares", "USD/sha
     return s.astype(float)
 
 
-def _merge_tags(gaap: dict, tags: list[str], flow: bool) -> tuple[pd.Series, set[str]]:
+def _merge_tags(gaap: dict, tags: list[str], flow: bool, as_of: str | None = None) -> tuple[pd.Series, set[str]]:
     merged = pd.Series(dtype=float)
     used: set[str] = set()
     for tag in tags:
         if tag not in gaap:
             continue
-        s = _annual_series(gaap[tag]["units"], flow)
+        s = _annual_series(gaap[tag]["units"], flow, as_of=as_of)
         if s.empty:
             continue
         new = s.index.difference(merged.index)
@@ -157,17 +159,18 @@ def fiscal_year(end: pd.Timestamp) -> int:
     return end.year - 1 if end.month <= 2 else end.year
 
 
-def annual_panel(facts: dict, sub_industry: str = "") -> tuple[pd.DataFrame, dict]:
+def annual_panel(facts: dict, sub_industry: str = "", as_of: str | None = None) -> tuple[pd.DataFrame, dict]:
+    """as_of (YYYY-MM-DD) keeps only facts filed by that date, for point-in-time backtests."""
     """Return (panel indexed by fiscal year, tag-usage map)."""
     gaap = facts.get("facts", {}).get("us-gaap", {})
     series, usage = {}, {}
     for name, tags in FLOW_TAGS.items():
-        series[name], usage[name] = _merge_tags(gaap, tags, flow=True)
+        series[name], usage[name] = _merge_tags(gaap, tags, flow=True, as_of=as_of)
     for name, tags in INSTANT_TAGS.items():
-        series[name], usage[name] = _merge_tags(gaap, tags, flow=False)
+        series[name], usage[name] = _merge_tags(gaap, tags, flow=False, as_of=as_of)
     dei = facts.get("facts", {}).get("dei", {})
     if DEI_SHARES in dei:
-        series["dei_shares"] = _annual_series(dei[DEI_SHARES]["units"], flow=False)
+        series["dei_shares"] = _annual_series(dei[DEI_SHARES]["units"], flow=False, as_of=as_of)
 
     # Fiscal-year ends are defined by annual net income (fallback: revenue).
     anchor = series["net_income"] if not series["net_income"].empty else series["revenue"]
