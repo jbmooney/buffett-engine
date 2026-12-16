@@ -55,4 +55,4 @@ And a **mid-cycle value**: owner earnings = median owner-earnings margin × rece
 * **Mid-cycle valuation helped in 3 of 4 periods** (it dropped LyondellBasell, Robert Half and NVR at peak
   earnings), but with 1–4 names per period that is anecdote, not evidence.
 * Bottom line: with free data since 2009, no version of the cheap-quality rule shows a reliable edge over the
-  index. Mid-cycle valuation is kept as the better default for cyclicals; trap flags are reported, not used.
+  index. Mid-cycle valuation looks like the better default for cyclicals but is not yet switched on in Phase 2; trap flags are reported, not used.
