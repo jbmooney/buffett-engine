@@ -1,0 +1,42 @@
+{
+ "symbol": "VRTX",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells cystic fibrosis medicines that treat most CF patients, plus newer gene-editing and pain therapies. Revenue is concentrated in the CF franchise. Profits are reinvested in R&D and acquisitions.",
+ "circle_of_competence": "complex",
+ "complexity_flags": [
+  "Drug pipeline and regulatory risk",
+  "Patent expiries"
+ ],
+ "moat_sources": [
+  {
+   "kind": "intangible_assets",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Patent exclusivity on CF medicines",
+     "quote": "Patents provide a period of exclusivity that can make it more difficult for competitors to market and use our technology."
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Discloses impairment on an acquired program",
+   "quote": "we performed an interim impairment test on the fair value of our VX-264"
+  }
+ ],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Acquisitions (Semma, Alpine) grew goodwill ~20x; buyback timing +0.11.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Pharma pricing power; CapEx/NI ~10%.",
+ "accounting_red_flags": [
+  "Goodwill up ~20x",
+  "Stock comp ~17% of net income",
+  "Acquired IPR&D charges"
+ ],
+ "biggest_risk": "Concentration in one disease franchise",
+ "overall_score": 7
+}

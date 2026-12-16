@@ -1,0 +1,34 @@
+{
+ "symbol": "MA",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Runs the second-largest card network, earning fees on volume and switched transactions. Issuers carry credit risk. Services (data, fraud, loyalty) are a growing share.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [
+  "Regulation of interchange and local networks"
+ ],
+ "moat_sources": [
+  {
+   "kind": "network_effects",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Network links issuers and acquirers globally",
+     "quote": "permitting account holders to use our products at hundreds of millions of acceptance locations"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Returns almost all free cash flow; timing slightly negative (\u22120.04).",
+ "inflation_resilience": "high",
+ "inflation_notes": "Revenue tied to nominal spend.",
+ "accounting_red_flags": [
+  "Goodwill up ~4x from services acquisitions"
+ ],
+ "biggest_risk": "Governments promoting domestic switching networks",
+ "overall_score": 9
+}

@@ -1,0 +1,52 @@
+{
+ "symbol": "NVDA",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Designs GPUs, networking and full data-center AI systems, plus the CUDA software stack developers build on. Most revenue now comes from cloud and AI customers buying data-center platforms. Manufacturing is outsourced to foundries.",
+ "circle_of_competence": "complex",
+ "complexity_flags": [
+  "Rapid technological change",
+  "Very high customer concentration in hyperscalers",
+  "Export controls; foreclosed from China data center"
+ ],
+ "moat_sources": [
+  {
+   "kind": "network_effects",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Developer ecosystem raises platform value",
+     "quote": "The large and growing number of developers and installed base across our platforms strengthens our ecosystem and increases the value of our platform for our customers."
+    }
+   ]
+  },
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "CUDA is the foundation software runs on",
+     "quote": "the foundational NVIDIA CUDA development platform that runs on all NVIDIA GPUs"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Admits China foreclosure strengthened rivals",
+   "quote": "our effective foreclosure from the China market helped our competitors build larger developer and customer ecosystems to challenge us worldwide"
+  }
+ ],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Buybacks concentrated in years when the stock was rich vs value (timing \u22120.25).",
+ "inflation_resilience": "high",
+ "inflation_notes": "Fabless; CapEx/NI ~15%.",
+ "accounting_red_flags": [
+  "Stock comp ~14% of net income",
+  "Goodwill up >30x (small base)"
+ ],
+ "biggest_risk": "Custom AI chips from its own largest customers",
+ "overall_score": 7
+}

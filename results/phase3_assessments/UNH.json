@@ -1,0 +1,35 @@
+{
+ "symbol": "UNH",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Largest US health insurer (UnitedHealthcare) plus Optum health services, pharmacy benefits and data. Profits depend on medical cost trends and government Medicare Advantage rates.",
+ "circle_of_competence": "complex",
+ "complexity_flags": [
+  "Government reimbursement and regulatory risk",
+  "Medical cost trend volatility"
+ ],
+ "moat_sources": [
+  {
+   "kind": "cost_advantages",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Scale in networks and data",
+     "quote": "adequacy of health care professional networks"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "eroding",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Heavy M&A through Optum; debt/NI 2.7x.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "Can reprice premiums annually, with a lag.",
+ "accounting_red_flags": [
+  "Goodwill ~2.3x"
+ ],
+ "biggest_risk": "Medicare Advantage rate cuts and DOJ scrutiny",
+ "overall_score": 5
+}

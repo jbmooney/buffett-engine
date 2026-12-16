@@ -1,0 +1,45 @@
+{
+ "symbol": "TXN",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Makes analog and embedded-processing chips sold to tens of thousands of industrial and auto customers. Owns its fabs, now heavily investing in 300mm capacity. Products have long lifecycles.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "cost_advantages",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Manufacturing scale is one of four stated advantages",
+     "quote": "a strong foundation of manufacturing and technology"
+    }
+   ]
+  },
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Customers reuse software across generations",
+     "quote": "many customers prefer to reuse software from one product generation to the next"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Discloses goodwill impairment and factory closures plainly",
+   "quote": "Restructuring charges/other was $117 million"
+  }
+ ],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Explicit free-cash-flow-per-share strategy; buyback timing neutral.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "Big 300mm capex cycle raised CapEx/NI to 26% median (fails <25% ideal).",
+ "accounting_red_flags": [],
+ "biggest_risk": "Capacity build arriving into weak demand; China competition",
+ "overall_score": 7
+}

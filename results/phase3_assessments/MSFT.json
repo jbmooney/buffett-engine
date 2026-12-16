@@ -1,0 +1,49 @@
+{
+ "symbol": "MSFT",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells cloud infrastructure (Azure), Microsoft 365, Windows, LinkedIn, gaming and AI services, mostly to enterprises on subscription. Huge installed base. Heavy AI data-center investment.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "AI capex scale"
+ ],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Installed base drives M365 growth",
+     "quote": "continued installed base growth and average revenue per user expansion"
+    }
+   ]
+  },
+  {
+   "kind": "network_effects",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "XBOX/developer ecosystems",
+     "quote": "The gamer remains at the heart of the XBOX ecosystem."
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Discloses XBOX impairment",
+   "quote": "impairment and other related expenses in our XBOX business"
+  }
+ ],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Activision and AI capex; buybacks neutral.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "CapEx/NI rose to 37% median; fails <25% ideal.",
+ "accounting_red_flags": [
+  "Goodwill ~2.4x (Activision)"
+ ],
+ "biggest_risk": "AI data-center spend outrunning returns",
+ "overall_score": 9
+}

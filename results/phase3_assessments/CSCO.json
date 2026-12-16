@@ -1,0 +1,38 @@
+{
+ "symbol": "CSCO",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells networking, security, collaboration and observability products, increasingly as subscriptions. Large enterprise and service-provider customer base. Grows partly through acquisitions such as Splunk.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Installed base with embedded software subscriptions",
+     "quote": "includes hardware with embedded software, along with a Unified Networking Experience (UNX) software subscription"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "eroding",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Admits low barriers to entry",
+   "quote": "Barriers to entry are relatively low"
+  }
+ ],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Splunk acquisition doubled goodwill; buybacks neutral.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "Hardware with software attach.",
+ "accounting_red_flags": [
+  "Goodwill ~2x",
+  "Stock comp ~18% of net income"
+ ],
+ "biggest_risk": "Share loss to Arista and white-box in data centers",
+ "overall_score": 5
+}

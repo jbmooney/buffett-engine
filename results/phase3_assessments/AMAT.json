@@ -1,0 +1,43 @@
+{
+ "symbol": "AMAT",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "The broadest maker of chip-manufacturing equipment (deposition, etch, inspection, implant). Its AGS service unit sells spares and service to a large installed base. Demand tracks foundry, logic and memory capex.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "Cyclical",
+  "Export controls"
+ ],
+ "moat_sources": [
+  {
+   "kind": "cost_advantages",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Scale and breadth across process steps",
+     "quote": "to optimize the performance of our large, global installed base of semiconductor and other equipment"
+    }
+   ]
+  },
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Service and subscriptions on installed base",
+     "quote": "AGS\u2019s transactional and subscription service products, spares and factory automation software are purchased by customers"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Consistent buybacks, slight tilt to cheaper years (+0.05).",
+ "inflation_resilience": "high",
+ "inflation_notes": "CapEx/NI ~16%.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Highly competitive, rapid technological change per its own filing",
+ "overall_score": 7
+}

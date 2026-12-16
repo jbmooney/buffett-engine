@@ -1,0 +1,39 @@
+{
+ "symbol": "ADBE",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells Creative Cloud, Document Cloud (Acrobat) and marketing software by subscription. Revenue is mostly recurring. Now adding generative AI (Firefly) into its apps.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "AI disruption of creative tools"
+ ],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Workflow integration across apps",
+     "quote": "without the friction of switching between workflows and platforms"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "eroding",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Filing itself admits low barriers",
+   "quote": "limited barriers to entry, short product lifecycles, customer price sensitivity"
+  }
+ ],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Buyback timing strongly positive (+0.24): bought most when shares were cheap vs value.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Software; CapEx/NI ~9%.",
+ "accounting_red_flags": [
+  "Stock comp ~27% of net income"
+ ],
+ "biggest_risk": "AI-native tools commoditizing creative software",
+ "overall_score": 6
+}

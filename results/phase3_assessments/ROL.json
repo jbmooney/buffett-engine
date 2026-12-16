@@ -1,0 +1,37 @@
+{
+ "symbol": "ROL",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Largest pest-control company (Orkin and others), serving homes and businesses on recurring contracts. Grows via route density and many small acquisitions. About 75% of business is recurring.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "cost_advantages",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Route density and proprietary routing tech",
+     "quote": "proprietary routing and scheduling technologies to increase our competitive advantage"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Admits low barriers",
+   "quote": "We operate in a highly competitive environment with fragmented markets and low barriers to entry."
+  }
+ ],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Many tuck-in acquisitions (22 in 2025); low debt.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Recurring service with annual price increases; CapEx/NI ~9%.",
+ "accounting_red_flags": [
+  "Goodwill up ~4x from acquisitions"
+ ],
+ "biggest_risk": "Labor cost inflation",
+ "overall_score": 6
+}

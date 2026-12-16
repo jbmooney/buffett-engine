@@ -1,0 +1,42 @@
+{
+ "symbol": "V",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Runs the largest card payment network, earning fees on payment volume and transactions processed. Banks issue the cards and carry the credit risk. Value-added services (fraud, data, acceptance) are a growing share.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [
+  "Litigation and regulatory interchange risk"
+ ],
+ "moat_sources": [
+  {
+   "kind": "network_effects",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Two-sided network of issuers and sellers",
+     "quote": "driving ecosystem growth and adoption"
+    }
+   ]
+  },
+  {
+   "kind": "intangible_assets",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Brand and proprietary technology",
+     "quote": "to protect our proprietary technology"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Returns nearly all earnings; $20.5B of buybacks in fiscal 2026; timing neutral.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Revenue is a share of nominal spending, so it rises with inflation; CapEx/NI ~7%.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Real-time account-to-account payments and government-run domestic networks",
+ "overall_score": 9
+}

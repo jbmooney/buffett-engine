@@ -1,0 +1,45 @@
+{
+ "symbol": "IDXX",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells diagnostic instruments, consumable tests, reference lab services and software to veterinarians. Instruments create recurring consumable sales. Market leader in companion-animal diagnostics.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Razor/blade consumables on installed base",
+     "quote": "Sales of consumables to customers who use our chemistry analyzers provide the majority of our instrument consumables revenues"
+    }
+   ]
+  },
+  {
+   "kind": "intangible_assets",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Data from practice-management installed base",
+     "quote": "Our large practice management systems installed base provides access to veterinary channel transaction activity"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Discloses declining clinic visits",
+   "quote": "U.S. same-store clinical visits at veterinary practices declined approximately 2% in 2025"
+  }
+ ],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Steady buybacks (1\u20132% of shares a year), timing +0.09.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Pricing power; CapEx/NI ~20%.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Falling vet visit volumes",
+ "overall_score": 8
+}

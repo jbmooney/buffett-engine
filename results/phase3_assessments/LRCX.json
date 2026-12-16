@@ -1,0 +1,43 @@
+{
+ "symbol": "LRCX",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells etch, deposition and clean equipment used to build memory and logic chips. A large installed base feeds a spares, upgrades and service business. Revenue swings with memory capex.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "Heavy memory-customer exposure",
+  "Export controls"
+ ],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Upgrades and services extend the life of the installed fleet",
+     "quote": "Many of the technical advances that we introduce in our newest products are also available as upgrades"
+    }
+   ]
+  },
+  {
+   "kind": "intangible_assets",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Differentiation from cycles of learning on installed base",
+     "quote": "our ability to effectively leverage cycles of learning from our broad installed base"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Returns most free cash flow; buyback timing neutral (+0.01).",
+ "inflation_resilience": "high",
+ "inflation_notes": "CapEx/NI ~11%.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Memory capex collapse; competition from Applied Materials and Tokyo Electron",
+ "overall_score": 7
+}

@@ -1,0 +1,30 @@
+{
+ "symbol": "GRMN",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Designs and makes GPS-enabled devices for fitness, outdoor, marine, aviation and auto. It owns much of its manufacturing. Sells through retail and OEM channels.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "intangible_assets",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Brand and proprietary tech in niche categories",
+     "quote": "Garmin\u2019s success and ability to compete is dependent, in part, on its proprietary technology."
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "No debt, steady dividends, small tuck-ins; buyback timing +0.10.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "Consumer hardware with some pricing power in niches.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Smartwatch competition from Apple and others",
+ "overall_score": 6
+}

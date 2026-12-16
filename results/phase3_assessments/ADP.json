@@ -1,0 +1,42 @@
+{
+ "symbol": "ADP",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Largest payroll and HR outsourcing provider; also runs a PEO. Earns fees plus interest on client funds. Clients stay about 13 years on average.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [
+  "Client-fund interest income is rate-sensitive"
+ ],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "13-year average client life",
+     "quote": "our client retention is estimated at approximately 13 years in Employer Services"
+    }
+   ]
+  },
+  {
+   "kind": "cost_advantages",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Scale",
+     "quote": "we are one of the largest providers of HCM solutions in the world"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Disciplined buybacks and dividends, timing +0.07.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Fees rise with wages.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Cloud HCM competitors (Workday, Rippling)",
+ "overall_score": 8
+}

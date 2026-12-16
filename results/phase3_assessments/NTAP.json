@@ -1,0 +1,32 @@
+{
+ "symbol": "NTAP",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells enterprise storage systems and ONTAP software, on-premises and natively inside AWS, Azure and Google Cloud. Mix is shifting to all-flash and subscriptions. Mature market.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Native integration with hyperscalers",
+     "quote": "the only provider of enterprise-grade storage services natively embedded in the world\u2019s largest public cloud providers"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Large buybacks funded partly by debt; negative-equity years.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "Hardware-heavy.",
+ "accounting_red_flags": [
+  "Stock comp ~29% of net income"
+ ],
+ "biggest_risk": "Intense competition in storage per its own filing",
+ "overall_score": 5
+}

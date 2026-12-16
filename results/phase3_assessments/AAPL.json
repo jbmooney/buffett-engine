@@ -1,0 +1,43 @@
+{
+ "symbol": "AAPL",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells iPhones, Macs, iPads and wearables, and earns a growing high-margin services stream from the App Store, iCloud, payments and subscriptions on its installed base. Manufacturing is outsourced. iPhone is about half of revenue.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [
+  "China supply chain and sales exposure",
+  "App Store regulatory risk"
+ ],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Services run on a huge installed base",
+     "quote": "subscription-based services, including Apple Arcade"
+    }
+   ]
+  },
+  {
+   "kind": "intangible_assets",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Brand pricing power despite aggressive rival pricing",
+     "quote": "Many of the Company\u2019s competitors seek to compete primarily through aggressive pricing and very low cost structures"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "$85.8B of buybacks in 2026 while the stock traded ~90% above owner-earnings value; timing \u22120.06.",
+ "inflation_resilience": "high",
+ "inflation_notes": "CapEx/NI ~12%; strong pricing.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Regulatory attack on App Store fees and default-search payments",
+ "overall_score": 8
+}

@@ -1,0 +1,32 @@
+{
+ "symbol": "TER",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells automated test equipment for semiconductors plus collaborative robots (Universal Robots). Semi test is most profits. Top five customers were 44% of revenue in 2025.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "Customer concentration"
+ ],
+ "moat_sources": [
+  {
+   "kind": "intangible_assets",
+   "strength": "weak",
+   "evidence": [
+    {
+     "claim": "Proprietary test tech",
+     "quote": "Our proprietary SmartPin \u2122 technology enables high efficiency multi-site testing"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Robotics acquisitions have underperformed; buybacks neutral.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "CapEx/NI ~32%.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Customer concentration (44% from top five)",
+ "overall_score": 5
+}

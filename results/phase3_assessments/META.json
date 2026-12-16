@@ -1,0 +1,35 @@
+{
+ "symbol": "META",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells advertising across Facebook, Instagram, WhatsApp and Messenger to billions of users. Spends heavily on AI data centers and on Reality Labs, which loses money.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "Massive AI capex",
+  "Regulatory and privacy risk"
+ ],
+ "moat_sources": [
+  {
+   "kind": "network_effects",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Competes for users, advertisers and developers on a shared platform",
+     "quote": "We compete to attract, engage, and retain people who use our products"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Buybacks timed well (+0.13) but Reality Labs and AI capex are very large bets.",
+ "inflation_resilience": "medium",
+ "inflation_notes": "CapEx/NI ~61%: fails the capital-light test.",
+ "accounting_red_flags": [
+  "Stock comp ~27% of net income"
+ ],
+ "biggest_risk": "AI capex not earning its cost of capital",
+ "overall_score": 7
+}

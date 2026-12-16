@@ -1,0 +1,45 @@
+{
+ "symbol": "JKHY",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Provides core banking, payments and digital software to US community banks and credit unions. Most revenue is recurring support, processing and cloud hosting. Clients rarely switch cores.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Support contracts auto-renew; core systems are deeply embedded",
+     "quote": "Most support contracts automatically renew unless the client or Jack Henry gives notice of termination"
+    }
+   ]
+  },
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Reports excellent retention",
+     "quote": "contributes to our excellent retention rates"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Breaks out deconversion revenue separately so growth isn't flattered",
+   "quote": "Reducing total revenue for deconversion revenue"
+  }
+ ],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Low debt, small tuck-ins, buyback timing +0.13.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Software and processing; CapEx/NI ~13%.",
+ "accounting_red_flags": [],
+ "biggest_risk": "Bank consolidation shrinking the client base",
+ "overall_score": 8
+}

@@ -1,0 +1,42 @@
+{
+ "symbol": "MTD",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Makes precision weighing and analytical instruments for labs, industry and food retail. About a quarter of sales is service on the world's largest installed base of weighing instruments. Premium pricing.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "strong",
+   "evidence": [
+    {
+     "claim": "Largest installed base with service attached",
+     "quote": "We estimate that we have the largest installed base of weighing instruments in the world."
+    }
+   ]
+  },
+  {
+   "kind": "intangible_assets",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Brand and global service network",
+     "quote": "our global brand and reputation"
+    }
+   ]
+  }
+ ],
+ "moat_width": "wide",
+ "moat_trend": "stable",
+ "management_candor": "mixed",
+ "candor_evidence": [],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Buys back ~all free cash flow regardless of price (timing \u22120.01); leveraged.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Consistent price increases.",
+ "accounting_red_flags": [
+  "Negative/low equity from buybacks"
+ ],
+ "biggest_risk": "Lab and pharma spending slowdowns",
+ "overall_score": 8
+}

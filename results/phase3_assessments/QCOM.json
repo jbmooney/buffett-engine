@@ -1,0 +1,40 @@
+{
+ "symbol": "QCOM",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Sells Snapdragon chips for phones, PCs and cars (QCT) and licenses its cellular patents to nearly all handset makers (QTL). Licensing is high-margin. Apple is replacing Qualcomm modems with its own.",
+ "circle_of_competence": "understandable",
+ "complexity_flags": [
+  "Patent licensing litigation",
+  "Customer in-sourcing"
+ ],
+ "moat_sources": [
+  {
+   "kind": "intangible_assets",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Cellular standards patents licensed to device makers",
+     "quote": "Our licensees manufacture wireless cellular products"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "eroding",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Flags in-house chips by largest customers",
+   "quote": "products internally developed by our customers, including some of our largest customers"
+  }
+ ],
+ "capital_allocation": "good",
+ "capital_allocation_notes": "Bought more stock when cheap (timing +0.14).",
+ "inflation_resilience": "high",
+ "inflation_notes": "Fabless.",
+ "accounting_red_flags": [
+  "Stock comp ~25% of net income"
+ ],
+ "biggest_risk": "Loss of Apple and other customers to in-house chips",
+ "overall_score": 5
+}

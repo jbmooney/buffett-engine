@@ -1,0 +1,39 @@
+{
+ "symbol": "PAYX",
+ "source": "Claude Opus 5.5, in-session first pass from 10-K excerpts (re-run run_phase3.py with an API key for the full read)",
+ "how_it_makes_money": "Provides payroll, HR, benefits and PEO services, mostly to small and mid-sized businesses. Earns interest on client funds held. Highly recurring.",
+ "circle_of_competence": "simple",
+ "complexity_flags": [
+  "Interest income on client funds is rate-sensitive"
+ ],
+ "moat_sources": [
+  {
+   "kind": "switching_costs",
+   "strength": "moderate",
+   "evidence": [
+    {
+     "claim": "Retention only 82\u201383%, reflecting small-business churn",
+     "quote": "our payroll client retention was in the range of 82% to 83% of our beginning client base"
+    }
+   ]
+  }
+ ],
+ "moat_width": "narrow",
+ "moat_trend": "stable",
+ "management_candor": "good",
+ "candor_evidence": [
+  {
+   "claim": "Reports retention plainly as an indicator",
+   "quote": "We believe client retention is a useful indicator of client satisfaction"
+  }
+ ],
+ "capital_allocation": "mixed",
+ "capital_allocation_notes": "Paycor acquisition grew goodwill ~6x; buyback timing +0.11.",
+ "inflation_resilience": "high",
+ "inflation_notes": "Capital light; pricing tied to wages.",
+ "accounting_red_flags": [
+  "Goodwill up ~6x (Paycor)"
+ ],
+ "biggest_risk": "Small-business failures and fintech payroll competition",
+ "overall_score": 6
+}
