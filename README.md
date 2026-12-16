@@ -106,3 +106,7 @@ The assessments in `results/phase3_assessments/` were a first pass written in th
 (github.com/fja05680/sp500), maps old tickers to SEC CIKs (`data/legacy_ticker_ciks.json` for delisted ones),
 screens using only filings made by then, and compares forward returns with SPY. Results: `results/backtest_summary.md`.
 So far the screen alone has matched, not beaten, the market; see that file before trusting any buy signal.
+
+## Paper portfolio (forward test)
+
+Quarterly picks live in `paper/picks_*.json`, committed before results are known. `python run_paper.py` prices every batch against SPY and writes `paper/performance.md`. Past picks are never edited.

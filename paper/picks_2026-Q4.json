@@ -1,0 +1,105 @@
+{
+ "batch": "2026-Q4",
+ "date": "2026-12-16",
+ "picked_by": "Claude Opus 5.5, from the Phase 1-3 shortlist (results/phase3_buy_list.csv, phase2_valuation.csv)",
+ "benchmark": "SPY",
+ "rules": "Equal weight. Entry at the close on the pick date. Reviewed quarterly; a name leaves only when a later batch drops it.",
+ "thesis": "Quality businesses where the price already embeds a lot of pessimism, plus a few wide-moat compounders at fair prices. Cyclicals at peak margins and fading consumer brands are excluded, because the backtest showed those were the value traps.",
+ "picks": [
+  {
+   "symbol": "ADBE",
+   "reason": "~50% below owner-earnings value. Market prices AI disruption as near-certain; Creative Cloud and Acrobat still throw off huge cash, and buybacks have historically been timed well.",
+   "entry_date": "2026-12-16",
+   "entry_price": 200.83,
+   "entry_adjclose": 200.8300018310547
+  },
+  {
+   "symbol": "QCOM",
+   "reason": "~19% below value. Apple modem loss is known and priced; licensing (QTL) remains a high-margin toll on cellular devices, with autos/PCs as options.",
+   "entry_date": "2026-12-16",
+   "entry_price": 156.95,
+   "entry_adjclose": 156.94500732421875
+  },
+  {
+   "symbol": "FDS",
+   "reason": "At roughly fair value; embedded financial-data workflow with high retention, priced as if AI will commoditise it.",
+   "entry_date": "2026-12-16",
+   "entry_price": 301.61,
+   "entry_adjclose": 301.6050109863281
+  },
+  {
+   "symbol": "REGN",
+   "reason": "At fair value with net cash; Dupixent franchise plus a deep pipeline. Mid-cycle check passed in the 2023 backtest year.",
+   "entry_date": "2026-12-16",
+   "entry_price": 1022.85,
+   "entry_adjclose": 1022.85498046875
+  },
+  {
+   "symbol": "RMD",
+   "reason": "At fair value; sleep-apnea device leader with recurring masks/consumables. GLP-1 fears look overdone given rising diagnosis rates.",
+   "entry_date": "2026-12-16",
+   "entry_price": 237.6,
+   "entry_adjclose": 237.60000610351562
+  },
+  {
+   "symbol": "UNH",
+   "reason": "Within ~10% of value after a large drawdown; scale in insurance plus Optum. Highest risk pick (Medicare Advantage rates, DOJ).",
+   "entry_date": "2026-12-16",
+   "entry_price": 338.72,
+   "entry_adjclose": 338.7200012207031
+  },
+  {
+   "symbol": "PAYX",
+   "reason": "Near value; payroll is sticky and pricing rises with wages. Watch Paycor integration.",
+   "entry_date": "2026-12-16",
+   "entry_price": 107.02,
+   "entry_adjclose": 107.0199966430664
+  },
+  {
+   "symbol": "JKHY",
+   "reason": "Wide moat (core banking switching costs, auto-renewing contracts), low debt, modest premium to value.",
+   "entry_date": "2026-12-16",
+   "entry_price": 148.15,
+   "entry_adjclose": 148.14500427246094
+  },
+  {
+   "symbol": "MSFT",
+   "reason": "Wide moat at a ~25% premium to a conservative 10%-growth value; the strongest enterprise franchise in the list.",
+   "entry_date": "2026-12-16",
+   "entry_price": 423.51,
+   "entry_adjclose": 423.510009765625
+  },
+  {
+   "symbol": "V",
+   "reason": "Widest moat on the list (two-sided network); premium to value reflects that the conservative model caps growth at 10%.",
+   "entry_date": "2026-12-16",
+   "entry_price": 419.01,
+   "entry_adjclose": 419.010009765625
+  },
+  {
+   "symbol": "ADP",
+   "reason": "Wide moat (13-year average client life), disciplined capital allocation; modest premium.",
+   "entry_date": "2026-12-16",
+   "entry_price": 304.15,
+   "entry_adjclose": 304.1499938964844
+  },
+  {
+   "symbol": "SNA",
+   "reason": "Within ~10% of value; franchise van network and tool pricing power with low capital needs.",
+   "entry_date": "2026-12-16",
+   "entry_price": 334.17,
+   "entry_adjclose": 334.1700134277344
+  }
+ ],
+ "excluded_on_purpose": {
+  "LULU": "77% below value but a fading consumer brand: the Capri pattern from the backtest.",
+  "PHM": "Homebuilder valued on near-peak margins; failed the mid-cycle check pattern (NVR/RHI in 2023).",
+  "NVR": "Same as PHM.",
+  "NVDA, KLAC, LRCX, ANET": "Great businesses, but priced 70-270% above a conservative value."
+ },
+ "benchmark_entry": {
+  "entry_date": "2026-12-16",
+  "entry_price": 696.51,
+  "entry_adjclose": 696.510009765625
+ }
+}
