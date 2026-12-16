@@ -29,3 +29,30 @@ to December 2026. Total returns include dividends. Run with `python run_backtest
 * XBRL starts ~2009, so the 2017 screen saw 7 years of history, not 10.
 * SPY is cap-weighted and rode mega-cap tech; the equal-weighted "rest of index" is the fairer comparison for the screener.
 * 3 of ~500 old tickers couldn't be matched to SEC data; acquired names have no return (missing, not zero).
+
+## Follow-up: can trap filters or mid-cycle valuation rescue the cheap picks?
+
+Scoring old 10-Ks with an AI model isn't a clean test: any model trained after 2017 already knows how Gilead
+or Capri turned out. So the trap check was done with signals computed only from filings available then:
+
+* **shrinking**: revenue fell over the last 3 years
+* **peak_margin**: last 2 years' operating margin above 1.3x the company's own decade median
+* **fading_roic**: last 3 years' ROIC below 75% of its decade median
+
+And a **mid-cycle value**: owner earnings = median owner-earnings margin × recent revenue (never above the 3-year average).
+
+| Screen date | ≥25% below value | ...no trap flags | ≥25% below mid-cycle value | ...no trap flags | SPY |
+|---|---|---|---|---|---|
+| 2017-03 | +14.1%/yr (5) | +6.3% (2) | +16.0% (4) | +6.3% (2) | +13.5% |
+| 2019-03 | +4.0% (5) | +0.9% (2) | +6.2% (3) | +3.2% (1) | +14.0% |
+| 2021-03 | +9.0% (2) | +9.0% (2) | +1.3% (1) | +1.3% (1) | +11.7% |
+| 2023-03 | +3.4% (4) | +2.3% (3) | +18.2% (1) | +18.2% (1) | +16.6% |
+
+(count of names in brackets)
+
+* **Trap flags hurt.** They threw out Apple (fading ROIC in 2017) and Qualcomm (shrinking revenue) — the two
+  biggest winners — while keeping Capri. Mechanical signs of decline flag turnarounds as often as traps.
+* **Mid-cycle valuation helped in 3 of 4 periods** (it dropped LyondellBasell, Robert Half and NVR at peak
+  earnings), but with 1–4 names per period that is anecdote, not evidence.
+* Bottom line: with free data since 2009, no version of the cheap-quality rule shows a reliable edge over the
+  index. Mid-cycle valuation is kept as the better default for cyclicals; trap flags are reported, not used.

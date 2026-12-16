@@ -60,11 +60,19 @@ def dcf(base: float, growth: float, rate: float, terminal: float = TERMINAL_GROW
     return float(pv + tv / (1 + rate) ** YEARS)
 
 
-def value_at(p: pd.DataFrame, rate: float) -> dict:
-    """Intrinsic equity value using only the rows in `p` (call with history up to a date)."""
+def value_at(p: pd.DataFrame, rate: float, normalized: bool = False) -> dict:
+    """Intrinsic equity value using only the rows in `p` (call with history up to a date).
+
+    normalized=True values the company on mid-cycle earnings: its median owner-earnings
+    margin over the window times the latest 3-year average revenue, so a cyclical at
+    peak margins isn't valued as if the peak lasts."""
     p = p.tail(YEARS)
     oe = owner_earnings(p)
     base = oe.tail(BASE_YEARS).mean()
+    if normalized:
+        margin = (oe / p["revenue"]).dropna()
+        if len(margin) >= 5:
+            base = min(base, float(margin.median()) * p["revenue"].tail(BASE_YEARS).mean())
     g = growth_estimate(p, oe)
     ev = dcf(base, g, rate)
     last = p.iloc[-1]

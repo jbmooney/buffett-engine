@@ -8,10 +8,18 @@ Holding period 2023-03 to 2026-12 (3.8 years), total return with dividends, equa
 |---|---|---|---|
 | Top 25 by screener | 25 of 25 | +51% | +11.6% |
 | Rest of main group | 351 of 360 | +59% | +13.1% |
-| Top 50 that were ≥25% below value | 4 of 4 | +13% | +3.4% |
+| Top 50, ≥25% below value | 4 of 4 | +13% | +3.4% |
+| ...and no trap flags | 3 of 3 | +9% | +2.3% |
+| Top 50, ≥25% below mid-cycle value | 1 of 1 | +87% | +18.2% |
+| ...and no trap flags  | 1 of 1 | +87% | +18.2% |
 | SPY | | +78% | +16.6% |
 
-Cheap names then: REGN, RHI, EXPD, NVR.
+- Top 50, ≥25% below value: REGN (+27%), RHI (-48%), EXPD (+87%), NVR (-12%)
+- ...and no trap flags: RHI (-48%), EXPD (+87%), NVR (-12%)
+- Top 50, ≥25% below mid-cycle value: EXPD (+87%)
+- ...and no trap flags: EXPD (+87%)
+
+Trap flags among the top 50: FFIV: fading_roic; REGN: peak_margin; CDNS: peak_margin; PCAR: fading_roic; ANET: peak_margin, fading_roic; MO: shrinking; SPGI: fading_roic; MCO: fading_roic; BIIB: shrinking, fading_roic
 
 Names without a price today were acquired or delisted; their returns are missing, not zero.
 

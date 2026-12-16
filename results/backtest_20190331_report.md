@@ -8,10 +8,18 @@ Holding period 2019-03 to 2026-12 (7.8 years), total return with dividends, equa
 |---|---|---|---|
 | Top 25 by screener | 22 of 25 | +170% | +13.6% |
 | Rest of main group | 237 of 261 | +174% | +13.9% |
-| Top 50 that were ≥25% below value | 5 of 5 | +36% | +4.0% |
+| Top 50, ≥25% below value | 5 of 5 | +36% | +4.0% |
+| ...and no trap flags | 2 of 2 | +7% | +0.9% |
+| Top 50, ≥25% below mid-cycle value | 3 of 3 | +59% | +6.2% |
+| ...and no trap flags  | 1 of 1 | +28% | +3.2% |
 | SPY | | +175% | +14.0% |
 
-Cheap names then: GILD, BIIB, LYB, SWKS, CPRI.
+- Top 50, ≥25% below value: GILD (+218%), BIIB (+28%), LYB (-13%), SWKS (+15%), CPRI (-68%)
+- ...and no trap flags: BIIB (+28%), LYB (-13%)
+- Top 50, ≥25% below mid-cycle value: GILD (+218%), BIIB (+28%), CPRI (-68%)
+- ...and no trap flags: BIIB (+28%)
+
+Trap flags among the top 50: GILD: shrinking, fading_roic; BKNG: fading_roic; TXN: peak_margin; MNST: fading_roic; SPGI: peak_margin; VAR: fading_roic; CL: shrinking; SWKS: peak_margin; IBM: shrinking, fading_roic; BA: peak_margin; RTN: peak_margin; NVDA: peak_margin; CDNS: peak_margin; MSFT: fading_roic; TPR: fading_roic; CPRI: fading_roic
 
 Names without a price today were acquired or delisted; their returns are missing, not zero.
 

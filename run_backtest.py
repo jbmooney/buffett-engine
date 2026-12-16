@@ -57,6 +57,27 @@ def sic_code(cik: int) -> int | None:
     return int(sic) if sic else None
 
 
+def trap_flags(panel: pd.DataFrame) -> dict:
+    """Point-in-time warning signs of a value trap, computed only from past filings.
+
+    shrinking:   revenue fell over the last 3 years
+    peak_margin: last 2 years' operating margin > 1.3x the company's own decade median (cyclical peak)
+    fading_roic: last 3 years' ROIC < 75% of the decade median
+    """
+    p = panel.tail(10)
+    flags = []
+    rev = p["revenue"].dropna()
+    if len(rev) >= 4 and rev.iloc[-1] < rev.iloc[-4]:
+        flags.append("shrinking")
+    om = (p["operating_income"] / p["revenue"]).dropna()
+    if len(om) >= 6 and om.median() > 0 and om.tail(2).mean() > 1.3 * om.median():
+        flags.append("peak_margin")
+    roic = metrics.yearly_ratios(p)["roic"].dropna()
+    if len(roic) >= 6 and roic.median() > 0 and roic.tail(3).mean() < 0.75 * roic.median():
+        flags.append("fading_roic")
+    return {"trap_flags": ", ".join(flags)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", default="2017-03-31", help="screen date; filings after it are ignored")
@@ -126,17 +147,29 @@ def main() -> None:
     # Screen + price: of the top 50 quality names, keep those >=25% below owner-earnings value then.
     tsy = val.treasury_yield(fetch.fetch_prices("^TNX"))
     rate = max(val.HURDLE, float(tsy[tsy.index <= as_of].iloc[-1]))
-    discounts = {}
+    info = {}
     for _, r in g.head(50).iterrows():
         panel, facts, prices = panels[r.cik]
-        iv = val.value_at(panel, rate)["intrinsic_value"]
         px = val.price_frame(prices)
         shares = val.share_history(facts, panel, val.split_events(prices))
         mcap = val.monthly_market_cap(px, shares)
         mc = mcap[mcap.index <= as_of].dropna() if not mcap.empty else mcap
-        discounts[r.cik] = 1 - mc.iloc[-1] / iv if len(mc) and iv > 0 else np.nan
-    g["discount_then"] = g.cik.map(discounts)
-    cheap = g.head(50)[g.head(50).discount_then >= 0.25]
+        mc = float(mc.iloc[-1]) if len(mc) else np.nan
+        v = val.value_at(panel, rate)
+        nv = val.value_at(panel, rate, normalized=True)
+        info[r.cik] = {"discount_then": 1 - mc / v["intrinsic_value"] if v["intrinsic_value"] > 0 else np.nan,
+                       "discount_normalized": 1 - mc / nv["intrinsic_value"] if nv["intrinsic_value"] > 0 else np.nan,
+                       **trap_flags(panel)}
+    extra = pd.DataFrame.from_dict(info, orient="index")
+    g = g.join(extra, on="cik")
+    top50 = g.head(50)
+    no_trap = top50.trap_flags.fillna("") == ""
+    portfolios = {
+        "Top 50, ≥25% below value": top50[top50.discount_then >= 0.25],
+        "...and no trap flags": top50[(top50.discount_then >= 0.25) & no_trap],
+        "Top 50, ≥25% below mid-cycle value": top50[top50.discount_normalized >= 0.25],
+        "...and no trap flags ": top50[(top50.discount_normalized >= 0.25) & no_trap],
+    }
     top = g.head(args.top)
     rest = g.iloc[args.top:]
 
@@ -155,10 +188,12 @@ def main() -> None:
          "| Portfolio | Names with prices | Total return | Per year |", "|---|---|---|---|",
          f"| Top {args.top} by screener | {priced.sum()} of {len(top)} | {top.total_return.mean():+.0%} | {cagr(top.total_return.mean()):+.1%} |",
          f"| Rest of main group | {rest.total_return.notna().sum()} of {len(rest)} | {rest.total_return.mean():+.0%} | {cagr(rest.total_return.mean()):+.1%} |",
-         f"| Top 50 that were ≥25% below value | {cheap.total_return.notna().sum()} of {len(cheap)} | "
-         f"{cheap.total_return.mean():+.0%} | {cagr(cheap.total_return.mean()) if len(cheap) else float('nan'):+.1%} |",
+         *[f"| {k} | {v.total_return.notna().sum()} of {len(v)} | {v.total_return.mean():+.0%} | "
+           f"{cagr(v.total_return.mean()) if len(v) else float('nan'):+.1%} |" for k, v in portfolios.items()],
          f"| SPY | | {spy_ret:+.0%} | {cagr(spy_ret):+.1%} |", "",
-         f"Cheap names then: {', '.join(cheap.ticker_then) or 'none'}.", "",
+         *[f"- {k.strip()}: {', '.join(f'{t} ({x:+.0%})' if pd.notna(x) else t for t, x in zip(v.ticker_then, v.total_return)) or 'none'}"
+           for k, v in portfolios.items()], "",
+         "Trap flags among the top 50: " + "; ".join(f"{r.ticker_then}: {r.trap_flags}" for _, r in top50.iterrows() if r.trap_flags), "",
          f"Names without a price today were acquired or delisted; their returns are missing, not zero.", "",
          f"## The top {args.top} as screened then", "", "| # | Then | Now | Passed | Total return since |", "|---|---|---|---|---|"]
     for _, r in top.iterrows():

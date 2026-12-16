@@ -8,10 +8,18 @@ Holding period 2021-03 to 2026-12 (5.8 years), total return with dividends, equa
 |---|---|---|---|
 | Top 25 by screener | 24 of 25 | +69% | +9.6% |
 | Rest of main group | 329 of 346 | +73% | +10.0% |
-| Top 50 that were ≥25% below value | 2 of 2 | +64% | +9.0% |
+| Top 50, ≥25% below value | 2 of 2 | +64% | +9.0% |
+| ...and no trap flags | 2 of 2 | +64% | +9.0% |
+| Top 50, ≥25% below mid-cycle value | 1 of 1 | +8% | +1.3% |
+| ...and no trap flags  | 1 of 1 | +8% | +1.3% |
 | SPY | | +89% | +11.7% |
 
-Cheap names then: BIIB, REGN.
+- Top 50, ≥25% below value: BIIB (+8%), REGN (+120%)
+- ...and no trap flags: BIIB (+8%), REGN (+120%)
+- Top 50, ≥25% below mid-cycle value: BIIB (+8%)
+- ...and no trap flags: BIIB (+8%)
+
+Trap flags among the top 50: TXN: shrinking; SNA: shrinking; IPGP: shrinking, fading_roic; VFC: shrinking, fading_roic; PCAR: shrinking; BKNG: shrinking, fading_roic; ANET: peak_margin, fading_roic; RHI: shrinking; MO: fading_roic; SWKS: shrinking
 
 Names without a price today were acquired or delisted; their returns are missing, not zero.
 

@@ -8,10 +8,18 @@ Holding period 2017-03 to 2026-12 (9.8 years), total return with dividends, equa
 |---|---|---|---|
 | Top 25 by screener | 23 of 25 | +233% | +13.1% |
 | Rest of main group | 210 of 251 | +251% | +13.8% |
-| Top 50 that were ≥25% below value | 5 of 5 | +262% | +14.1% |
+| Top 50, ≥25% below value | 5 of 5 | +262% | +14.1% |
+| ...and no trap flags | 2 of 2 | +81% | +6.3% |
+| Top 50, ≥25% below mid-cycle value | 4 of 4 | +325% | +16.0% |
+| ...and no trap flags  | 2 of 2 | +81% | +6.3% |
 | SPY | | +243% | +13.5% |
 
-Cheap names then: GILD, AAPL, BIIB, QCOM, CPRI.
+- Top 50, ≥25% below value: GILD (+224%), AAPL (+886%), BIIB (+10%), QCOM (+253%), CPRI (-62%)
+- ...and no trap flags: GILD (+224%), CPRI (-62%)
+- Top 50, ≥25% below mid-cycle value: GILD (+224%), AAPL (+886%), QCOM (+253%), CPRI (-62%)
+- ...and no trap flags: GILD (+224%), CPRI (-62%)
+
+Trap flags among the top 50: TXN: peak_margin; LYB: shrinking, peak_margin; BKNG: fading_roic; CHRW: fading_roic; MNST: fading_roic; XLNX: fading_roic; AAPL: fading_roic; BIIB: peak_margin; BF.B: peak_margin; TPR: shrinking, fading_roic; VAR: fading_roic; IBM: shrinking; CL: shrinking; MMM: shrinking; WU: shrinking; LMT: fading_roic; ORCL: shrinking, fading_roic; MSFT: fading_roic; SPGI: peak_margin; QCOM: shrinking; SBUX: peak_margin; WAT: fading_roic; COL: fading_roic; BCR: fading_roic; RAI: peak_margin; ROK: shrinking; KO: shrinking, fading_roic
 
 Names without a price today were acquired or delisted; their returns are missing, not zero.
 
