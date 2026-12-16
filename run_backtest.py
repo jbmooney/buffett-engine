@@ -70,7 +70,7 @@ def main() -> None:
     for t, c in tick.items():
         cik_to_now.setdefault(c, t)
     members = members_on(str(as_of.date()))
-    rows, unmapped, thin = [], [], []
+    rows, unmapped, thin, panels = [], [], [], {}
     for t in members:
         cik = tick.get(t) or legacy.get(t)
         if not cik:
@@ -88,10 +88,11 @@ def main() -> None:
         now = cik_to_now.get(int(cik))
         prices = fetch.fetch_prices(now) if now else None
         res, _ = metrics.evaluate_company(panel, prices)
+        panels[int(cik)] = (panel, facts, prices)
         res.update({"ticker_then": t, "ticker_now": now, "cik": int(cik),
                     "group": "financials" if is_financial(sic_code(int(cik))) else "main"})
         rows.append(res)
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows).drop_duplicates("cik")  # share classes / old+new tickers of one company
 
     g = df[df.group == "main"].copy()
     mlist = metrics.CORE_METRICS
@@ -111,7 +112,7 @@ def main() -> None:
     years = (end - start).days / 365.25
 
     def fwd(sym):
-        if not sym:
+        if not isinstance(sym, str):
             return np.nan
         px = val.price_frame(fetch.fetch_prices(sym))
         if px.empty or px.index[0] > start:
@@ -121,6 +122,21 @@ def main() -> None:
 
     g["total_return"] = [fwd(s) for s in g.ticker_now]
     spy_ret = spy[end] / spy[start] - 1
+
+    # Screen + price: of the top 50 quality names, keep those >=25% below owner-earnings value then.
+    tsy = val.treasury_yield(fetch.fetch_prices("^TNX"))
+    rate = max(val.HURDLE, float(tsy[tsy.index <= as_of].iloc[-1]))
+    discounts = {}
+    for _, r in g.head(50).iterrows():
+        panel, facts, prices = panels[r.cik]
+        iv = val.value_at(panel, rate)["intrinsic_value"]
+        px = val.price_frame(prices)
+        shares = val.share_history(facts, panel, val.split_events(prices))
+        mcap = val.monthly_market_cap(px, shares)
+        mc = mcap[mcap.index <= as_of].dropna() if not mcap.empty else mcap
+        discounts[r.cik] = 1 - mc.iloc[-1] / iv if len(mc) and iv > 0 else np.nan
+    g["discount_then"] = g.cik.map(discounts)
+    cheap = g.head(50)[g.head(50).discount_then >= 0.25]
     top = g.head(args.top)
     rest = g.iloc[args.top:]
 
@@ -139,12 +155,15 @@ def main() -> None:
          "| Portfolio | Names with prices | Total return | Per year |", "|---|---|---|---|",
          f"| Top {args.top} by screener | {priced.sum()} of {len(top)} | {top.total_return.mean():+.0%} | {cagr(top.total_return.mean()):+.1%} |",
          f"| Rest of main group | {rest.total_return.notna().sum()} of {len(rest)} | {rest.total_return.mean():+.0%} | {cagr(rest.total_return.mean()):+.1%} |",
+         f"| Top 50 that were ≥25% below value | {cheap.total_return.notna().sum()} of {len(cheap)} | "
+         f"{cheap.total_return.mean():+.0%} | {cagr(cheap.total_return.mean()) if len(cheap) else float('nan'):+.1%} |",
          f"| SPY | | {spy_ret:+.0%} | {cagr(spy_ret):+.1%} |", "",
+         f"Cheap names then: {', '.join(cheap.ticker_then) or 'none'}.", "",
          f"Names without a price today were acquired or delisted; their returns are missing, not zero.", "",
          f"## The top {args.top} as screened then", "", "| # | Then | Now | Passed | Total return since |", "|---|---|---|---|---|"]
     for _, r in top.iterrows():
         ret = "n/a (delisted/acquired)" if pd.isna(r.total_return) else f"{r.total_return:+.0%}"
-        L.append(f"| {r['rank']} | {r.ticker_then} | {r.ticker_now or ''} | {r.passed}/{r.evaluated} | {ret} |")
+        L.append(f"| {r['rank']} | {r.ticker_then} | {r.ticker_now if isinstance(r.ticker_now, str) else ''} | {r.passed}/{r.evaluated} | {ret} |")
     (OUT / f"backtest_{as_of:%Y%m%d}_report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

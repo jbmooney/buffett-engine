@@ -99,3 +99,10 @@ management bought more in years the stock was cheap (one of the spec's capital-a
 
 The assessments in `results/phase3_assessments/` were a first pass written in the build session from targeted 10-K excerpts
 (no API key was available there). Running `run_phase3.py` with credentials replaces them with full-filing reads.
+
+## Out-of-sample backtest
+
+`run_backtest.py --as-of YYYY-MM-DD` rebuilds the index on that date from `data/sp500_historical_components.csv`
+(github.com/fja05680/sp500), maps old tickers to SEC CIKs (`data/legacy_ticker_ciks.json` for delisted ones),
+screens using only filings made by then, and compares forward returns with SPY. Results: `results/backtest_summary.md`.
+So far the screen alone has matched, not beaten, the market; see that file before trusting any buy signal.
