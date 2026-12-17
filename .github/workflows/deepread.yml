@@ -11,7 +11,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [deepread, blind_backtest]
+        options: [deepread, deepread_resume, blind_backtest]
         default: deepread
       limit:
         description: "Trial run on the first N companies (blank = all)"
@@ -39,7 +39,7 @@ jobs:
         if: ${{ inputs.job != 'blind_backtest' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python run_deepread.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
+        run: python run_deepread.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} ${{ inputs.job == 'deepread_resume' && '--resume' || '' }}
       - name: Record entry prices
         if: ${{ !inputs.limit && inputs.job != 'blind_backtest' }}
         run: |
@@ -51,4 +51,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add results/ paper/
           git commit -m "Small-cap deep read $(date +%F)" || echo "nothing to commit"
+          git pull --rebase origin main
           git push

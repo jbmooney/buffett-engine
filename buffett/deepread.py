@@ -114,12 +114,32 @@ def deep_request(c: dict, doc: str, triage: dict) -> dict:
 
 def run_batch(client: anthropic.Anthropic, requests: list[dict], poll: int = 60) -> tuple[dict, dict]:
     """Submit, wait, and return ({custom_id: parsed json}, usage totals). Refusals and errors are skipped."""
-    results, usage = {}, {"input_tokens": 0, "output_tokens": 0, "failed": 0}
+    ids = []
     for i in range(0, len(requests), 5000):  # stay well under the 256 MB request limit
         batch = client.messages.batches.create(requests=requests[i:i + 5000])
-        while (b := client.messages.batches.retrieve(batch.id)).processing_status != "ended":
+        print(f"batch {batch.id}: {len(requests[i:i + 5000])} requests", flush=True)
+        while client.messages.batches.retrieve(batch.id).processing_status != "ended":
             time.sleep(poll)
-        for r in client.messages.batches.results(batch.id):
+        ids.append(batch.id)
+    return collect(client, ids)
+
+
+def recent_batches(client: anthropic.Anthropic, prefix: str, max_age_hours: float = 48) -> list[str]:
+    """IDs of recently ended batches whose requests start with `prefix` (re-read results without paying again)."""
+    out, cutoff = [], time.time() - max_age_hours * 3600
+    for b in client.messages.batches.list(limit=50):
+        if b.processing_status != "ended" or b.created_at.timestamp() < cutoff:
+            continue
+        first = next(iter(client.messages.batches.results(b.id)), None)
+        if first is not None and first.custom_id.startswith(prefix):
+            out.append(b.id)
+    return out
+
+
+def collect(client: anthropic.Anthropic, batch_ids: list[str]) -> tuple[dict, dict]:
+    results, usage = {}, {"input_tokens": 0, "output_tokens": 0, "failed": 0}
+    for bid in batch_ids:
+        for r in client.messages.batches.results(bid):
             if r.result.type != "succeeded":
                 usage["failed"] += 1
                 continue

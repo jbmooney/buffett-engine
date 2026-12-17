@@ -102,6 +102,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--universe", action="store_true", help="only build and save the universe")
     ap.add_argument("--limit", type=int, help="trial run on the first N companies")
+    ap.add_argument("--resume", action="store_true",
+                    help="re-collect the last 48h of finished batches instead of paying for new ones")
     a = ap.parse_args()
     today = pd.Timestamp(date.today())
     stamp = f"{today:%Y-%m-%d}"
@@ -125,12 +127,21 @@ def main() -> None:
         cos[c].update(filed=k["filed"], period=k["period"])
     print(f"10-Ks loaded: {len(docs)}", flush=True)
 
-    triage, u1 = dr.run_batch(client, [dr.triage_request(cos[c], d) for c, (d, _) in docs.items()])
+    if a.resume:
+        triage, u1 = dr.collect(client, dr.recent_batches(client, "t-"))
+    else:
+        triage, u1 = dr.run_batch(client, [dr.triage_request(cos[c], d) for c, (d, _) in docs.items()])
     tri = {int(k[2:]): v for k, v in triage.items()}
     ranked = sorted(tri, key=lambda c: dr.triage_rank(tri[c]), reverse=True)[:DEEP_N]
     print(f"triage done: {len(tri)} read, {u1}", flush=True)
 
-    deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c]) for c in ranked])
+    tri = {c: v for c, v in tri.items() if c in docs}
+    ranked = sorted(tri, key=lambda c: dr.triage_rank(tri[c]), reverse=True)[:DEEP_N]
+    if a.resume:
+        deep, u2 = dr.collect(client, dr.recent_batches(client, "d-"))
+        deep = {k: v for k, v in deep.items() if int(k[2:]) in cos}
+    else:
+        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c]) for c in ranked])
     rows = []
     for k, v in deep.items():
         c = int(k[2:])
