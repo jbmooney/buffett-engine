@@ -114,13 +114,24 @@ def deep_request(c: dict, doc: str, triage: dict) -> dict:
 
 def run_batch(client: anthropic.Anthropic, requests: list[dict], poll: int = 60) -> tuple[dict, dict]:
     """Submit, wait, and return ({custom_id: parsed json}, usage totals). Refusals and errors are skipped."""
+    chunks, cur, size = [], [], 0
+    for r in requests:  # a batch may be at most 256 MB; keep each well under it
+        n = len(json.dumps(r).encode())
+        if cur and size + n > 150_000_000:
+            chunks.append(cur)
+            cur, size = [], 0
+        cur.append(r)
+        size += n
+    if cur:
+        chunks.append(cur)
     ids = []
-    for i in range(0, len(requests), 5000):  # stay well under the 256 MB request limit
-        batch = client.messages.batches.create(requests=requests[i:i + 5000])
-        print(f"batch {batch.id}: {len(requests[i:i + 5000])} requests", flush=True)
-        while client.messages.batches.retrieve(batch.id).processing_status != "ended":
-            time.sleep(poll)
+    for chunk in chunks:  # submit all, then wait
+        batch = client.messages.batches.create(requests=chunk)
+        print(f"batch {batch.id}: {len(chunk)} requests", flush=True)
         ids.append(batch.id)
+    for bid in ids:
+        while client.messages.batches.retrieve(bid).processing_status != "ended":
+            time.sleep(poll)
     return collect(client, ids)
 
 
