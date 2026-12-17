@@ -117,7 +117,13 @@ def fundamentals(year: int) -> pd.DataFrame:
 
 
 def ticker_map() -> dict[int, str]:
-    data = json.loads((fetch.DATA_DIR / "company_tickers.json").read_text())
+    path = fetch.DATA_DIR / "company_tickers.json"
+    if not path.exists():
+        r = fetch._get("https://www.sec.gov/files/company_tickers.json", fetch._sec_limiter,
+                       {"User-Agent": fetch.SEC_USER_AGENT})
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(r.content)
+    data = json.loads(path.read_text())
     out: dict[int, str] = {}
     for row in data.values():  # first listed ticker = primary share class
         out.setdefault(int(row["cik_str"]), row["ticker"])
