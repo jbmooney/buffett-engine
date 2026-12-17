@@ -27,7 +27,7 @@ from run_smallcap import screen, ticker_map, prices, one_year_return
 HERE = Path(__file__).parent
 RESULTS = HERE / "results"
 YEARS = range(2015, 2023)
-TRIAGE_PER_YEAR, DEEP_PER_YEAR, SLOTS = 400, 50, 10
+TRIAGE_PER_YEAR, DEEP_PER_YEAR, SLOTS = 250, 25, 10  # ~$40 per full run
 BLIND_NOTE = ("\n\nThe company's name, ticker and calendar years have been removed; years appear as Y-1, Y-2 "
               "relative to today. Judge ONLY from the text and figures given. Do not try to identify the "
               "company or use anything you may know about its later history.")
