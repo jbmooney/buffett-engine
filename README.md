@@ -110,3 +110,7 @@ So far the screen alone has matched, not beaten, the market; see that file befor
 ## Paper portfolio (forward test)
 
 Quarterly picks live in `paper/picks_*.json`, committed before results are known. `python run_paper.py` prices every batch against SPY and writes `paper/performance.md`. Past picks are never edited.
+
+## Small-cap screens (run_smallcap.py)
+
+Tests Buffett's "small money can earn more" idea across every SEC filer, not just the S&P 500: Graham net-nets (market cap below current assets minus all liabilities) and small quality companies (ROE >= 15% three years running, liabilities <= equity, P/E <= 15). Uses SEC XBRL frames so the screen includes companies that later died; companies Yahoo can no longer price are counted and bounded. Result: no reliable edge over SPY or small-cap indexes. See results/smallcap_report.md.
