@@ -18,3 +18,21 @@ Compound per year: picks +1.3%, all sampled +9.4%, IWM +6.7%.
 API cost about $33.32.
 
 Hindsight can only flatter these picks, so treat a win as encouraging and a loss as decisive.
+
+## Looser reading (computed afterwards from blind_backtest_reads.csv, no extra API cost)
+
+The strict buy rule fired only 3 times in 8 years (all one company, LGL), so the portfolio sat in cash.
+Ranking instead by the deep read's own order (buy/watch, then conviction, then upside), top 10 each year:
+
+| Group (June-to-June, 2015-2022) | Compound per year |
+|---|---|
+| Top 10 buy/watch from the deep read | +22.4% |
+| All 25 deep-read names (the triage's top 10%) | +17.3% |
+| Deep-read names rated "avoid" | +16.1% |
+| All 250 sampled small caps | +9.4% |
+| IWM | +6.7% |
+
+Cautions: the sample only includes companies Yahoo can still price (survivors), which is why even "all sampled"
+beats IWM; blinding cannot remove everything the model may remember; 25 names a year is a small sample. Most of
+the gap comes from the cheap first-pass ranking, not from the final buy/avoid verdict. The forward paper
+portfolio is the real test.
