@@ -1,0 +1,86 @@
+{
+ "batch": "smallcap-2026-12-17",
+ "date": "2026-12-17",
+ "benchmark": "IWM",
+ "slots": 10,
+ "picked_by": "claude-haiku-5-5 triage of 1669 small-cap 10-Ks, claude-opus-5-5 deep read of top 200; run_deepread.py",
+ "rules": "Up to 10 equal slots; empty slots held as cash at 0%. Entry at the close on the pick date.",
+ "api_cost_usd": 42.68,
+ "picks": [
+  {
+   "symbol": "AIV",
+   "reason": "The market price implies the remaining assets are worth well under $1.23 a share. The filing shows several items that GAAP book value does not capture:\n- The Chicago portfolio is under contract at $455M against roughly $118M net book.\n- The $33.5M mezzanine participation liability is non-recourse and payable only from recoveries.\n- The $85M Brickell seller notes carry 12-24% coupons and 3% exit fees.\n- A REIT liquidation distributes gains without corporate-level tax beyond the taxes already accrued. Catalyst: Further liquidating distributions are mandated by the stockholder-adopted plan (83% voted in favor). The Chicago closing in Q1 2026, the NYC/Atlanta closings in Q2 2026, the Upton and Strathmore lease-ups completing in Q2 2026, and monetization of the Brickell notes should each fund further distributions.",
+   "value_low": 2.2,
+   "value_base": 4.0,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 1.23,
+   "entry_adjclose": 1.2300000190734863
+  },
+  {
+   "symbol": "IMXI",
+   "reason": "The figures feed shows $4.92 against a signed $16.00 all-cash merger. Stockholders approved it on Dec 9, 2025, HSR expired, and 48 of 52 state regulators plus the UK FCA have cleared it. Even with no deal, $4.92 is about 4.5x GAAP earnings and under 3x Adjusted EBITDA on an enterprise basis. The most likely explanation is a stale or erroneous price, not real mispricing. The feed's cash ($211M), current assets and equity also do not match the 10-K's $168.7M, $353.2M and $161.1M. Catalyst: The merger closes at $16.00 cash, expected Q2 2026. Remaining approvals are 4 US states/territories and the Bank of Spain. The outside date is May 11, 2026, with automatic extensions for regulatory approvals. If the deal is terminated for antitrust or clearance reasons, Western Union owes the company a $27.3M fee, about $0.90/share.",
+   "value_low": 6.5,
+   "value_base": 13.0,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 4.89,
+   "entry_adjclose": 4.889999866485596
+  },
+  {
+   "symbol": "SAFE",
+   "reason": "At $8.77 the stock trades at about 0.26x book and about 5.5x GAAP EPS of $1.60. That implies a ground-lease discount rate above 7% for an A-/A3-rated, all-current portfolio with 3.4x rent coverage. The fixed-rate debt also carries a cheap-funding asset: about $3.4B fixed at weighted rates near 4%, with fair value $516M below carrying value. A private buyer assuming that debt captures the gap. Contractual escalators and CPI lookbacks grow cash rent without new capital. Catalyst: Possible catalysts: 1) use of the unused $50M buyback authorisation at a deep discount to book; 2) a favourable resolution of the Park Hotels litigation and re-leasing or sale of the reverted hotels; 3) a private-market sale of a ground-lease block that marks portfolio value; 4) Star Holdings' monetisation, or an orderly sale of its 18.8% stake, removing the overhang; 5) lower long-term rates.",
+   "value_low": 10.0,
+   "value_base": 19.0,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 8.82,
+   "entry_adjclose": 8.819999694824219
+  },
+  {
+   "symbol": "EGAN",
+   "reason": "About $62M of net cash after a working-capital reserve covers roughly half the $127M market cap, so the operating business, with about $85M of recurring SaaS revenue at 73% gross margin, is priced near 6-7x EBIT. Excluded from my values: about $27.9M of deferred tax assets, including a $15.8M federal NOL and $5.1M of federal R&D credits, that would shelter a buyer's taxes for years, worth perhaps $15-20M in present value. Revenue mix is improving: AI-customer revenue grew 20% to $55.1M and AI annual recurring revenue grew 13% to $54.3M, while the declining 'Other' book is shrinking toward irrelevance. Margins are expanding (operating margin 5% to 9%) on flat opex. The stock trades well below the $6.30 price at fiscal year-end and below the $7.16 average buyback price. Catalyst: Continued buybacks: $9.7M remains authorized, about 7.6% of market cap at the current price. The Gartner Magic Quadrant Leader position (July 2026) could support AI-customer growth. Once the legacy 'Other' revenue decline (-$6.9M this year) runs off, headline growth could re-accelerate. Possible strategic interest from platform partners (Cisco, Genesys, Salesforce, NICE) or private equity in a cash-rich, profitable knowledge-management asset.",
+   "value_low": 5.15,
+   "value_base": 8.8,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 4.88,
+   "entry_adjclose": 4.880000114440918
+  },
+  {
+   "symbol": "FRPH",
+   "reason": "The mining royalty lands, about 16,640 acres in FL/GA leased to Vulcan, Martin Marietta, Cemex and others, are carried at about $47.7M. They earn about $14M a year at roughly 92% margins, with pricing tied to aggregate prices, and some parcels have second-life development potential. The consolidated 3.03% fixed mortgages to 2033 are about $31M below market. Industrial vacancy recovery is worth $3-3.5M of NOI. About 762k sf of Class A Florida industrial under development is cited at ~$9.3M of stabilized pro rata NOI, with Altman promotes and fees on top. The stock is down from $22.79 at year-end to $17.36, about 0.78x book with assets largely at historical cost. Pending CFX condemnation compensation is unrecognized. Catalyst: Possible catalysts: lease-up of the ~400k sf of industrial vacancy; 2026 completion and lease-up of Lakeland, Davie, Delray, Parsippany and Hamilton; sale of the Altman minority interests and promote realization; Opportunity Zone holding periods lapsing in 2030, which permits tax-free sales of Riverside, .408 Jackson and The Verge; and Harford lot sales returning capital. There is no dividend or buyback program, so closing the gap depends on asset monetization or a rerating.",
+   "value_low": 18.9,
+   "value_base": 30.1,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 17.37,
+   "entry_adjclose": 17.3700008392334
+  },
+  {
+   "symbol": "BL",
+   "reason": "The share price roughly halved since year-end: the RSU intrinsic value of $180.6M on 3.27M units implies about $55 a share at Dec 31, 2025. Yet the filing shows the business still intact:\n- Contracted backlog up about 25% to $1.1B.\n- NRR improved from 102% to 105%.\n- Non-GAAP operating margin expanded from 19.4% to 22.3%.\n- Restructuring is still under way.\n- 2025 cash taxes were only $6.5M, helped by the OBBB timing provisions.\n\nThe market appears to price BlackLine as a melting AI-disrupted asset at about 2x revenue, net of its modest net debt. A strategic or PE buyer would value the embedded, audit-critical close and reconciliation franchise across 4,394 customers well above that, especially after cutting stock comp and sales costs. Catalyst: - $164.5M of remaining buyback authorization, about 12% of market cap at today's price, and management is actively repurchasing.\n- The March 2025 cooperation agreement with activist Scalar Gauge Fund.\n- Natural strategic acquirers among its ERP partners; SAP already resells BlackLine as SolEx.\n- Possible PE take-private, since stock comp and sales costs are cuttable.\n- Margin expansion from the 2025 restructurings flowing into GAAP results.\n- Repayment of the 2026 notes from cash removes refinancing overhang.",
+   "value_low": 25.5,
+   "value_base": 42.5,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 24.96,
+   "entry_adjclose": 24.959999084472656
+  },
+  {
+   "symbol": "STRS",
+   "reason": "Holden Hills land is carried at historical cost, while a third-party partner valued Phase 2 at $95.7M in June 2025 and Phase 1 at $70M in 2023. Stratus already took $77.8M in cash out of the two partnerships and still keeps 50% plus promotes. Since year-end, about $16M of the Kingwood proceeds is already in hand, and New Caney and Jones Crossing could bring roughly $30M more in near-term cash. The market price of about 0.65x book ignores this liquidation math. Catalyst: - Stockholder vote approving the March 24, 2026 Plan of Liquidation.\n- Closing of the New Caney ($12.7M) and Jones Crossing ($46.5M offer) sales.\n- Q2 2026 MUD bond sales ($6.8M to Stratus plus $1.8M from Magnolia).\n- Initial liquidating distributions.",
+   "value_low": 17.0,
+   "value_base": 26.5,
+   "conviction": 3,
+   "entry_date": "2026-12-17",
+   "entry_price": 16.48,
+   "entry_adjclose": 16.479999542236328
+  }
+ ],
+ "benchmark_entry": {
+  "entry_date": "2026-12-17",
+  "entry_price": 264.86,
+  "entry_adjclose": 264.8599853515625
+ }
+}
