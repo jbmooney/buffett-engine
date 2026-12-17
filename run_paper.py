@@ -59,13 +59,15 @@ def report() -> None:
     lines = ["# Paper portfolio performance", ""]
     for f in sorted(PAPER.glob("picks_*.json")):
         b = json.loads(f.read_text())
+        if "benchmark_entry" not in b:
+            continue  # entry prices not recorded yet
         rows = []
         for p in b["picks"]:
             px = daily(p["symbol"], p["entry_date"])
             rows.append((p["symbol"], px["adjclose"].iloc[-1] / p["entry_adjclose"] - 1))
         bench = daily(b["benchmark"], b["benchmark_entry"]["entry_date"])
         bret = bench["adjclose"].iloc[-1] / b["benchmark_entry"]["entry_adjclose"] - 1
-        port = sum(r for _, r in rows) / len(rows)
+        port = sum(r for _, r in rows) / max(len(rows), b.get("slots", 0), 1)  # empty slots = cash
         lines += [f"## {b['batch']} (picked {b['date']})", "",
                   f"Portfolio {port:+.1%} vs {b['benchmark']} {bret:+.1%} → {port - bret:+.1%} "
                   f"as of {bench.index[-1]:%Y-%m-%d}", "", "| Ticker | Return |", "|---|---|"]

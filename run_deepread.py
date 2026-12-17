@@ -1,0 +1,171 @@
+"""Read every small-cap 10-K, deep-read the best, and lock in a paper portfolio of up to 10 picks.
+
+  python run_deepread.py --universe          # build today's small-cap universe (no API key needed)
+  python run_deepread.py                     # full run: universe -> triage -> deep read -> picks
+  python run_deepread.py --limit 20          # trial run on 20 companies, to measure cost
+
+Universe: every SEC filer with a current ticker, market cap US$5M-2B, price >= $0.50, and either
+revenue or positive net current assets. Picks are written to paper/picks_smallcap_<date>.json and
+tracked by run_paper.py against IWM. Up to 10 equal slots: unfilled slots stay in cash, because
+forcing picks the deep read did not rate 'buy' would defeat the test.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+from buffett import fetch, filings
+from buffett import deepread as dr
+from run_smallcap import as_traded, first_of, frame, ticker_map
+from buffett.valuation import price_frame, split_events
+
+HERE = Path(__file__).parent
+RESULTS, PAPER = HERE / "results", HERE / "paper"
+DEEP_N, SLOTS = 200, 10
+INSTANT_LAG, ANNUAL_LAG = 45, 90   # days after period end before a 10-Q / 10-K is reliably filed
+
+
+def latest_instant(tag: str, today: pd.Timestamp, tax="us-gaap", unit="USD") -> pd.Series:
+    """Most recent quarter-end value already filed, for every filer."""
+    out, frames_ = pd.Series(dtype=float), []
+    for q in pd.period_range(end=pd.Period(today, "Q"), periods=6, freq="Q")[::-1]:
+        if q.end_time + pd.Timedelta(days=INSTANT_LAG) > today:
+            continue
+        frames_.append(frame(tax, tag, unit, f"CY{q.year}Q{q.quarter}I"))
+    for f in frames_:
+        out = out.combine_first(f["val"].astype(float))
+    return out
+
+
+def latest_annual(tags: list[str], today: pd.Timestamp) -> pd.Series:
+    out = pd.Series(dtype=float)
+    for y in (today.year - 1, today.year - 2):
+        for t in tags:
+            f = frame("us-gaap", t, "USD", f"CY{y}")
+            f = f[f["end"] + pd.Timedelta(days=ANNUAL_LAG) <= today]
+            out = out.combine_first(f["val"].astype(float))
+    return out
+
+
+def build_universe(today: pd.Timestamp) -> pd.DataFrame:
+    ca = latest_instant("AssetsCurrent", today)
+    liab = latest_instant("Liabilities", today).combine_first(
+        latest_instant("LiabilitiesAndStockholdersEquity", today)
+        - latest_instant("StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", today)
+        .combine_first(latest_instant("StockholdersEquity", today)))
+    df = pd.DataFrame({
+        "current_assets": ca, "liabilities": liab,
+        "cash": latest_instant("CashAndCashEquivalentsAtCarryingValue", today),
+        "equity": latest_instant("StockholdersEquity", today),
+        "shares": latest_instant("EntityCommonStockSharesOutstanding", today, "dei", "shares")
+        .combine_first(latest_instant("CommonStockSharesOutstanding", today, "us-gaap", "shares")),
+        "revenue": latest_annual(["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                                  "SalesRevenueNet"], today),
+        "net_income": latest_annual(["NetIncomeLoss", "ProfitLoss"], today),
+    })
+    df["ncav"] = df["current_assets"] - df["liabilities"]
+    names = frame("us-gaap", "AssetsCurrent", "USD", f"CY{today.year - 1}Q4I")[["name", "loc"]]
+    df = df.join(names, how="left")
+    tickers = ticker_map()
+    df["ticker"] = [tickers.get(c) for c in df.index]
+    df = df[df["ticker"].notna() & (df["shares"] > 0) & ((df["revenue"] > 0) | (df["ncav"] > 0))]
+
+    def price(sym):
+        raw = fetch.fetch_prices(sym, start=f"{today.year - 1}-01-01", refresh=True)
+        px = price_frame(raw)
+        return as_traded(px, split_events(raw), today) if not px.empty else None
+
+    with ThreadPoolExecutor(4) as ex:
+        df["price"] = list(ex.map(price, df["ticker"]))
+    df["mcap"] = df["price"] * df["shares"]
+    df = df[(df["price"] >= 0.5) & df["mcap"].between(5e6, 2e9)].copy()
+    df.index.name = "cik"
+    return df.reset_index()
+
+
+def load_doc(cik: int) -> tuple[str, dict] | None:
+    k = filings.list_10ks(cik, n=1)
+    if not k:
+        return None
+    text = filings.filing_text(cik, k[0])
+    if len(text) < 5000:
+        return None
+    return dr.pack_document(filings.split_sections(text), text), k[0]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--universe", action="store_true", help="only build and save the universe")
+    ap.add_argument("--limit", type=int, help="trial run on the first N companies")
+    a = ap.parse_args()
+    today = pd.Timestamp(date.today())
+    stamp = f"{today:%Y-%m-%d}"
+    RESULTS.mkdir(exist_ok=True)
+
+    uni = build_universe(today)
+    uni.to_csv(RESULTS / f"deepread_universe_{stamp}.csv", index=False)
+    print(f"universe: {len(uni)} small caps", flush=True)
+    if a.universe:
+        return
+    if a.limit:
+        uni = uni.head(a.limit)
+
+    import anthropic
+    client = anthropic.Anthropic()
+    cos = {int(r["cik"]): r.to_dict() for _, r in uni.iterrows()}
+    with ThreadPoolExecutor(6) as ex:
+        docs = dict(zip(cos, ex.map(load_doc, cos)))
+    docs = {c: d for c, d in docs.items() if d}
+    for c, (_, k) in docs.items():
+        cos[c].update(filed=k["filed"], period=k["period"])
+    print(f"10-Ks loaded: {len(docs)}", flush=True)
+
+    triage, u1 = dr.run_batch(client, [dr.triage_request(cos[c], d) for c, (d, _) in docs.items()])
+    tri = {int(k[2:]): v for k, v in triage.items()}
+    ranked = sorted(tri, key=lambda c: dr.triage_rank(tri[c]), reverse=True)[:DEEP_N]
+    print(f"triage done: {len(tri)} read, {u1}", flush=True)
+
+    deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c]) for c in ranked])
+    rows = []
+    for k, v in deep.items():
+        c = int(k[2:])
+        p = cos[c]["price"]
+        rows.append({**{x: cos[c].get(x) for x in ("cik", "ticker", "name", "loc", "price", "mcap", "ncav")},
+                     **{f"triage_{x}": tri[c][x] for x in ("hidden_value_score", "business_quality",
+                                                          "distress_risk", "category", "thesis")},
+                     **v, "upside_base": v["value_per_share_base"] / p - 1, "key_risks": "; ".join(v["key_risks"])})
+    out = pd.DataFrame(rows).sort_values(["verdict", "conviction", "upside_base"], ascending=[True, False, False])
+    out.to_csv(RESULTS / f"deepread_{stamp}.csv", index=False)
+
+    buys = out[out["verdict"] == "buy"].sort_values(["conviction", "upside_base"], ascending=False).head(SLOTS)
+    # Batch API is half price. Haiku $0.10/$0.50, Opus $4/$20 per million tokens (standard).
+    cost = 0.5 * (u1["input_tokens"] * 0.10 + u1["output_tokens"] * 0.50
+                  + u2["input_tokens"] * 4 + u2["output_tokens"] * 20) / 1e6
+    batch = {
+        "batch": f"smallcap-{stamp}", "date": stamp, "benchmark": "IWM", "slots": SLOTS,
+        "picked_by": f"{dr.TRIAGE_MODEL} triage of {len(tri)} small-cap 10-Ks, {dr.DEEP_MODEL} deep read of "
+                     f"top {len(deep)}; run_deepread.py",
+        "rules": "Up to 10 equal slots; empty slots held as cash at 0%. Entry at the close on the pick date.",
+        "api_cost_usd": round(cost, 2),
+        "picks": [{"symbol": r["ticker"], "reason": f"{r['hidden_value']} Catalyst: {r['catalyst']}",
+                   "value_low": r["value_per_share_low"], "value_base": r["value_per_share_base"],
+                   "conviction": int(r["conviction"])} for _, r in buys.iterrows()],
+    }
+    if a.limit:  # trial runs measure cost; they never create a paper-portfolio batch
+        (RESULTS / f"deepread_trial_{stamp}.json").write_text(json.dumps(batch, indent=1) + "\n")
+        print(f"trial: {len(buys)} would-be picks; API cost about ${cost:.2f}")
+        return
+    path = PAPER / f"picks_smallcap_{stamp}.json"
+    if path.exists():
+        raise SystemExit(f"{path} already exists; past picks are never edited")
+    path.write_text(json.dumps(batch, indent=1) + "\n")
+    print(f"{len(buys)} picks -> {path}; API cost about ${cost:.2f}")
+
+
+if __name__ == "__main__":
+    main()

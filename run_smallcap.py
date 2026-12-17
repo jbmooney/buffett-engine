@@ -49,7 +49,9 @@ def frame(tax: str, tag: str, unit: str, period: str) -> pd.DataFrame:
         path.write_text(json.dumps(data))
     df = pd.DataFrame(data)
     if df.empty:
-        return pd.DataFrame(columns=["cik", "val", "end", "name", "loc"])
+        empty = pd.DataFrame(columns=["cik", "val", "end", "name", "loc"])
+        empty["end"] = pd.to_datetime(empty["end"])
+        return empty.set_index("cik")
     df["end"] = pd.to_datetime(df["end"])
     return df.rename(columns={"entityName": "name"}).drop_duplicates("cik").set_index("cik")
 
