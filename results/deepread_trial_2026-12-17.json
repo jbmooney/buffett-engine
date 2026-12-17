@@ -1,0 +1,10 @@
+{
+ "batch": "smallcap-2026-12-17",
+ "date": "2026-12-17",
+ "benchmark": "IWM",
+ "slots": 10,
+ "picked_by": "claude-haiku-5-5 triage of 20 small-cap 10-Ks, claude-opus-5-5 deep read of top 20; run_deepread.py",
+ "rules": "Up to 10 equal slots; empty slots held as cash at 0%. Entry at the close on the pick date.",
+ "api_cost_usd": 3.42,
+ "picks": []
+}
