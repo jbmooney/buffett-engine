@@ -1,5 +1,7 @@
 # Buffett Engine Fund: rules (engine v1.0)
 
+Read `GROUND_RULES.md` first: it says how the fund should be judged.
+
 A three-year paper exercise: $100,000 run strictly by the Buffett Engine from the close of
 **21 December 2026** to **20 December 2029**, with a weekly email on what the engine saw and did.
 It was planned for 12 months and extended on 18 Dec 2026, before launch. Checkpoints: a full report each
@@ -50,8 +52,9 @@ picks file drops them.
 |---|---|---|
 | Fridays, after the close | Fill orders, apply sell rules, mark to market, list new filings, write `report.md` | GitHub Actions (`fund.yml`) |
 | Saturdays, 8:34 AM Toronto | Read the week's filings, decide thesis breaks, write the journal, email the summary | Claude scheduled task |
+| First Saturday of January and July | Partner letter in the style of Buffett's (`letters/`), emailed separately | Claude scheduled task |
 | 2nd of each month | Partnership engine run (about $25 of API credit) | GitHub Actions (`fund.yml`) |
-| 14 Mar/Jun/Sep/Dec | New quality picks, plus the quarterly engine review | Claude scheduled task |
+| 14 Mar/Jun/Sep/Dec | New quality picks, plus the quarterly engine review with an independent Fable review | Claude scheduled task |
 | 20 April | Small-cap deep read (about $45) | GitHub Actions (`deepread.yml`) |
 
 ## Changing the rules

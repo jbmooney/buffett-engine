@@ -19,6 +19,9 @@ proves very little (a coin flip beats the market about half the time).
 * Every weekly review ends with at least one observation about the engine (below, in the log).
 * At each quarterly review, the backlog is ranked and at most one or two changes are adopted.
   A change is adopted only with evidence: a backtest, or a failure the live record has shown at least twice.
+* At each quarterly review, Fable (a different, larger Claude model) reviews the code, the rules, the
+  scorecard and the journal cold, without the earlier reviews' reasoning, and lists what it would change.
+  Its findings go into the backlog like any other idea; it advises, it does not decide.
 * Every adopted change gets a version number and a date. Results are reported per version.
 * The engine's value estimates are scored over time: when a name reaches or misses its value, we learn
   whether the engine's numbers can be trusted (the "forecast scorecard", backlog item 7).
