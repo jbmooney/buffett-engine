@@ -37,7 +37,12 @@ green (no evidence), amber (some concern) or red (clear, quotable evidence):
 5. controlling_holder: a controlling shareholder or dual-class structure with no record of buybacks,
    dividends or asset sales that benefit minorities
 6. opacity: pre-revenue R&D, complex derivatives, unauditable or unreachable assets (e.g. held in a
-   jurisdiction where minority shareholders cannot enforce claims), recent auditor changes or restatements"""
+   jurisdiction where minority shareholders cannot enforce claims), recent auditor changes or restatements
+
+Calibration: red means the quoted evidence shows harm that is material relative to the asset cushion
+(state the amount where there is one). Ordinary items such as a modest lease from a founder, a founding
+family that holds a large stake but pays dividends, or debt that is comfortably covered are amber at most.
+Do not mark red for something merely possible."""
 
 ANALYST_SYSTEM = COMMON + """
 
@@ -106,6 +111,15 @@ def analyst_request(cid: str, figures: str, docs: dict[str, str], kill: dict) ->
     return request(cid, DEEP_MODEL, ANALYST_SYSTEM, ANALYST_SCHEMA, _prompt(figures, docs, extra), "high", 32000)
 
 
-def killed(k: dict) -> bool:
-    return any(k[f]["status"] == "red" for f in ("cash_burn", "near_term_debt", "dilution", "related_parties",
-                                                  "controlling_holder", "opacity"))
+HARD = ("cash_burn", "near_term_debt", "dilution")
+SOFT = ("related_parties", "controlling_holder", "opacity")
+
+
+def killed(k: dict, source: str) -> bool:
+    """Generals/hidden assets: out on any hard red, or on two soft reds. Workouts are judged on the deal
+    itself, so the kill filter goes to the analyst as context unless the holder structure is red AND
+    something else is (e.g. a squeeze-out by a controlling holder at an unfair price)."""
+    red = {f for f in HARD + SOFT if k[f]["status"] == "red"}
+    if source == "workout":
+        return "controlling_holder" in red and len(red) >= 2
+    return bool(red & set(HARD)) or len(red & set(SOFT)) >= 2

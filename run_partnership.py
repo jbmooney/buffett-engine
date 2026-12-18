@@ -143,7 +143,8 @@ def main() -> None:
     client = anthropic.Anthropic()
     kills, u1 = dr.run_batch(client, [pt.kill_request(f"k-{c}", figs[c], docs[c]) for c in docs if docs[c]])
     kills = {int(k[2:]): v for k, v in kills.items()}
-    alive = cand[cand["cik"].isin([c for c, k in kills.items() if not pt.killed(k)])].copy()
+    src = dict(zip(cand["cik"], cand["source"]))
+    alive = cand[cand["cik"].isin([c for c, k in kills.items() if not pt.killed(k, src[c])])].copy()
     order = {"workout": 0, "general": 1, "hidden_asset": 2}
     alive["o"] = alive["source"].map(order)
     alive = alive.sort_values(["o", "price_to_adj_ncav"]).head(MAX_ANALYST)
