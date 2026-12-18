@@ -3,9 +3,9 @@
  "date": "2026-12-18",
  "benchmark": "IWM",
  "weighted": true,
- "picked_by": "run_partnership.py: claude-haiku-5-5 kill filter on 9, claude-opus-5-5 analyst on 0",
+ "picked_by": "run_partnership.py: claude-haiku-5-5 kill filter on 9, claude-opus-5-5 analyst on 5",
  "rules": "Generals/hidden assets up to 8 (15%/10%, max 70%); workouts up to 4 at 7.5%; rest cash.",
- "api_cost_usd": 0.04,
+ "api_cost_usd": 1.12,
  "cash_weight": 1,
  "picks": []
 }
