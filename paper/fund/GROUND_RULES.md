@@ -8,8 +8,9 @@ moves the goalposts later.
    from 21 December 2026 to 20 December 2029. If after three years the engine has not beaten the
    market, it has not earned real money, however clever it sounds.
 
-2. **The yardsticks are fixed now.** The fund is measured against SPY (the S&P 500), IWM (small caps),
-   Berkshire Hathaway and T-bills. Each sleeve is measured against its own benchmark. We will not pick
+2. **The yardsticks are fixed now.** The fund is measured against SPY (the S&P 500), IWM (small caps), IWC
+   (micro caps), Berkshire Hathaway and T-bills, and against SPY and IWM mixed with T-bills in the fund's
+   own cash share. Each sleeve is measured against its own style benchmark. We will not pick
    a friendlier benchmark later.
 
 3. **Relative results matter most.** In a year the market falls 20% and the fund falls 10%, the engine

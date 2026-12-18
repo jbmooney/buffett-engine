@@ -99,6 +99,18 @@ def main() -> None:
     if len(done):
         L += [f"Of the calls whose deadline has passed or that hit, {sum(done.verdict == 'hit') / len(done):.0%} "
               f"reached the engine's value.", ""]
+    scored = rows[rows["verdict"].isin(["hit", "missed", "open"])].copy()
+    if len(scored):
+        scored["ret"] = scored["price_now"] / scored["entry"] - 1
+        win, lose = scored[scored["ret"] > 0]["ret"], scored[scored["ret"] <= 0]["ret"]
+        ev = (len(win) * (win.mean() if len(win) else 0) + len(lose) * (lose.mean() if len(lose) else 0)) / len(scored)
+        L += [f"Expected value so far (price return only): {len(win)} up, average {win.mean() if len(win) else 0:+.1%}; "
+              f"{len(lose)} down, average {lose.mean() if len(lose) else 0:+.1%}; per call {ev:+.1%}.", ""]
+        floored = scored[scored["floor"].notna()]
+        if len(floored):
+            held = (floored["price_now"] >= floored["floor"].astype(float)).mean()
+            L += [f"Downside values holding (price now at or above the engine's floor): {held:.0%} of "
+                  f"{len(floored)} calls (test 6 wants 80%).", ""]
     L += ["A value call is trustworthy when, over many calls, most hit within the deadline and few break "
           "their floor. Until there are about 50 finished calls, treat any rate here as noise.", "",
           "| Batch | Stock | Entry | Value | Now | Progress | Floor broken | Verdict |", "|---|---|---|---|---|---|---|---|"]

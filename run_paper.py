@@ -34,8 +34,9 @@ def daily(symbol: str, start: str) -> pd.DataFrame:
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
     idx = pd.to_datetime(res["timestamp"], unit="s").normalize()
-    return pd.DataFrame({"close": res["indicators"]["quote"][0]["close"],
-                         "adjclose": res["indicators"]["adjclose"][0]["adjclose"]}, index=idx).dropna()
+    q = res["indicators"]["quote"][0]
+    return pd.DataFrame({"close": q["close"], "adjclose": res["indicators"]["adjclose"][0]["adjclose"],
+                         "volume": q.get("volume")}, index=idx).dropna(subset=["close", "adjclose"])
 
 
 def record(path: Path) -> None:

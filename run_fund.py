@@ -12,12 +12,13 @@ Everything lives in paper/fund/:
   report.md          the latest weekly report; weekly/<date>.md keeps a copy of each
 
 Mechanics
-  * Three sleeves, each a third of the capital, follow the engine's own picks files in paper/.
+  * Two sleeves, half the capital each (small-cap deep read, Partnership), follow the engine's picks files in paper/.
     A new picks file for a sleeve rebalances that sleeve to the new targets.
   * Every order fills at the close of the first trading day after it is created, and no order is dated
     before the git commit that brought its picks file or exit line in (no hindsight).
   * Uninvested cash sits in T-bills (BIL total return). Dividends are reinvested (adjusted close).
-  * Trading cost per fill: 0.1% for large caps, 0.5% for small caps (spread and impact).
+  * Trading cost per fill by liquidity (config "liquidity"): 0.5% for stocks trading $5M+ a day, 1% for
+    $1-5M, 2% below that; no buy below $250k a day or above 10% of a day's trading.
   * Sell rules, checked at each run's latest close: small caps at the engine's base value,
     Partnership generals and hidden assets at the conservative value. Workouts are held until the deal
     closes; a holding with no price for 10 trading days (acquired or delisted) is cashed out at its last price.
@@ -179,13 +180,39 @@ class Book:
     def fill(self, d: pd.Timestamp, sleeve: str, sym: str, side: str, dollars: float, reason: str,
              at: tuple | None = None) -> None:
         close = (at or self.mark(sym, d))[0]
-        cost = abs(dollars) * self.cfg["sleeves"][sleeve]["cost"]
+        cost = abs(dollars) * self.cost_rate(sleeve, sym, d)
         row = {"date": d, "sleeve": sleeve, "symbol": sym, "side": side, "dollars": round(dollars, 6),
                "price": round(close, 4), "shares": round(dollars / close, 4), "cost": round(cost, 2),
                "reason": reason}
         self.trades = pd.concat([self.trades, pd.DataFrame([row])], ignore_index=True)
         self.trades["date"] = pd.to_datetime(self.trades["date"])
         print(f"{d:%Y-%m-%d} {sleeve:11s} {side:4s} {sym:6s} ${dollars:>10,.0f} @ {close:.2f}  {reason}")
+
+    def dollar_volume(self, sym: str, d: pd.Timestamp) -> float | None:
+        """Average daily dollar volume over the window before d."""
+        px = self.px(sym)
+        if "volume" not in px:
+            return None
+        w = px[px.index < d].tail(self.cfg.get("liquidity", {}).get("window_days", 30))
+        return float((w["close"] * w["volume"]).mean()) if len(w) else None
+
+    def cost_rate(self, sleeve: str, sym: str, d: pd.Timestamp) -> float:
+        """Trading cost per dollar: the sleeve's base cost, raised for thinly traded stocks."""
+        base = self.cfg["sleeves"][sleeve]["cost"]
+        liq, adv = self.cfg.get("liquidity"), self.dollar_volume(sym, d)
+        if not liq or adv is None:
+            return base
+        return max(base, next(c for floor, c in liq["cost_tiers"] if adv >= floor))
+
+    def too_illiquid(self, sym: str, d: pd.Timestamp, dollars: float) -> str | None:
+        liq, adv = self.cfg.get("liquidity"), self.dollar_volume(sym, d)
+        if not liq or adv is None:
+            return None
+        if adv < liq["min_dollar_volume"]:
+            return f"trades only ${adv:,.0f} a day (minimum ${liq['min_dollar_volume']:,.0f})"
+        if dollars > liq["max_share_of_volume"] * adv:
+            return f"order would be {dollars / adv:.0%} of a day's trading"
+        return None
 
     def sell_all(self, d, sleeve, sym, reason, at=None):
         u = self.holdings(sleeve, d).get(sym, 0)
@@ -221,7 +248,11 @@ class Book:
             need = w * nav - cur
             cash = self.cash(sleeve, d)
             if need > band and cash > 1:
-                amt = min(need, cash / (1 + self.cfg["sleeves"][sleeve]["cost"]))
+                amt = min(need, cash / (1 + self.cost_rate(sleeve, s, d)))
+                why = self.too_illiquid(s, d, amt)
+                if why:
+                    print(f"not bought {s}: {why}")
+                    continue
                 self.fill(d, sleeve, s, "buy", amt, f"{batch['batch']} target {w:.1%}")
         return complete
 
@@ -334,6 +365,8 @@ def nav_series(book: Book, cfg: dict, cal, inception, asof) -> pd.DataFrame:
     w = nav["cash_share"].shift(1).fillna(1.0)
     ret = w * nav[cfg["cash_proxy"]].pct_change() + (1 - w) * nav["SPY"].pct_change()
     nav["SPY+cash"] = cfg["capital"] * (1 + ret.fillna(0)).cumprod()
+    ret = w * nav[cfg["cash_proxy"]].pct_change() + (1 - w) * nav["IWM"].pct_change()
+    nav["IWM+cash"] = cfg["capital"] * (1 + ret.fillna(0)).cumprod()
     return nav
 
 
@@ -381,11 +414,12 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
          "| | This week | Since start | Worst drop |", "|---|---|---|---|"]
     for col, label in [("fund", "**Fund**")] + [(s, s) for s in cfg["sleeves"]] + \
             [(b, b) for b in cfg["benchmarks"]] + [("SPY+cash", "SPY + T-bills, same cash share"),
+                                                ("IWM+cash", "IWM + T-bills, same cash share"),
                                                 (cfg["cash_proxy"], "T-bills (BIL)")]:
-        base = cap if col in ["fund", "SPY+cash"] + cfg["benchmarks"] + [cfg["cash_proxy"]] else cap * cfg["sleeves"][col]["weight"]
+        base = cap if col in ["fund", "SPY+cash", "IWM+cash"] + cfg["benchmarks"] + [cfg["cash_proxy"]] else cap * cfg["sleeves"][col]["weight"]
         L.append(f"| {label} | {pct(last[col] / wk0[col] - 1)} | {pct(last[col] / base - 1)} | "
                  f"{pct(drawdown(nav[col]))} |")
-    L += ["", f"Sleeves are each a third of the fund; sleeve returns are on their own third. "
+    L += ["", f"Each sleeve is half the fund; sleeve returns are on their own half. "
               f"Benchmarks are ${cap:,.0f} bought the same day.", ""]
 
     for sleeve, sc in cfg["sleeves"].items():
