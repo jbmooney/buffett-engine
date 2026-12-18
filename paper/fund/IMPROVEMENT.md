@@ -33,10 +33,12 @@ proves very little (a coin flip beats the market about half the time).
 | 4 | Mid-cycle (normalized) valuation for quality picks | Helped in 3 of 4 backtest periods, small samples | Test at the March review |
 | 5 | A sell rule for quality names (for example above 1.2x owner-earnings value) | Today they are only sold when a new quarter drops them | Open |
 | 6 | Size positions by conviction and margin of safety | All sleeves are equal-weight or fixed slots today | Open |
-| 7 | Forecast scorecard: track every value estimate against what happened | The only direct test of whether the engine's valuations are right | Start in Q1 2027 |
+| 7 | Forecast scorecard: track every value estimate against what happened | The only direct test of whether the engine's valuations are right | Built: `run_scorecard.py`, updated every Friday in `results/scorecard.md` |
 | 8 | Longer, survivorship-free price and fundamentals history | Needed for bar item 5 | Decide on a data provider |
 | 9 | Read the proxy statement (DEF 14A) for each finalist | Shows how management is paid and how much stock they own: Buffett's test of whether they think like owners | Open |
 | 10 | Read 3-5 years of letters and MD&A, not one 10-K | Checks candor: did management do what it said it would? One report can't show that | Open |
+| 12 | Quote check: drop any pick whose quotes aren't in the filing | Catches the AI inventing evidence | Built: `buffett/quotecheck.py`, in the Partnership run from January (all 48 Phase 3 quotes checked out) |
+| 13 | A skeptic read: a separate pass that argues only the bear case; buy only if the bull case survives it | One read tends to talk itself into a stock | Open |
 | 11 | Read the 10-Ks of the main competitors | A moat is relative; the company's own report always says its position is strong | Open |
 
 ## Version history

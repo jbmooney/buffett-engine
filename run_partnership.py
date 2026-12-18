@@ -10,7 +10,9 @@ Pipeline
      spin-offs filed in the last 120 days), Hidden-asset leads (price below book, cash-generative).
   3. Kill filter (Haiku): six trap tests with verbatim quotes. Any red = out.
   4. Analyst (Opus): play, conservative and downside values, probability, timeline, quoted evidence.
-  5. Portfolio, partnership style (rules below), written to paper/picks_partnership_<date>.json.
+  5. Quote check (buffett/quotecheck.py): every quote the analyst gives must really be in the documents it
+     read; a pass with fewer than 80% of its quotes found is dropped as unproven.
+  6. Portfolio, partnership style (rules below), written to paper/picks_partnership_<date>.json.
 
 Portfolio rules (after the 1956-69 partnership letters, scaled to a small account):
   - Generals and hidden assets: up to 8 positions; the two best 15% each, the rest 10%; at most 70% total.
@@ -31,13 +33,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from buffett import events, filings, graham
+from buffett import events, filings, graham, quotecheck
 from buffett import deepread as dr
 from buffett import partnership as pt
 
 HERE = Path(__file__).parent
 RESULTS, PAPER = HERE / "results", HERE / "paper"
 MAX_HIDDEN, MAX_WORKOUTS, MAX_ANALYST = 300, 80, 150
+MIN_QUOTES_FOUND = 0.8
 LIMITS = {"10-K": 140_000, "10-Q": 70_000, "8-K": 25_000, "event": 90_000}
 
 
@@ -155,7 +158,12 @@ def main() -> None:
     for k, v in reads.items():
         c = int(k[2:])
         r = cand[cand["cik"] == c].iloc[0]
+        qc = quotecheck.check(v["evidence"], "\n".join(docs[c].values()))
+        if v.get("verdict") == "pass" and qc["share"] < MIN_QUOTES_FOUND:
+            print(f"{r['ticker']}: only {qc['found']}/{qc['quotes']} quotes found in the filings; pass dropped")
+            v = {**v, "verdict": "fail_unverified_quotes"}
         rows.append({"cik": c, "ticker": r["ticker"], "name": r["name"], "price": r["price"], "source": r["source"],
+                     "quotes_found": f"{qc['found']}/{qc['quotes']}", "quotes_missing": json.dumps(qc["missing"]),
                      "price_to_adj_ncav": r["price_to_adj_ncav"], **{x: v[x] for x in v if x != "evidence"},
                      "evidence": json.dumps(v["evidence"]), "fields_to_verify": "; ".join(v["fields_to_verify"])})
     out = pd.DataFrame(rows)
