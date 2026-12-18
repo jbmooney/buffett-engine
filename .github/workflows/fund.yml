@@ -1,12 +1,12 @@
 name: Buffett Engine Fund
 
 # Weekly: fill orders, apply sell rules and mark the $100k paper fund to market (Fridays after the close).
-# Monthly: a new Partnership engine run on the 2nd (Feb-Dec; January's run is dispatched by hand),
+# Monthly: a new Partnership engine run on the 2nd (January 2027's run is dispatched separately),
 # which the fund's Partnership sleeve then follows. Needs the ANTHROPIC_API_KEY secret for the monthly run.
 on:
   schedule:
     - cron: "30 22 * * 5"
-    - cron: "0 15 2 2-12 *"
+    - cron: '0 15 2 * *'
   workflow_dispatch:
     inputs:
       partnership:
@@ -32,11 +32,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Partnership engine (monthly)
-        if: ${{ github.event.schedule == '0 15 2 2-12 *' || inputs.partnership }}
+        if: ${{ github.event.schedule == '0 15 2 * *' || inputs.partnership }}
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          if [ "$(date +%Y-%m)" = "2027-01" ] && [ "${{ inputs.partnership }}" != "true" ]; then echo "Jan 2027 run is dispatched separately"; exit 0; fi
           python run_partnership.py
           python run_paper.py --record "$(ls -t paper/picks_partnership_*.json | head -1)"
       - name: Mark the fund to market
