@@ -9,8 +9,10 @@ Requires ANTHROPIC_API_KEY (or `ant auth login`). Run from GitHub Actions: see
 """
 from __future__ import annotations
 
+import gzip
 import json
 import time
+from pathlib import Path
 
 import anthropic
 
@@ -147,9 +149,29 @@ def recent_batches(client: anthropic.Anthropic, prefix: str, max_age_hours: floa
     return out
 
 
+ARCHIVE = Path(__file__).resolve().parent.parent / "results" / "llm_archive"
+
+
+def archive(client: anthropic.Anthropic, bid: str) -> Path:
+    """Keep every answer of a batch (custom_id, model, raw text) in git: batch results expire after 29 days."""
+    path = ARCHIVE / f"{bid}.jsonl.gz"
+    if not path.exists():
+        ARCHIVE.mkdir(parents=True, exist_ok=True)
+        with gzip.open(path, "wt") as f:
+            for r in client.messages.batches.results(bid):
+                row = {"custom_id": r.custom_id, "status": r.result.type}
+                if r.result.type == "succeeded":
+                    m = r.result.message
+                    row |= {"model": m.model, "stop_reason": m.stop_reason,
+                            "text": next((b.text for b in m.content if b.type == "text"), "")}
+                f.write(json.dumps(row) + "\n")
+    return path
+
+
 def collect(client: anthropic.Anthropic, batch_ids: list[str]) -> tuple[dict, dict]:
     results, usage = {}, {"input_tokens": 0, "output_tokens": 0, "failed": 0}
     for bid in batch_ids:
+        archive(client, bid)
         for r in client.messages.batches.results(bid):
             if r.result.type != "succeeded":
                 usage["failed"] += 1
