@@ -4,6 +4,7 @@ Framing: a skeptical liquidation and credit analyst in the Graham & Dodd traditi
 three early-partnership plays (Generals, Workouts, hidden assets). Two passes:
   1. Kill filter (fast model): try to prove the cheapness is a trap, with verbatim quotes.
   2. Analyst (Opus): only for survivors; conservative value, downside, timeline, evidence quotes.
+  3. Bear case (Opus): only for passes; an independent read that argues only how the buy loses 30%+.
 All arithmetic arrives precomputed in the <figures> block; the model must not redo it from prose.
 """
 from __future__ import annotations
@@ -62,6 +63,20 @@ share (what is left if things go wrong). Pass only if: conservative value >= 1.5
 >= 0.8 x price, and nothing in the documents suggests minority holders will be kept from the value. For
 workouts, pass if the expected annualized return after break risk is at least 12%."""
 
+BEAR_SYSTEM = COMMON + """
+
+Another analyst wants to buy this stock; their case is in <bull_case>. Your only job is the bear case:
+find every way a buyer at today's price loses 30% or more, and say whether it breaks the bull case's
+downside value. Look hardest where buy cases usually fail: debt covenants and maturities, guarantees and
+off-balance-sheet commitments, lease liabilities, customer or supplier concentration, related-party
+payments that drain the asset cushion, preferred stock or warrants ahead of common, litigation, environmental
+or tax claims, assets carried above what a buyer would pay, cash that is restricted or held abroad, and
+anything in the latest 10-Q or 8-Ks that the 10-K predates.
+
+Every point needs a verbatim quote. A risk you cannot quote does not count. verdict "drop" only if a quoted
+fact shows the downside value is wrong (state your bear value per share and why); otherwise "keep", even if
+you list concerns. Do not drop a stock because it is small, illiquid, out of favour or has fallen in price."""
+
 _flag = {"type": "object", "additionalProperties": False,
          "properties": {"status": {"type": "string", "enum": ["green", "amber", "red"]},
                         "quote": {"type": "string"}, "source": {"type": "string"}},
@@ -97,6 +112,19 @@ ANALYST_SCHEMA = {
 }
 
 
+BEAR_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "bear_value_ps": {"type": "number", "description": "What holders realise per share in the bear case"},
+        "points": {"type": "array", "items": _evidence},
+        "breaks_downside": {"type": "boolean"},
+        "verdict": {"type": "string", "enum": ["drop", "keep"]},
+        "summary": {"type": "string"},
+    },
+    "required": ["bear_value_ps", "points", "breaks_downside", "verdict", "summary"],
+}
+
+
 def _prompt(figures: str, docs: dict[str, str], extra: str = "") -> str:
     body = "\n\n".join(f'<document name="{k}">\n{v}\n</document>' for k, v in docs.items() if v)
     return f"<figures>\n{figures}\n</figures>\n{extra}\n{body}"
@@ -109,6 +137,13 @@ def kill_request(cid: str, figures: str, docs: dict[str, str]) -> dict:
 def analyst_request(cid: str, figures: str, docs: dict[str, str], kill: dict) -> dict:
     extra = f"<kill_filter>\n{json.dumps(kill)}\n</kill_filter>"
     return request(cid, DEEP_MODEL, ANALYST_SYSTEM, ANALYST_SCHEMA, _prompt(figures, docs, extra), "high", 32000)
+
+
+def bear_request(cid: str, figures: str, docs: dict[str, str], bull: dict) -> dict:
+    keep = ("play", "conservative_value_ps", "downside_value_ps", "event_probability", "months_to_realise",
+            "valuation_basis", "evidence")
+    extra = f"<bull_case>\n{json.dumps({k: bull[k] for k in keep if k in bull})}\n</bull_case>"
+    return request(cid, DEEP_MODEL, BEAR_SYSTEM, BEAR_SCHEMA, _prompt(figures, docs, extra), "high", 24000)
 
 
 HARD = ("cash_burn", "near_term_debt", "dilution")

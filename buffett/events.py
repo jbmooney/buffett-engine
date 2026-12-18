@@ -20,6 +20,7 @@ EVENT_FORMS = {
     "DEFM14A": "definitive merger proxy", "PREM14A": "preliminary merger proxy",
     "DEFM14C": "merger information statement", "10-12B": "spin-off registration",
     "10-12G": "spin-off / new registration",
+    # S-4 is left out on purpose: the acquirer files it, so the index would name the buyer, not the target.
 }
 DISSOLUTION = re.compile(r"plan of (complete )?(liquidation|dissolution)", re.I)
 HEADERS = {"User-Agent": SEC_USER_AGENT}

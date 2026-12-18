@@ -34,8 +34,9 @@ def daily(symbol: str, start: str) -> pd.DataFrame:
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
     idx = pd.to_datetime(res["timestamp"], unit="s").normalize()
-    return pd.DataFrame({"close": res["indicators"]["quote"][0]["close"],
-                         "adjclose": res["indicators"]["adjclose"][0]["adjclose"]}, index=idx).dropna()
+    q = res["indicators"]["quote"][0]
+    return pd.DataFrame({"close": q["close"], "adjclose": res["indicators"]["adjclose"][0]["adjclose"],
+                         "volume": q.get("volume")}, index=idx).dropna(subset=["close", "adjclose"])
 
 
 def record(path: Path) -> None:
@@ -43,9 +44,13 @@ def record(path: Path) -> None:
     if any("entry_price" in p for p in batch["picks"]):
         raise SystemExit("entry prices already recorded; past picks are never edited")
     d = batch["date"]
+    now = pd.Timestamp.now(tz="America/New_York")
+    closed = now.tz_localize(None).normalize() if now.hour * 60 + now.minute < 16 * 60 + 30 else None
     for p in batch["picks"] + [{"symbol": batch["benchmark"]}]:
         px = daily(p["symbol"], d)
         px = px[px.index <= pd.Timestamp(d)]
+        if closed is not None:  # during market hours today's bar is not a close yet
+            px = px[px.index < closed]
         p["entry_date"] = f"{px.index[-1]:%Y-%m-%d}"
         p["entry_price"] = round(float(px["close"].iloc[-1]), 2)
         p["entry_adjclose"] = float(px["adjclose"].iloc[-1])

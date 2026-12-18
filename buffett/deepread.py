@@ -9,8 +9,11 @@ Requires ANTHROPIC_API_KEY (or `ant auth login`). Run from GitHub Actions: see
 """
 from __future__ import annotations
 
+import gzip
 import json
+import re
 import time
+from pathlib import Path
 
 import anthropic
 
@@ -36,7 +39,9 @@ Read the 10-K excerpts and figures as a skeptic. Estimate what a private buyer w
 business today, from the assets and the earning power you can verify in the filing, and express it per
 share. Give a low (bear) and base value. Count cash only after the burn needed to reach breakeven or
 liquidation; haircut receivables and inventory; ignore goodwill. Say plainly when the filing does not
-give enough to value the company. Verdict 'buy' only when the base value is at least 50% above the
+give enough to value the company. Filings made since the annual report (10-Q, 8-Ks, deal documents)
+override it: value the company as it stands today, after any distributions, offerings, sales or
+terminated deals they show, and say so in the valuation basis. Verdict 'buy' only when the base value is at least 50% above the
 price AND the low value is at or above the price AND nothing in the filing suggests minority
 shareholders will be prevented from receiving that value."""
 
@@ -73,14 +78,72 @@ DEEP_SCHEMA = {
 }
 
 
-def pack_document(sections: dict[str, str], full_text: str, limit: int = MAX_DOC_CHARS) -> str:
-    """Business + MD&A + financial statements and notes, trimmed to fit."""
-    biz = sections.get("item1_business", "")[:40_000]
-    mdna = sections.get("item7_mdna", "")[:90_000]
+# A note heading: "Note 7 - Debt", "7. Debt", "(7) Debt", with the title sometimes on the next line.
+_NUM = r"(?im)^[ \t]*(?:note[ \t]+\(?(\d{1,2})\)?[ \t]*[.:\-\u2013\u2014]?|\(?(\d{1,2})\)?[ \t]*[.:\-\u2013\u2014)])[ \t]*\n?[ \t]*"
+_KEY_WORDS = re.compile(r"debt|borrowing|credit facilit|notes payable|lease|related part|equity|stockholders|"
+                        r"shareholders|warrant|preferred|contingenc|commitment|subsequent event|real estate|land|"
+                        r"investment|income tax|pension|going concern|liquidity|discontinued|noncontrolling", re.I)
+ANY_NOTE = re.compile(_NUM + r"([A-Z][^\n]{2,120})$")
+
+
+def note_heads(fin: str) -> list[tuple[int, int, str]]:
+    """(position, number, title) of each real note heading. Numbered lists and table footnotes inside a
+    note ("(1) Represents borrowings ...") look the same as headings, so: when the filing writes
+    "Note N", only those count; and either way the numbers must run in order (1, 2, 3 ...), which a
+    footnote "(1)" in the middle of Note 9 does not."""
+    ms = [(m.start(), int(m.group(1) or m.group(2)), m.group(3), m.group(1) is not None)
+          for m in ANY_NOTE.finditer(fin)]
+    if sum(w for *_, w in ms) >= 3:
+        ms = [x for x in ms if x[3]]
+    # Several numbered runs can be open at once: an index of notes, the notes themselves, and lists or
+    # footnotes inside a note that count (1), (2) ... A heading extends the longest run expecting its
+    # number (one missed heading may be skipped); a 1 or 2 nobody expects opens a new run. The real
+    # notes are the run with the most headings, then the widest span.
+    runs = []
+    for pos, n, title, _ in ms:
+        fits = [r for r in runs if r[-1][1] < n <= r[-1][1] + 3]
+        if fits:
+            max(fits, key=len).append((pos, n, title))
+        elif n <= 2:
+            runs.append([(pos, n, title)])
+    return max(runs, key=lambda r: (len(r), r[-1][0] - r[0][0]), default=[])
+
+
+def key_notes(fin: str, budget: int, per_note: int = 15_000, skip_before: int = 0) -> str:
+    """The notes where traps and hidden assets live (debt, leases, related parties, equity and warrants,
+    contingencies, subsequent events, real estate, investments, taxes, pensions), found by heading.
+    Notes that end before skip_before are already in the text sent and are not repeated."""
+    heads = note_heads(fin)
+    out, used = [], 0
+    for i, (pos, n, title) in enumerate(heads):
+        if not _KEY_WORDS.search(title):
+            continue
+        end = heads[i + 1][0] if i + 1 < len(heads) else len(fin)
+        if end <= skip_before:
+            continue
+        chunk = fin[pos:min(end, pos + per_note)]
+        if used + len(chunk) > budget:
+            break
+        out.append(chunk)
+        used += len(chunk)
+    return "\n\n".join(out)
+
+
+def pack_document(sections: dict[str, str], full_text: str, limit: int = MAX_DOC_CHARS,
+                  biz_cap: int = 40_000, mdna_cap: int = 90_000, notes_first: bool = False) -> str:
+    """Business + MD&A + financial statements and notes, trimmed to fit. With notes_first (the
+    Partnership reader), the key notes are guaranteed a place before the statements fill the rest."""
+    biz = sections.get("item1_business", "")[:biz_cap]
+    mdna = sections.get("item7_mdna", "")[:mdna_cap]
     pos = full_text.find(mdna[:2000]) if mdna else -1
     fin = full_text[pos + len(mdna):] if pos >= 0 else full_text[-200_000:]
     room = max(limit - len(biz) - len(mdna), 50_000)
-    parts = [("BUSINESS", biz), ("MD&A", mdna), ("FINANCIAL STATEMENTS AND NOTES", fin[:room])]
+    if notes_first:
+        notes = key_notes(fin, int(room * 0.6), skip_before=int(room * 0.4))
+        fin_part = fin[:room - len(notes)] + ("\n\n=== KEY NOTES ===\n" + notes if notes else "")
+    else:
+        fin_part = fin[:room]
+    parts = [("BUSINESS", biz), ("MD&A", mdna), ("FINANCIAL STATEMENTS AND NOTES", fin_part)]
     if not biz and not mdna:
         parts = [("10-K TEXT", full_text[:limit])]
     return "\n\n".join(f"=== {t} ===\n{x}" for t, x in parts if x)
@@ -106,9 +169,11 @@ def triage_request(c: dict, doc: str) -> dict:
     return request(f"t-{c['cik']}", TRIAGE_MODEL, TRIAGE_SYSTEM, TRIAGE_SCHEMA, prompt, "low", 4000)
 
 
-def deep_request(c: dict, doc: str, triage: dict) -> dict:
+def deep_request(c: dict, doc: str, triage: dict, recent: str = "") -> dict:
     prompt = (f"<figures>\n{facts_block(c)}\n</figures>\n\n<first_read>\n{json.dumps(triage)}\n</first_read>\n\n"
               f"<annual_report>\n{doc}\n</annual_report>")
+    if recent:
+        prompt += f"\n\n<since_the_annual_report>\n{recent}\n</since_the_annual_report>"
     return request(f"d-{c['cik']}", DEEP_MODEL, DEEP_SYSTEM, DEEP_SCHEMA, prompt, "high", 32000)
 
 
@@ -147,9 +212,31 @@ def recent_batches(client: anthropic.Anthropic, prefix: str, max_age_hours: floa
     return out
 
 
+ARCHIVE = Path(__file__).resolve().parent.parent / "results" / "llm_archive"
+
+
+def archive(client: anthropic.Anthropic, bid: str) -> Path:
+    """Keep every answer of a batch (custom_id, model, raw text) in git: batch results expire after 29 days."""
+    path = ARCHIVE / f"{bid}.jsonl.gz"
+    if not path.exists():
+        ARCHIVE.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")  # renamed only when complete, so a failed download is retried
+        with gzip.open(tmp, "wt") as f:
+            for r in client.messages.batches.results(bid):
+                row = {"custom_id": r.custom_id, "status": r.result.type}
+                if r.result.type == "succeeded":
+                    m = r.result.message
+                    row |= {"model": m.model, "stop_reason": m.stop_reason,
+                            "text": next((b.text for b in m.content if b.type == "text"), "")}
+                f.write(json.dumps(row) + "\n")
+        tmp.rename(path)
+    return path
+
+
 def collect(client: anthropic.Anthropic, batch_ids: list[str]) -> tuple[dict, dict]:
     results, usage = {}, {"input_tokens": 0, "output_tokens": 0, "failed": 0}
     for bid in batch_ids:
+        archive(client, bid)
         for r in client.messages.batches.results(bid):
             if r.result.type != "succeeded":
                 usage["failed"] += 1

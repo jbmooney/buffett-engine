@@ -84,8 +84,63 @@ def build_universe(today: pd.Timestamp) -> pd.DataFrame:
         df["price"] = list(ex.map(price, df["ticker"]))
     df["mcap"] = df["price"] * df["shares"]
     df = df[(df["price"] >= 0.5) & df["mcap"].between(5e6, 2e9)].copy()
+    # Don't pay to read companies whose shares trade too thinly to buy.
+    with ThreadPoolExecutor(4) as ex:
+        df["dollar_volume"] = list(ex.map(dollar_volume, df["ticker"]))
+    unknown = int(df["dollar_volume"].isna().sum())
+    if unknown > 0.05 * len(df):
+        raise SystemExit(f"Yahoo failed on {unknown} of {len(df)} volume checks; run again later")
+    # The few Yahoo couldn't answer are dropped too: the fund can't buy what it can't price.
+    print(f"liquidity: {int((df['dollar_volume'] < MIN_DOLLAR_VOLUME).sum())} below "
+          f"${MIN_DOLLAR_VOLUME:,.0f}/day and {unknown} unknown dropped of {len(df)}", flush=True)
+    df = df[df["dollar_volume"] >= MIN_DOLLAR_VOLUME].copy()
     df.index.name = "cik"
     return df.reset_index()
+
+
+def recent_text(cik: int, idx: pd.DataFrame, today: pd.Timestamp) -> str:
+    """The latest 10-Q and the 8-Ks of the last 120 days: what happened after the annual report."""
+    from buffett import events
+    rec = events.recent_filings(cik, today, idx)
+    parts = [f"=== 10-Q (latest quarter) ===\n{events.doc_text(p, 60_000)}" for p in rec["10-Q"]]
+    if rec["8-K"]:
+        parts.append("=== 8-Ks (last 120 days) ===\n" +
+                     "\n\n---\n\n".join(events.doc_text(p, 8000) for p in rec["8-K"])[:30_000])
+    return "\n\n".join(parts)
+
+
+def dollar_volume(sym: str) -> float | None:
+    """30-day average daily dollar volume, to skip stocks the fund could not trade. Goes through the
+    shared Yahoo rate limiter with retries; 0 when Yahoo has no such ticker (404: untradeable), None
+    only when Yahoo kept failing (counted by the caller, which stops if there are many)."""
+    import time
+    import requests
+    params = {"period1": int((pd.Timestamp.now() - pd.Timedelta(days=50)).timestamp()),
+              "period2": int(time.time()), "interval": "1d"}
+    for attempt in range(5):
+        fetch._yahoo_limiter.wait()
+        try:
+            r = requests.get(fetch.YAHOO_CHART_URL.format(symbol=sym.replace(".", "-")), params=params,
+                             headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+        except requests.RequestException:
+            time.sleep(2 ** attempt)
+            continue
+        if r.status_code == 404:
+            return 0.0
+        if r.status_code != 200:
+            time.sleep(2 ** attempt + (10 if r.status_code == 429 else 0))
+            continue
+        try:
+            res = r.json()["chart"]["result"][0]
+            q = res["indicators"]["quote"][0]
+            px = pd.DataFrame({"close": q["close"], "volume": q.get("volume")}).dropna().tail(30)
+        except (KeyError, IndexError, TypeError, ValueError):
+            return 0.0
+        return float((px["close"] * px["volume"]).mean()) if len(px) else 0.0
+    return None
+
+
+MIN_DOLLAR_VOLUME = 250_000   # same floor as the paper fund (paper/fund/config.json)
 
 
 def load_doc(cik: int) -> tuple[str, dict] | None:
@@ -141,7 +196,11 @@ def main() -> None:
         deep, u2 = dr.collect(client, dr.recent_batches(client, "d-"))
         deep = {k: v for k, v in deep.items() if int(k[2:]) in cos}
     else:
-        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c]) for c in ranked])
+        from buffett import events
+        idx = events.recent_index(today)
+        with ThreadPoolExecutor(6) as ex:
+            recent = dict(zip(ranked, ex.map(lambda c: recent_text(c, idx, today), ranked)))
+        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c], recent[c]) for c in ranked])
     rows = []
     for k, v in deep.items():
         c = int(k[2:])

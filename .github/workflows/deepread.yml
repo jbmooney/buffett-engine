@@ -11,7 +11,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [deepread, deepread_resume, blind_backtest, partnership]
+        options: [deepread, deepread_resume, blind_backtest, partnership, archive]
         default: deepread
       limit:
         description: "Trial run on the first N companies (blank = all)"
@@ -35,18 +35,23 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_blind_backtest.py ${{ inputs.limit && format('--years 2019 --limit {0}', inputs.limit) || '' }}
+      - name: Archive batch answers
+        if: ${{ inputs.job == 'archive' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python archive_batches.py
       - name: Partnership engine (v2)
         if: ${{ inputs.job == 'partnership' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_partnership.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
       - name: Read 10-Ks and pick
-        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'partnership' }}
+        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'partnership' && inputs.job != 'archive' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_deepread.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} ${{ inputs.job == 'deepread_resume' && '--resume' || '' }}
       - name: Record entry prices
-        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'deepread_resume' }}
+        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'deepread_resume' && inputs.job != 'archive' }}
         run: |
           f=$(ls -t paper/picks_*.json | head -1)
           python run_paper.py --record "$f"
@@ -55,6 +60,6 @@ jobs:
           git config user.name "buffett-engine bot"
           git config user.email "actions@users.noreply.github.com"
           git add results/ paper/
-          git commit -m "Small-cap deep read $(date +%F)" || echo "nothing to commit"
-          git pull --rebase origin main
-          git push
+          git commit -m "${{ inputs.job || 'deepread' }} $(date +%F)" || echo "nothing to commit"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
