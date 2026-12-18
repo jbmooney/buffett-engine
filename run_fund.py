@@ -200,11 +200,21 @@ class Book:
         return t[t.side == "buy"]
 
     def target(self, sleeve: str, sym: str, pick: dict) -> float | None:
-        """The engine's sell price in today's (split-adjusted) dollars. The pick's value is in dollars of
-        the pick date; today's series at the first buy, over the price actually paid, is the split factor."""
+        """The engine's sell price in today's (split-adjusted) dollars. A pick's value is in dollars of
+        the run that wrote it, so the split factor is today's series on that run's pricing date over the
+        price the run saw (the latest batch's own price when a stock is picked again after a split).
+        Picks without a recorded price fall back to the lot's first buy, which only holds when the
+        pick came before the buy."""
         tp = sell_price(sleeve, pick)
+        if not tp:
+            return tp
+        ref = pick.get("entry_price") or pick.get("price")
+        ref_date = pick.get("entry_date") or pick.get("_date")
+        if ref and ref_date:
+            then = self.px.at(sym, pd.Timestamp(ref_date))
+            return tp * (then[0] / float(ref)) if then else tp
         buys = self.lot(sleeve, sym)
-        if not tp or buys.empty:
+        if buys.empty or pd.Timestamp(pick.get("_date", "1900-01-01")) > buys["date"].min():
             return tp
         then = self.px.at(sym, buys["date"].min())
         return tp * (then[0] / buys["price"].iloc[0]) if then else tp

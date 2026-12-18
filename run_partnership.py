@@ -41,7 +41,18 @@ HERE = Path(__file__).parent
 RESULTS, PAPER = HERE / "results", HERE / "paper"
 MAX_HIDDEN, MAX_WORKOUTS, MAX_ANALYST = 300, 80, 150
 MIN_QUOTES_FOUND = 0.8
-ROUND_TRIP = 0.04       # worst-case trading cost in and out (paper/fund/config.json liquidity tiers)
+LIQUIDITY = json.loads((PAPER / "fund" / "config.json").read_text())["liquidity"]
+
+
+def round_trip(dollar_volume) -> float:
+    """Cost in and out at the fund's liquidity tiers (0.5%/1%/2% a side by 30-day dollar volume);
+    the worst tier when volume is unknown."""
+    tiers = LIQUIDITY["cost_tiers"]
+    if dollar_volume is None or pd.isna(dollar_volume):
+        return 2 * tiers[-1][1]
+    return 2 * next(c for floor, c in tiers if dollar_volume >= floor)
+
+
 MIN_NET_SPREAD = 0.03
 LIMITS = {"10-K": 140_000, "10-Q": 70_000, "8-K": 25_000, "event": 90_000}
 
@@ -72,7 +83,7 @@ def docs_for(row: pd.Series, idx: pd.DataFrame, today: pd.Timestamp) -> dict[str
 
 def candidates(uni: pd.DataFrame, today: pd.Timestamp, idx: pd.DataFrame) -> pd.DataFrame:
     bs = graham.balance_sheet(today)
-    d = uni[["cik", "ticker", "name", "price", "shares"]].rename(columns={"shares": "shares_universe"}) \
+    d = uni.reindex(columns=["cik", "ticker", "name", "price", "shares", "dollar_volume"]).rename(columns={"shares": "shares_universe"}) \
         .set_index("cik").join(bs, how="left")
     d = graham.graham_numbers(d)
     d["source"] = ""
@@ -94,9 +105,11 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
     prob = p["event_probability"].clip(0, 1)
     exp_value = prob * p["conservative_value_ps"] + (1 - prob) * p["downside_value_ps"]
     years = (p["months_to_realise"].clip(lower=1)) / 12
-    # Workouts pay the round trip (up to 2% a side for thin stocks), and a short deal can't clear the
-    # hurdle on annualising alone: the net spread itself must be at least MIN_NET_SPREAD.
-    p["net_spread"] = (exp_value - ROUND_TRIP * p["price"]) / p["price"] - 1
+    # Workouts pay the round trip at the stock's own liquidity tier (1% in and out for a liquid deal,
+    # 4% for a thin one), and a short deal can't clear the hurdle on annualising alone: the net
+    # spread itself must be at least MIN_NET_SPREAD.
+    p["round_trip"] = p.get("dollar_volume", pd.Series(float("nan"), index=p.index)).map(round_trip)
+    p["net_spread"] = (exp_value - p["round_trip"] * p["price"]) / p["price"] - 1
     p["annualized"] = (1 + p["net_spread"]).clip(lower=0) ** (1 / years) - 1
     gens = p[(p["play"].isin(["general", "hidden_asset"])) & (p["mos"] >= 1.5)
              & (p["downside_value_ps"] >= 0.8 * p["price"])].sort_values("rank_score", ascending=False).head(8)
@@ -104,7 +117,7 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
     picks = []
     for i, (_, r) in enumerate(gens.iterrows()):
         picks.append({"symbol": r["ticker"], "play": r["play"], "weight": 0.15 if i < 2 else 0.10,
-                      "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
+                      "price": r["price"], "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
                       "reason": r["valuation_basis"]})
     while sum(x["weight"] for x in picks) > 0.70 + 1e-9:
         picks[-1]["weight"] = round(picks[-1]["weight"] - 0.05, 2)
@@ -112,7 +125,7 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
             picks.pop()
     for _, r in wos.iterrows():
         picks.append({"symbol": r["ticker"], "play": "workout", "weight": 0.075,
-                      "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
+                      "price": r["price"], "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
                       "probability": r["event_probability"], "months": r["months_to_realise"],
                       "expected_annualized": round(float(r["annualized"]), 3),
                       "net_spread": round(float(r["net_spread"]), 3), "reason": r["valuation_basis"]})
@@ -171,6 +184,7 @@ def main() -> None:
             print(f"{r['ticker']}: only {qc['found']}/{qc['quotes']} quotes found in the filings; pass dropped")
             v = {**v, "verdict": "fail_unverified_quotes"}
         rows.append({"cik": c, "ticker": r["ticker"], "name": r["name"], "price": r["price"], "source": r["source"],
+                     "dollar_volume": r["dollar_volume"],
                      "quotes_found": f"{qc['found']}/{qc['quotes']}", "quotes_missing": json.dumps(qc["missing"]),
                      "price_to_adj_ncav": r["price_to_adj_ncav"], **{x: v[x] for x in v if x != "evidence"},
                      "evidence": json.dumps(v["evidence"]), "fields_to_verify": "; ".join(v["fields_to_verify"])})

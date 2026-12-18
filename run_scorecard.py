@@ -20,6 +20,7 @@ from __future__ import annotations
 import io
 import json
 import subprocess
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -64,9 +65,37 @@ def predictions() -> list[dict]:
     return out
 
 
+PRICE_CACHE = Path(__file__).parent / "paper" / "scorecard_prices"
+SERIES_START = "2026-11-01"   # before the first live call; every save is the whole series, so no mixing
+
+
+def closes(sym: str) -> pd.Series:
+    """Daily closes since SERIES_START, saved each time. Yahoo drops acquired and delisted tickers
+    (404): a finished workout or a bankrupt net-net is then scored on the last series saved, instead
+    of vanishing from the hit rate. Other failures are retried, then raised."""
+    saved = PRICE_CACHE / f"{sym}.csv"
+    for attempt in range(4):
+        try:
+            full = daily(sym, SERIES_START)["close"]
+            break
+        except Exception as e:
+            if "404" in str(e) or attempt == 3:
+                if saved.exists():
+                    return pd.read_csv(saved, index_col=0, parse_dates=True)["close"]
+                raise
+            time.sleep(10 * (attempt + 1))
+    now = pd.Timestamp.now(tz="America/New_York")
+    if now.hour * 60 + now.minute < 16 * 60 + 30:  # today's bar is not a close yet
+        full = full[full.index < now.tz_localize(None).normalize()]
+    PRICE_CACHE.mkdir(parents=True, exist_ok=True)
+    full.to_frame("close").to_csv(saved)
+    return full
+
+
 def score(pred: dict) -> dict:
     try:
-        full = daily(pred["symbol"], pred["entry_date"])["close"]
+        full = closes(pred["symbol"])
+        full = full[full.index >= pd.Timestamp(pred["entry_date"]) - pd.Timedelta(days=10)]
     except Exception:
         return {**pred, "price_now": float("nan"), "progress": None, "hit_date": "", "floor_broken": False,
                 "verdict": "no prices"}

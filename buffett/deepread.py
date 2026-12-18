@@ -79,22 +79,49 @@ DEEP_SCHEMA = {
 
 
 # A note heading: "Note 7 - Debt", "7. Debt", "(7) Debt", with the title sometimes on the next line.
-_NUM = r"(?im)^[ \t]*(?:note[ \t]+\(?\d{1,2}\)?[ \t]*[.:\-\u2013\u2014]?|\(?\d{1,2}\)?[ \t]*[.:\-\u2013\u2014)])[ \t]*\n?[ \t]*"
-KEY_NOTES = re.compile(_NUM + r"[^\n]{0,80}?(debt|borrowing|credit facilit|notes payable|lease|related part|equity|"
-                       r"stockholders|shareholders|warrant|preferred|contingenc|commitment|subsequent event|real estate|"
-                       r"land|investment|income tax|pension|going concern|liquidity|discontinued|noncontrolling)[^\n]{0,80}$")
-ANY_NOTE = re.compile(_NUM + r"[A-Z][^\n]{2,120}$")
+_NUM = r"(?im)^[ \t]*(?:note[ \t]+\(?(\d{1,2})\)?[ \t]*[.:\-\u2013\u2014]?|\(?(\d{1,2})\)?[ \t]*[.:\-\u2013\u2014)])[ \t]*\n?[ \t]*"
+_KEY_WORDS = re.compile(r"debt|borrowing|credit facilit|notes payable|lease|related part|equity|stockholders|"
+                        r"shareholders|warrant|preferred|contingenc|commitment|subsequent event|real estate|land|"
+                        r"investment|income tax|pension|going concern|liquidity|discontinued|noncontrolling", re.I)
+ANY_NOTE = re.compile(_NUM + r"([A-Z][^\n]{2,120})$")
 
 
-def key_notes(fin: str, budget: int, per_note: int = 15_000) -> str:
+def note_heads(fin: str) -> list[tuple[int, int, str]]:
+    """(position, number, title) of each real note heading. Numbered lists and table footnotes inside a
+    note ("(1) Represents borrowings ...") look the same as headings, so: when the filing writes
+    "Note N", only those count; and either way the numbers must run in order (1, 2, 3 ...), which a
+    footnote "(1)" in the middle of Note 9 does not."""
+    ms = [(m.start(), int(m.group(1) or m.group(2)), m.group(3), m.group(1) is not None)
+          for m in ANY_NOTE.finditer(fin)]
+    if sum(w for *_, w in ms) >= 3:
+        ms = [x for x in ms if x[3]]
+    # Several numbered runs can be open at once: an index of notes, the notes themselves, and lists or
+    # footnotes inside a note that count (1), (2) ... A heading extends the longest run expecting its
+    # number (one missed heading may be skipped); a 1 or 2 nobody expects opens a new run. The real
+    # notes are the run with the most headings, then the widest span.
+    runs = []
+    for pos, n, title, _ in ms:
+        fits = [r for r in runs if r[-1][1] < n <= r[-1][1] + 3]
+        if fits:
+            max(fits, key=len).append((pos, n, title))
+        elif n <= 2:
+            runs.append([(pos, n, title)])
+    return max(runs, key=lambda r: (len(r), r[-1][0] - r[0][0]), default=[])
+
+
+def key_notes(fin: str, budget: int, per_note: int = 15_000, skip_before: int = 0) -> str:
     """The notes where traps and hidden assets live (debt, leases, related parties, equity and warrants,
-    contingencies, subsequent events, real estate, investments, taxes, pensions), found by heading."""
-    heads = [m.start() for m in KEY_NOTES.finditer(fin)]
-    any_heads = [m.start() for m in ANY_NOTE.finditer(fin)]
+    contingencies, subsequent events, real estate, investments, taxes, pensions), found by heading.
+    Notes that end before skip_before are already in the text sent and are not repeated."""
+    heads = note_heads(fin)
     out, used = [], 0
-    for h in heads:
-        end = next((x for x in any_heads if x > h + 20), len(fin))
-        chunk = fin[h:min(end, h + per_note)]
+    for i, (pos, n, title) in enumerate(heads):
+        if not _KEY_WORDS.search(title):
+            continue
+        end = heads[i + 1][0] if i + 1 < len(heads) else len(fin)
+        if end <= skip_before:
+            continue
+        chunk = fin[pos:min(end, pos + per_note)]
         if used + len(chunk) > budget:
             break
         out.append(chunk)
@@ -112,7 +139,7 @@ def pack_document(sections: dict[str, str], full_text: str, limit: int = MAX_DOC
     fin = full_text[pos + len(mdna):] if pos >= 0 else full_text[-200_000:]
     room = max(limit - len(biz) - len(mdna), 50_000)
     if notes_first:
-        notes = key_notes(fin, int(room * 0.6))
+        notes = key_notes(fin, int(room * 0.6), skip_before=int(room * 0.4))
         fin_part = fin[:room - len(notes)] + ("\n\n=== KEY NOTES ===\n" + notes if notes else "")
     else:
         fin_part = fin[:room]
