@@ -33,9 +33,8 @@ moves the goalposts later.
    and July for judging it: results against the yardsticks, what worked, what did not, and what
    changes. A full report each December.
 
-9. **Real money comes only after the bar is met.** The bar is in `IMPROVEMENT.md`: two years live,
-   beating SPY after costs in most quarters, no deeper falls than SPY, and a long blind backtest that
-   agrees. Even then, start with 10-20%.
+9. **Real money comes only after the bar is met.** The bar is in `IMPROVEMENT.md`. At two years
+   (December 2028) it allows at most a small start of 10-20%; the full decision comes at three years.
 
 10. **If you think the engine is wrong, stop.** Buffett told partners who disagreed with his methods to
     leave. The equivalent here: if the weekly emails show something you think is foolish, say so, and

@@ -14,17 +14,22 @@ Everything lives in paper/fund/:
 Mechanics
   * Three sleeves, each a third of the capital, follow the engine's own picks files in paper/.
     A new picks file for a sleeve rebalances that sleeve to the new targets.
-  * Every order fills at the close of the first trading day after it is created (no hindsight).
+  * Every order fills at the close of the first trading day after it is created, and no order is dated
+    before the git commit that brought its picks file or exit line in (no hindsight).
   * Uninvested cash sits in T-bills (BIL total return). Dividends are reinvested (adjusted close).
   * Trading cost per fill: 0.1% for large caps, 0.5% for small caps (spread and impact).
   * Sell rules, checked at each run's latest close: small caps at the engine's base value,
     Partnership generals and hidden assets at the conservative value. Workouts are held until the deal
     closes; a holding with no price for 10 trading days (acquired or delisted) is cashed out at its last price.
+    Partnership generals and hidden assets are also sold after two years. Partnership picks files only add
+    names; small-cap and quality files replace the sleeve.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -34,7 +39,7 @@ from run_paper import daily
 HERE = Path(__file__).parent
 PAPER = HERE / "paper"
 FUND = PAPER / "fund"
-TRADE_COLS = ["date", "sleeve", "symbol", "side", "dollars", "price", "shares", "units", "cost", "reason"]
+TRADE_COLS = ["date", "sleeve", "symbol", "side", "dollars", "price", "shares", "cost", "reason"]
 
 
 # ---------------------------------------------------------------- inputs
@@ -46,6 +51,35 @@ def load_batch(name: str) -> dict:
 def latest_batch(src: str, asof: pd.Timestamp) -> str | None:
     files = [f for f in sorted(PAPER.glob(src)) if pd.Timestamp(json.loads(f.read_text())["date"]) <= asof]
     return max(files, key=lambda f: json.loads(f.read_text())["date"]).name if files else None
+
+
+def git_date(path: Path, first: bool = True) -> pd.Timestamp:
+    """When a file was first (or last) committed; today if it has uncommitted changes or no history.
+    Orders are dated no earlier than this, so a file committed late can't buy at a price already known."""
+    today = pd.Timestamp.now().normalize()
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", str(path)], cwd=HERE,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        log = subprocess.run(["git", "log", "--format=%cI", "--", str(path)], cwd=HERE,
+                             capture_output=True, text=True, check=True).stdout.split()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return today
+    if dirty or not log:
+        return today
+    ts = pd.Timestamp(log[-1] if first else log[0])
+    return ts.tz_convert("America/New_York").tz_localize(None).normalize()
+
+
+def pick_info(src: str, sym: str, asof: pd.Timestamp) -> dict:
+    """The pick record for sym from the latest picks file of this sleeve that holds it."""
+    best = {}
+    for f in sorted(PAPER.glob(src)):
+        b = json.loads(f.read_text())
+        if pd.Timestamp(b["date"]) <= asof:
+            for p in b["picks"]:
+                if p["symbol"] == sym and b["date"] >= best.get("_date", ""):
+                    best = {**p, "_date": b["date"]}
+    return best
 
 
 def targets(sleeve: str, batch: dict) -> dict[str, float]:
@@ -73,7 +107,14 @@ class Prices:
     def __call__(self, sym: str) -> pd.DataFrame:
         if sym not in self.cache:
             try:
-                px = daily(sym, f"{self.start:%Y-%m-%d}")
+                for attempt in range(4):  # Yahoo rate-limits now and then
+                    try:
+                        px = daily(sym, f"{self.start:%Y-%m-%d}")
+                        break
+                    except Exception as e:
+                        if "404" in str(e) or attempt == 3:
+                            raise
+                        time.sleep(5 * (attempt + 1))
                 now = pd.Timestamp.now(tz="America/New_York")
                 if now.hour * 60 + now.minute < 16 * 60 + 30:  # today's bar is not a close yet
                     px = px[px.index < now.tz_localize(None).normalize()]
@@ -95,14 +136,32 @@ class Prices:
 # ---------------------------------------------------------------- the book
 
 class Book:
+    """Trades hold dollars, never share counts. A position's value on day d is its dollars times
+    adjclose(d) / adjclose(fill day), read from today's adjusted series. Yahoo re-adjusts the whole
+    series after every dividend and split, and this ratio is unchanged by that, so dividends are
+    reinvested, splits are handled, and past values never move."""
+
     def __init__(self, cfg: dict, trades: pd.DataFrame, px: Prices, inception: pd.Timestamp):
         self.cfg, self.trades, self.px, self.inception = cfg, trades, px, inception
         self.bil0 = px.at(cfg["cash_proxy"], inception)[1]
 
+    def mark(self, sym: str, d: pd.Timestamp) -> tuple[float, float, pd.Timestamp]:
+        """(close, adjclose, date) on or before d; with no price history at all, the last fill price."""
+        q = self.px.at(sym, d)
+        if q is not None:
+            return q
+        t = self.trades[(self.trades["symbol"] == sym) & (self.trades["date"] <= d)]
+        p = float(t["price"].iloc[-1]) if len(t) else float("nan")
+        return p, p, (t["date"].iloc[-1] if len(t) else d)
+
     def holdings(self, sleeve: str, d: pd.Timestamp) -> dict[str, float]:
+        """Units per symbol, in adjclose terms (value = units x adjclose)."""
         t = self.trades[(self.trades["sleeve"] == sleeve) & (self.trades["date"] <= d)]
-        u = t.groupby("symbol")["units"].sum()
-        return {s: v for s, v in u.items() if v > 1e-9}
+        u: dict[str, float] = {}
+        for r in t.itertuples():
+            n = r.dollars / self.mark(r.symbol, r.date)[1]
+            u[r.symbol] = u.get(r.symbol, 0) + (n if r.side == "buy" else -n)
+        return {k: v for k, v in u.items() if v > 1e-9}
 
     def cash(self, sleeve: str, d: pd.Timestamp) -> float:
         """Cash in dollars on d (held as T-bills)."""
@@ -115,41 +174,48 @@ class Book:
         return units * self.px.at(bil, d)[1]
 
     def value(self, sleeve: str, d: pd.Timestamp) -> float:
-        return self.cash(sleeve, d) + sum(u * self.px.at(s, d)[1] for s, u in self.holdings(sleeve, d).items())
+        return self.cash(sleeve, d) + sum(u * self.mark(s, d)[1] for s, u in self.holdings(sleeve, d).items())
 
     def fill(self, d: pd.Timestamp, sleeve: str, sym: str, side: str, dollars: float, reason: str,
              at: tuple | None = None) -> None:
-        close, adj, _ = at or self.px.at(sym, d)
+        close = (at or self.mark(sym, d))[0]
         cost = abs(dollars) * self.cfg["sleeves"][sleeve]["cost"]
-        units = dollars / adj
-        row = {"date": d, "sleeve": sleeve, "symbol": sym, "side": side, "dollars": round(dollars, 2),
-               "price": round(close, 4), "shares": round(dollars / close, 4),
-               "units": units if side == "buy" else -units, "cost": round(cost, 2), "reason": reason}
+        row = {"date": d, "sleeve": sleeve, "symbol": sym, "side": side, "dollars": round(dollars, 6),
+               "price": round(close, 4), "shares": round(dollars / close, 4), "cost": round(cost, 2),
+               "reason": reason}
         self.trades = pd.concat([self.trades, pd.DataFrame([row])], ignore_index=True)
+        self.trades["date"] = pd.to_datetime(self.trades["date"])
         print(f"{d:%Y-%m-%d} {sleeve:11s} {side:4s} {sym:6s} ${dollars:>10,.0f} @ {close:.2f}  {reason}")
 
     def sell_all(self, d, sleeve, sym, reason, at=None):
         u = self.holdings(sleeve, d).get(sym, 0)
         if u > 0:
-            adj = (at or self.px.at(sym, d))[1]
-            self.fill(d, sleeve, sym, "sell", u * adj, reason, at)
+            self.fill(d, sleeve, sym, "sell", u * self.mark(sym, d)[1], reason, at)
 
-    def rebalance(self, d: pd.Timestamp, sleeve: str, batch_name: str, exited: list[str]) -> None:
+    def rebalance(self, d: pd.Timestamp, sleeve: str, batch_name: str, exited: list[str]) -> bool:
+        """Move the sleeve to the batch's targets. Partnership batches only add names: its holdings leave
+        through the sell rules, never because a later monthly run did not list them again.
+        Returns False if a buy had to be skipped for want of a price (the order is then retried)."""
         batch = load_batch(batch_name)
+        add_only = sleeve == "partnership"
+        complete = True
         tgt = {s: w for s, w in targets(sleeve, batch).items() if s not in exited}
         nav = self.value(sleeve, d)
         band = self.cfg["rebalance_band"] * nav
         held = self.holdings(sleeve, d)
-        for s, u in held.items():  # sells first
-            cur = u * self.px.at(s, d)[1]
+        for s, u in ([] if add_only else held.items()):  # sells first
+            cur = u * self.mark(s, d)[1]
             if s not in tgt:
                 self.sell_all(d, sleeve, s, f"not in {batch['batch']}")
             elif cur - tgt[s] * nav > band:
                 self.fill(d, sleeve, s, "sell", cur - tgt[s] * nav, f"trim to target ({batch['batch']})")
         for s, w in tgt.items():
+            if add_only and s in held:
+                continue
             q = self.px.at(s, d)
             if q is None or q[2] < d - pd.Timedelta(days=5):
-                print(f"skip {s}: no price on {d:%Y-%m-%d}")
+                print(f"skip {s}: no price on {d:%Y-%m-%d}; order kept for the next close")
+                complete = False
                 continue
             cur = held.get(s, 0) * q[1]
             need = w * nav - cur
@@ -157,6 +223,7 @@ class Book:
             if need > band and cash > 1:
                 amt = min(need, cash / (1 + self.cfg["sleeves"][sleeve]["cost"]))
                 self.fill(d, sleeve, s, "buy", amt, f"{batch['batch']} target {w:.1%}")
+        return complete
 
 
 # ---------------------------------------------------------------- one run
@@ -167,6 +234,7 @@ def run(list_filings: bool = False) -> None:
     state = json.loads(state_f.read_text()) if state_f.exists() else {"applied": {}, "exited": {}, "pending": [],
                                                                        "manual_done": []}
     trades = pd.read_csv(trades_f, parse_dates=["date"]) if trades_f.exists() else pd.DataFrame(columns=TRADE_COLS)
+    trades["date"] = pd.to_datetime(trades["date"])
     start = pd.Timestamp(cfg["start"])
     px = Prices(start)
     cal = px("SPY").index
@@ -184,16 +252,18 @@ def run(list_filings: bool = False) -> None:
     for sleeve, sc in cfg["sleeves"].items():
         name = latest_batch(sc["source"], asof)
         if name and state["applied"].get(sleeve) != name:
-            created = max(pd.Timestamp(load_batch(name)["date"]), start)
+            created = max(pd.Timestamp(load_batch(name)["date"]), start, git_date(PAPER / name))
             state["pending"].append({"created": f"{created:%Y-%m-%d}", "sleeve": sleeve, "kind": "rebalance",
                                      "batch": name, "reason": f"new picks {name}"})
             state["applied"][sleeve] = name
             state["exited"][sleeve] = []
     manual = pd.read_csv(FUND / "manual_exits.csv")
+    manual_seen = git_date(FUND / "manual_exits.csv", first=False)
     for _, m in manual.iterrows():
         key = f"{m['created']}|{m['sleeve']}|{m['symbol']}"
         if key not in state["manual_done"]:
-            state["pending"].append({"created": m["created"], "sleeve": m["sleeve"], "kind": "exit",
+            created = max(pd.Timestamp(m["created"]), manual_seen)
+            state["pending"].append({"created": f"{created:%Y-%m-%d}", "sleeve": m["sleeve"], "kind": "exit",
                                      "symbol": m["symbol"], "reason": f"review: {m['reason']}"})
             state["manual_done"].append(key)
 
@@ -207,25 +277,33 @@ def run(list_filings: bool = False) -> None:
         if o["kind"] == "exit":
             book.sell_all(d, o["sleeve"], o["symbol"], o["reason"])
             state["exited"].setdefault(o["sleeve"], []).append(o["symbol"])
-        else:
-            book.rebalance(d, o["sleeve"], o["batch"], state["exited"].get(o["sleeve"], []))
+        elif not book.rebalance(d, o["sleeve"], o["batch"], state["exited"].get(o["sleeve"], [])):
+            still.append({**o, "created": f"{d:%Y-%m-%d}"})
     state["pending"] = still
 
     # 3. Sell rules at the latest close; stale prices (acquired / delisted) cashed out at the last price.
-    for sleeve in cfg["sleeves"]:
-        name = state["applied"].get(sleeve)
-        picks = {p["symbol"]: p for p in load_batch(name)["picks"]} if name else {}
+    for sleeve, sc in cfg["sleeves"].items():
         pending_syms = {o.get("symbol") for o in state["pending"] if o["sleeve"] == sleeve}
         for s in book.holdings(sleeve, asof):
-            q = px.at(s, asof)
+            q = book.mark(s, asof)
+            pick = pick_info(sc["source"], s, asof)
             if len(cal[(cal > q[2]) & (cal <= asof)]) >= cfg["stale_days"]:
                 book.sell_all(asof, sleeve, s, f"no price since {q[2]:%Y-%m-%d}: cashed out at last close", at=q)
                 state["exited"].setdefault(sleeve, []).append(s)
                 continue
-            target = sell_price(sleeve, picks.get(s, {}))
-            if target and q[0] >= target and s not in pending_syms:
-                state["pending"].append({"created": f"{asof:%Y-%m-%d}", "sleeve": sleeve, "kind": "exit",
-                                         "symbol": s, "reason": f"reached engine value {target:.2f}"})
+            if s in pending_syms:
+                continue
+            target = sell_price(sleeve, pick)
+            first_buy = book.trades[(book.trades["sleeve"] == sleeve) & (book.trades["symbol"] == s)]["date"].min()
+            if target and q[0] >= target:
+                reason = f"reached engine value {target:.2f}"
+            elif sleeve == "partnership" and pick.get("play") in ("general", "hidden_asset") \
+                    and asof - first_buy >= pd.Timedelta(days=730):
+                reason = "held two years without reaching value (partnership rule)"
+            else:
+                continue
+            state["pending"].append({"created": f"{asof:%Y-%m-%d}", "sleeve": sleeve, "kind": "exit",
+                                     "symbol": s, "reason": reason})
 
     trades = book.trades.assign(date=pd.to_datetime(book.trades["date"])).sort_values("date", kind="stable")
     trades.assign(date=trades["date"].dt.strftime("%Y-%m-%d")).to_csv(trades_f, index=False)
@@ -305,7 +383,6 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
 
     for sleeve, sc in cfg["sleeves"].items():
         name = state["applied"].get(sleeve)
-        picks = {p["symbol"]: p for p in load_batch(name)["picks"]} if name else {}
         v = book.value(sleeve, asof)
         cash = book.cash(sleeve, asof)
         L += [f"## {sleeve.title()}: ${v:,.0f} ({max(cash, 0) / v:.0%} in T-bills)", "", sc["label"] + ".",
@@ -316,11 +393,11 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
             t = book.trades[book.trades["sleeve"] == sleeve]
             rows = []
             for s, u in held.items():
-                close, adj, _ = book.px.at(s, asof)
+                close, adj, _ = book.mark(s, asof)
                 ts = t[t["symbol"] == s]
                 invested = ts.loc[ts.side == "buy", "dollars"].sum() - ts.loc[ts.side == "sell", "dollars"].sum()
                 val = u * adj
-                tp = sell_price(sleeve, picks.get(s, {}))
+                tp = sell_price(sleeve, pick_info(sc["source"], s, asof))
                 rows.append((val, f"| {s} | ${val:,.0f} | {val / v:.0%} | {pct(val / invested - 1)} | "
                                   f"{f'{tp:.2f}' if tp else 'hold'} | {close:.2f} |"))
             L += [r for _, r in sorted(rows, reverse=True)] + [""]
@@ -333,13 +410,11 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
     L += [f"- {o['kind']} {o.get('symbol') or o.get('batch')} ({o['sleeve']}): {o['reason']}"
           for o in state["pending"]] or ["- None."]
     near = []
-    for sleeve in cfg["sleeves"]:
-        name = state["applied"].get(sleeve)
-        picks = {p["symbol"]: p for p in load_batch(name)["picks"]} if name else {}
+    for sleeve, sc in cfg["sleeves"].items():
         for s in book.holdings(sleeve, asof):
-            tp = sell_price(sleeve, picks.get(s, {}))
+            tp = sell_price(sleeve, pick_info(sc["source"], s, asof))
             if tp:
-                gap = tp / book.px.at(s, asof)[0] - 1
+                gap = tp / book.mark(s, asof)[0] - 1
                 if 0 < gap <= 0.10:
                     near.append(f"- {s} is {gap:.0%} below its sell price {tp:.2f}")
     if near:

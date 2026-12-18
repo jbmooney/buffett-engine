@@ -2,23 +2,40 @@
 
 ## The bar for real money
 
-Money goes in only when all of these hold. They are deliberately hard to meet, because one good year
-proves very little (a coin flip beats the market about half the time).
+Two checkpoints, matching the Ground Rules (judge over three years):
 
-1. **Two full years live** (to December 2028), with no change to the core rules in the last 12 months.
-2. **Beats SPY after costs** over the whole live record, and in at least 5 of the last 8 quarters.
-3. **Falls no further than SPY** at its worst point over the same period.
-4. **Each sleeve that stays earns its place** against its own benchmark. Sleeves that don't are cut or rebuilt.
-5. **The backtest agrees.** The same rules, run blind and survivorship-free over at least 10 years,
-   show an edge of the same size. This needs paid data that includes delisted companies (for example
-   Sharadar, about $50 a month); free SEC data only reaches back to 2009.
-6. **Start small.** Year three starts with 10-20% of the intended amount and grows only if it tracks the paper record.
+* **December 2028, after two years:** if every test below passes, a small real start (10-20% of the
+  intended amount) is allowed. Otherwise the paper fund simply continues.
+* **December 2029, after three years:** the full decision. The same tests, over three years.
+
+The tests (tightened after the pre-launch Fable review, 18 Dec 2026):
+
+1. **Same rules for the last 12 months.** No change to a buy, sell or sizing rule in the final year
+   before a checkpoint. Bug fixes and reporting changes don't count.
+2. **Beats a fair yardstick after costs.** The fund often holds a lot of T-bills, which flatters it in a
+   falling market. So it is compared with a blend of SPY and T-bills that holds the same share of cash
+   the fund held each day, and it must beat that blend over the whole period and in at least 6 of
+   8 quarters (a coin flip manages 5 of 8 about a third of the time). It must also beat plain SPY over
+   the whole period.
+3. **Falls no further than the matched blend** at its worst point.
+4. **Breadth, not one lucky stock.** At least 30 closed positions, with average return above the
+   benchmark, and the edge must survive removing the single best position.
+5. **The engine's values are right more often than not.** On the forecast scorecard, at least 50
+   finished value calls, more than half reaching value by their deadline.
+6. **Each sleeve earns its place.** A sleeve stays only if it beats its own benchmark (cash-matched)
+   since inception. Sleeves that don't are cut or rebuilt, and the rebuilt version restarts its record.
+7. **The number rules hold up on clean history.** The parts with no AI in them (screens, valuation,
+   Graham numbers, sell rules) are backtested survivorship-free over at least 15 years on paid data
+   that includes delisted companies, and show an edge. The AI reading can't be backtested honestly,
+   because the models already know how those years turned out, so it is judged on the live record only.
 
 ## How improvement works
 
 * Every weekly review ends with at least one observation about the engine (below, in the log).
-* At each quarterly review, the backlog is ranked and at most one or two changes are adopted.
-  A change is adopted only with evidence: a backtest, or a failure the live record has shown at least twice.
+* At each quarterly review, the backlog is ranked. A proposed rule change first runs as a **shadow
+  sleeve** (tracked on paper beside the fund, no money) and replaces the live rule only after its own
+  out-of-sample record beats it, or when it fixes an outright bug. This keeps us from tuning the engine
+  to fit the past.
 * At each quarterly review, Fable (a different, larger Claude model) reviews the code, the rules, the
   scorecard and the journal cold, without the earlier reviews' reasoning, and lists what it would change.
   Its findings go into the backlog like any other idea; it advises, it does not decide.
@@ -42,13 +59,19 @@ proves very little (a coin flip beats the market about half the time).
 | 10 | Read 3-5 years of letters and MD&A, not one 10-K | Checks candor: did management do what it said it would? One report can't show that | Open |
 | 12 | Quote check: drop any pick whose quotes aren't in the filing | Catches the AI inventing evidence | Built: `buffett/quotecheck.py`, in the Partnership run from January (all 48 Phase 3 quotes checked out) |
 | 13 | A skeptic read: a separate pass that argues only the bear case; buy only if the bull case survives it | One read tends to talk itself into a stock | Open |
+| 14 | Quality sleeve is Claude's judgment, not the engine's mechanical buy list | Fable review: only ADBE is an engine BUY; 6 of 12 picks sit above engine value; moat reads were an in-session pass on excerpts. Sleeve relabelled; next: a mechanical shadow sleeve of engine BUYs only, and the full API moat read | Open (March review) |
+| 15 | DCF fixes: subtract stock-based pay, mid-cycle base, cap growth for eroding moats, allow negative growth | Fable review: 10% growth = ~24x owner earnings, 0% = ~11x; ADBE's stock pay is 27% of net income | Open (test on Sharadar data) |
+| 16 | Re-check small-cap values against distributions and events since the 10-K | AIV and STRS paid $1.30 and $5.00 liquidating distributions after the 10-K the read used; both fail the buy rule on current facts and were dropped before launch | Folded into item 1 |
+| 17 | Give the Partnership reader the financial-statement notes, not mostly Business and MD&A; keep 8-K exhibits | Fable review: ~50k of 140k characters reach the notes, where hidden assets and debt terms sit | Open |
+| 18 | Small-cap sell targets should drop by any distribution paid while held | A liquidating distribution lowers the remaining value per share | Open |
+| 19 | Quote check should also test that a quote supports its claim, and require 100% found | Fable review | Open |
 | 11 | Read the 10-Ks of the main competitors | A moat is relative; the company's own report always says its position is strong | Open |
 
 ## Version history
 
 | Version | From | Change |
 |---|---|---|
-| 1.0 | 2026-12-21 | Launch: three equal sleeves, rules in `policy.md` |
+| 1.0 | 2026-12-21 | Launch: three equal sleeves, rules in `policy.md`. Pre-launch fixes from the Fable review: dividends and splits counted, Partnership files only add names, 2-year rule for generals coded, orders never dated before their git commit, missing prices retried |
 
 ## Weekly log
 

@@ -16,7 +16,7 @@ year (it can change only at the December checkpoint, by a logged rule change), s
 
 | Sleeve | Picks come from | Benchmark | Trading cost |
 |---|---|---|---|
-| Quality compounders ($33,330) | `paper/picks_YYYY-QN.json`, refreshed each quarter (14 Mar/Jun/Sep/Dec) | SPY | 0.1% a trade |
+| Quality compounders ($33,330): Claude's judgment on the engine's shortlist | `paper/picks_YYYY-QN.json`, refreshed each quarter (14 Mar/Jun/Sep/Dec) | SPY | 0.1% a trade |
 | Small-cap deep read ($33,330) | `paper/picks_smallcap_*.json`, refreshed each April after 10-K season | IWM | 0.5% a trade |
 | Partnership ($33,340) | `paper/picks_partnership_*.json`, a new run on the 2nd of each month | IWM | 0.5% a trade |
 
@@ -26,16 +26,19 @@ The fund as a whole is compared with SPY, IWM, Berkshire Hathaway (BRK-B) and T-
 
 * A new picks file for a sleeve rebalances that sleeve to the file's target weights: names that left are
   sold, new names bought, others trimmed or topped up when they are more than 2% of the sleeve off target.
-* Every order fills at the **close of the first trading day after the order is made**. Nothing is ever
+* Every order fills at the **close of the first trading day after the order is made**, and an order is
+  never dated before the git commit that brought in its picks file or exit line. Nothing is ever
   bought at a price that was already known when the decision was made.
-* Cash that is not invested sits in T-bills (BIL total return). Dividends are reinvested.
+* Cash that is not invested sits in T-bills (BIL total return). Dividends and distributions are
+  reinvested in the position that paid them, and splits are handled (total-return prices).
 * Taxes are ignored. Trading costs cover commissions, spreads and price impact.
 
 ## When the engine sells
 
 1. **Engine value reached.** Small caps sell at the engine's base value; Partnership generals and
    hidden-asset plays sell at the conservative value. Checked at each Friday close, sold at the next close.
-2. **New picks.** A name the new picks file no longer holds is sold.
+2. **New picks.** A name the new quality or small-cap picks file no longer holds is sold. Partnership files
+   only add names: its holdings leave through rules 1, 3 and 4, or after two years for generals and hidden assets.
 3. **Deal done or delisted.** A holding with no price for 10 trading days is cashed out at its last price.
 4. **Thesis broken.** In the weekly review, Claude reads every new 8-K, 10-Q and deal filing of each
    holding. A holding is sold only when the fact its valuation rests on is no longer true: a merger

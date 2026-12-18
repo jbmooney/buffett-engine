@@ -9,7 +9,7 @@
  "stale_days": 10,
  "sleeves": {
   "quality": {"weight": 0.3333, "source": "picks_20*-Q*.json", "cost": 0.001, "benchmark": "SPY",
-              "label": "Quality compounders (S&P 500 screen + owner-earnings DCF + 10-K read)"},
+              "label": "Quality compounders: Claude's judgment on the engine's S&P 500 shortlist (only ADBE is a mechanical engine BUY at launch)"},
   "smallcap": {"weight": 0.3333, "source": "picks_smallcap_*.json", "cost": 0.005, "benchmark": "IWM",
                "label": "Small-cap deep read (every small-cap 10-K triaged, top 200 read in depth)"},
   "partnership": {"weight": 0.3334, "source": "picks_partnership_*.json", "cost": 0.005, "benchmark": "IWM",
