@@ -327,8 +327,14 @@ def nav_series(book: Book, cfg: dict, cal, inception, asof) -> pd.DataFrame:
         r["fund"] = sum(r[s] for s in cfg["sleeves"])
         for b in cfg["benchmarks"] + [cfg["cash_proxy"]]:
             r[b] = cfg["capital"] * book.px.at(b, d)[1] / book.px.at(b, inception)[1]
+        r["cash_share"] = sum(book.cash(s, d) for s in cfg["sleeves"]) / r["fund"]
         rows.append(r)
-    return pd.DataFrame(rows).set_index("date")
+    nav = pd.DataFrame(rows).set_index("date")
+    # The fair yardstick (IMPROVEMENT.md, test 2): SPY and T-bills mixed each day in the fund's own cash share.
+    w = nav["cash_share"].shift(1).fillna(1.0)
+    ret = w * nav[cfg["cash_proxy"]].pct_change() + (1 - w) * nav["SPY"].pct_change()
+    nav["SPY+cash"] = cfg["capital"] * (1 + ret.fillna(0)).cumprod()
+    return nav
 
 
 # ---------------------------------------------------------------- outputs
@@ -374,8 +380,9 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
          f"{pct(last['fund'] / cap - 1)} since the start.", "",
          "| | This week | Since start | Worst drop |", "|---|---|---|---|"]
     for col, label in [("fund", "**Fund**")] + [(s, s) for s in cfg["sleeves"]] + \
-            [(b, b) for b in cfg["benchmarks"]] + [(cfg["cash_proxy"], "T-bills (BIL)")]:
-        base = cap if col in ["fund"] + cfg["benchmarks"] + [cfg["cash_proxy"]] else cap * cfg["sleeves"][col]["weight"]
+            [(b, b) for b in cfg["benchmarks"]] + [("SPY+cash", "SPY + T-bills, same cash share"),
+                                                (cfg["cash_proxy"], "T-bills (BIL)")]:
+        base = cap if col in ["fund", "SPY+cash"] + cfg["benchmarks"] + [cfg["cash_proxy"]] else cap * cfg["sleeves"][col]["weight"]
         L.append(f"| {label} | {pct(last[col] / wk0[col] - 1)} | {pct(last[col] / base - 1)} | "
                  f"{pct(drawdown(nav[col]))} |")
     L += ["", f"Sleeves are each a third of the fund; sleeve returns are on their own third. "
