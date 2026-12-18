@@ -304,8 +304,16 @@ class Book:
             same = [(x, u) for sl in self.cfg["sleeves"] for x, u in self.holdings(sl, d).items()
                     if role(pick_info(self.cfg["sleeves"][sl]["source"], x, d)) == kind]
             used = sum(u * self.mark(x, d)[1] for x, u in same) / nav
-            room = pool[f"max_{kind}_total"] - used
-            if len(same) >= pool[f"max_{kind}s"] or room <= 0.01:
+            max_n, max_total = pool[f"max_{kind}s"], pool[f"max_{kind}_total"]
+            if kind == "workout":
+                # Workouts stand in for cash when generals are scarce, as in the Partnership: with
+                # fewer than few_generals generals held, the workout limits widen.
+                gens = sum(1 for sl in self.cfg["sleeves"] for x in self.holdings(sl, d)
+                           if role(pick_info(self.cfg["sleeves"][sl]["source"], x, d)) == "general")
+                if gens < pool.get("few_generals", 0):
+                    max_n, max_total = pool["max_workouts_scarce"], pool["max_workout_total_scarce"]
+            room = max_total - used
+            if len(same) >= max_n or room <= 0.01:
                 print(f"no room for {s}: {len(same)} {kind}s, {used:.0%} of the fund")
                 continue
             q = self.px.at(s, d)

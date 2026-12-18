@@ -113,7 +113,7 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
     p["annualized"] = (1 + p["net_spread"]).clip(lower=0) ** (1 / years) - 1
     gens = p[(p["play"].isin(["general", "hidden_asset"])) & (p["mos"] >= 1.5)
              & (p["downside_value_ps"] >= 0.8 * p["price"])].sort_values("rank_score", ascending=False).head(8)
-    wos = p[(p["play"] == "workout") & (p["annualized"] >= 0.12) & (p["net_spread"] >= MIN_NET_SPREAD)].sort_values("annualized", ascending=False).head(4)
+    wos = p[(p["play"] == "workout") & (p["annualized"] >= 0.12) & (p["net_spread"] >= MIN_NET_SPREAD)].sort_values("annualized", ascending=False).head(8)
     picks = []
     for i, (_, r) in enumerate(gens.iterrows()):
         picks.append({"symbol": r["ticker"], "play": r["play"], "weight": 0.15 if i < 2 else 0.10,
@@ -130,6 +130,31 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
                       "expected_annualized": round(float(r["annualized"]), 3),
                       "net_spread": round(float(r["net_spread"]), 3), "reason": r["valuation_basis"]})
     return picks
+
+
+def bear_check(client, rows: list[dict], figs: dict, docs: dict, reads: dict) -> dict:
+    """Bear case: an independent read on each pass that argues only how the buy loses 30%+. A pass is
+    dropped when the bear read says a quoted fact breaks the downside value and at least one of its
+    quotes is found in the filings, or when the bear read is missing (fail closed). Returns usage."""
+    passes = [r for r in rows if r.get("verdict") == "pass"]
+    if not passes:
+        return {"input_tokens": 0, "output_tokens": 0}
+    bears, usage = dr.run_batch(client, [pt.bear_request(f"b-{r['cik']}", figs[r["cik"]], docs[r["cik"]],
+                                                         reads[f"a-{r['cik']}"]) for r in passes])
+    for r in passes:
+        b = bears.get(f"b-{r['cik']}")
+        if b is None:
+            r["verdict"], r["bear_case"] = "fail_no_bear_read", ""
+            print(f"{r['ticker']}: no bear-case answer; pass dropped")
+            continue
+        qc = quotecheck.check(b["points"], "\n".join(docs[r["cik"]].values()))
+        r["bear_case"], r["bear_value_ps"] = json.dumps(b), b["bear_value_ps"]
+        if b["verdict"] == "drop" and b["breaks_downside"] and qc["found"] > 0:
+            r["verdict"] = "fail_bear_case"
+            print(f"{r['ticker']}: bear case breaks the downside ({b['bear_value_ps']} a share): {b['summary']}")
+        else:
+            print(f"{r['ticker']}: survives the bear case ({b['bear_value_ps']} a share): {b['summary']}")
+    return usage
 
 
 def main() -> None:
@@ -188,6 +213,7 @@ def main() -> None:
                      "quotes_found": f"{qc['found']}/{qc['quotes']}", "quotes_missing": json.dumps(qc["missing"]),
                      "price_to_adj_ncav": r["price_to_adj_ncav"], **{x: v[x] for x in v if x != "evidence"},
                      "evidence": json.dumps(v["evidence"]), "fields_to_verify": "; ".join(v["fields_to_verify"])})
+    u3 = bear_check(client, rows, figs, docs, reads)
     out = pd.DataFrame(rows)
     out.to_csv(RESULTS / f"partnership_reads_{stamp}.csv", index=False)
     pd.DataFrame([{"cik": c, **{f: k[f]["status"] for f in pt.KILL_SCHEMA["required"][:6]},
@@ -196,7 +222,8 @@ def main() -> None:
 
     picks = portfolio(out) if len(out) else []
     cost = 0.5 * (u1["input_tokens"] * 0.10 + u1["output_tokens"] * 0.50
-                  + u2["input_tokens"] * 4 + u2["output_tokens"] * 20) / 1e6
+                  + (u2["input_tokens"] + u3["input_tokens"]) * 4
+                  + (u2["output_tokens"] + u3["output_tokens"]) * 20) / 1e6
     batch = {"batch": f"partnership-{stamp}", "date": stamp, "benchmark": "IWM", "weighted": True,
              "picked_by": f"run_partnership.py: {dr.TRIAGE_MODEL} kill filter on {len(kills)}, "
                           f"{dr.DEEP_MODEL} analyst on {len(reads)}",

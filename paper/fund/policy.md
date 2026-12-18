@@ -19,7 +19,7 @@ the money goes where the ideas are.
 | Kind | What it is | Limits |
 |---|---|---|
 | Generals | Cheap against a conservative value: small-cap deep-read buys, Graham generals, hidden-asset plays | Up to 8 positions and 70% of the fund. Small-cap picks go in at 10% each; Partnership picks at the weight its run gives (15% for its two best, 10% otherwise) |
-| Workouts | Mergers, tenders, spin-offs, liquidations with a timetable | Up to 4 at 7.5% each, at most 30%, only if the expected annual return after break risk is at least 12% |
+| Workouts | Mergers, tenders, spin-offs, liquidations with a timetable | Up to 4 at 7.5% each, at most 30%; while fewer than 4 generals are held, up to 8 and 60% (workouts stand in for cash, as in the Partnership). Only if the expected annual return after break risk and the stock's own trading costs is at least 12% |
 | T-bills | Everything else | No limit. Nothing is forced |
 
 Ideas come from two parts of the engine, and each position keeps its source, so the weekly report shows
