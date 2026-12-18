@@ -5,7 +5,10 @@
 Two checkpoints, matching the Ground Rules (judge over three years):
 
 * **December 2028, after two years:** if every test below passes, a small real start (10-20% of the
-  intended amount) is allowed. Otherwise the paper fund simply continues.
+  intended amount) is allowed. Otherwise the paper fund simply continues. Two years can't produce the
+  full sample, so the counts are lower here: at least 15 closed positions (test 4) and 25 finished
+  value calls (test 6). Calls are scored at their 24-month deadline at the latest, so the December 2026
+  calls are all finished by then.
 * **December 2029, after three years:** the full decision. The same tests, over three years.
 
 The tests (revised 18 Dec 2026 after the Fable review and an outside AI review; value investing is
@@ -23,7 +26,9 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 4. **Breadth, not one lucky stock.** At least 30 closed positions, the edge survives removing the
    single best position, and the average winner's gain times the hit rate beats the average loser's
    loss times the miss rate by a clear margin (positive expected value per position).
-5. **Few permanent losses.** Fewer than 20% of closed positions end in a loss of more than 30%.
+5. **Few permanent losses.** Fewer than 20% of closed positions end in a loss of more than 30%. If
+   more do, the test can still pass on slugging: the average winner must then gain at least three
+   times what the average loser lost (cheap stocks can win big and lose often and still beat the market).
    Drawdowns are reported (worst drop, Sortino and Calmar ratios) but not used as a pass/fail test:
    a concentrated small-cap book will fall further than an index in a bad year.
 6. **The engine's values hold up.** On the forecast scorecard: at least 50 finished value calls, a hit

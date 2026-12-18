@@ -14,9 +14,10 @@ moves the goalposts later.
    measured on the money it put to work. We will not pick
    a friendlier benchmark later.
 
-3. **Relative results matter most.** In a year the market falls 20% and the fund falls 10%, the engine
-   did its job. In a year the market rises 30% and the fund rises 20%, it did not. Expect the fund to
-   lag in roaring markets and to earn its keep in flat or falling ones.
+3. **Relative results matter most, over the whole cycle.** In a year the market falls 20% and the fund
+   falls 10%, the engine did its job. In a year the market rises 30% and the fund rises 20%, that is
+   expected, not a failure: a cheap-stock fund holding cash should lag in roaring markets and earn its
+   keep in flat or falling ones. The engine fails if it is still behind after the full three years.
 
 4. **Losses are part of it.** Cheap stocks get cheaper before they recover, and some never do. Single
    positions will fall 30% or more. A paper loss is not a reason to change the rules; a broken thesis is.
