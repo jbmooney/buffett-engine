@@ -11,7 +11,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [deepread, deepread_resume, blind_backtest]
+        options: [deepread, deepread_resume, blind_backtest, partnership]
         default: deepread
       limit:
         description: "Trial run on the first N companies (blank = all)"
@@ -35,15 +35,20 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_blind_backtest.py ${{ inputs.limit && format('--years 2019 --limit {0}', inputs.limit) || '' }}
+      - name: Partnership engine (v2)
+        if: ${{ inputs.job == 'partnership' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python run_partnership.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
       - name: Read 10-Ks and pick
-        if: ${{ inputs.job != 'blind_backtest' }}
+        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'partnership' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_deepread.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} ${{ inputs.job == 'deepread_resume' && '--resume' || '' }}
       - name: Record entry prices
-        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' }}
+        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'deepread_resume' }}
         run: |
-          f=$(ls -t paper/picks_smallcap_*.json | head -1)
+          f=$(ls -t paper/picks_*.json | head -1)
           python run_paper.py --record "$f"
       - name: Commit results
         run: |

@@ -67,7 +67,10 @@ def report() -> None:
             rows.append((p["symbol"], px["adjclose"].iloc[-1] / p["entry_adjclose"] - 1))
         bench = daily(b["benchmark"], b["benchmark_entry"]["entry_date"])
         bret = bench["adjclose"].iloc[-1] / b["benchmark_entry"]["entry_adjclose"] - 1
-        port = sum(r for _, r in rows) / max(len(rows), b.get("slots", 0), 1)  # empty slots = cash
+        if b.get("weighted"):  # partnership batches: explicit weights, the rest in cash at 0%
+            port = sum(p["weight"] * r for p, (_, r) in zip(b["picks"], rows))
+        else:
+            port = sum(r for _, r in rows) / max(len(rows), b.get("slots", 0), 1)  # empty slots = cash
         lines += [f"## {b['batch']} (picked {b['date']})", "",
                   f"Portfolio {port:+.1%} vs {b['benchmark']} {bret:+.1%} → {port - bret:+.1%} "
                   f"as of {bench.index[-1]:%Y-%m-%d}", "", "| Ticker | Return |", "|---|---|"]

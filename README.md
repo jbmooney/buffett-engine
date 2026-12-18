@@ -114,3 +114,7 @@ Quarterly picks live in `paper/picks_*.json`, committed before results are known
 ## Small-cap screens (run_smallcap.py)
 
 Tests Buffett's "small money can earn more" idea across every SEC filer, not just the S&P 500: Graham net-nets (market cap below current assets minus all liabilities) and small quality companies (ROE >= 15% three years running, liabilities <= equity, P/E <= 15). Uses SEC XBRL frames so the screen includes companies that later died; companies Yahoo can no longer price are counted and bounded. Result: no reliable edge over SPY or small-cap indexes. See results/smallcap_report.md.
+
+## Partnership engine v2 (run_partnership.py)
+
+Run like the early Buffett Partnership (1956-69), in the Graham & Dodd tradition: code computes haircut NCAV (cash 100%, receivables 80%, inventory 50%, other 0%, minus all liabilities and preferred, per diluted share), cash burn against the margin, debt due vs cash and dilution; an event finder lists tender offers, merger proxies, going-private and spin-off filings from the last 120 days. A fast model runs a six-point kill filter with verbatim quotes; Opus values only the survivors as Generals, Workouts or Hidden assets. Portfolio: Generals/hidden assets up to 8 (15%/10%, max 70%), Workouts up to 4 at 7.5% if expected annualized return after break risk >= 12%, the rest cash. Run from the GitHub Action (job: partnership).
