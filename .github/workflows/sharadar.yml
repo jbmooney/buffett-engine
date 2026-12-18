@@ -1,0 +1,47 @@
+name: Sharadar download
+
+# One-off: download the full Sharadar history (fundamentals SF1, prices SEP, and the tables that come
+# with them) during the one paid month, and keep it as a release on this private repository.
+# Needs the repository secret SHARADAR_API_KEY. Run from the Actions tab ("Run workflow").
+on:
+  workflow_dispatch:
+    inputs:
+      tables:
+        description: "Tables (comma-separated)"
+        default: "TICKERS,ACTIONS,SF1,SEP,DAILY,SF3,SF2"
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyarrow
+      - name: Download and convert
+        env:
+          SHARADAR_API_KEY: ${{ secrets.SHARADAR_API_KEY }}
+        run: python fetch_sharadar.py --out sharadar --tables "${{ inputs.tables }}"
+      - name: Split files over the 2 GB release limit
+        run: |
+          cd sharadar
+          for f in *; do
+            if [ "$(stat -c %s "$f")" -gt 1900000000 ]; then
+              split -b 1900M -d "$f" "$f.part"
+              rm "$f"
+              echo "$f was split into parts; rejoin with: cat $f.part* > $f" >> MANIFEST.txt
+            fi
+          done
+          ls -la
+      - name: Save as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="sharadar-$(date -u +%Y-%m-%d)"
+          gh release create "$tag" --target "${{ github.sha }}" --title "Sharadar full history $(date -u +%Y-%m-%d)" \
+            --notes-file sharadar/MANIFEST.txt sharadar/*
