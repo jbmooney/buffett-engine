@@ -1,14 +1,16 @@
 # Buffett Engine Fund: rules (engine v1.0)
 
-A 12-month paper exercise: $100,000 run strictly by the Buffett Engine from the close of
-**21 December 2026** to **20 December 2027**, with a weekly email on what the engine saw and did.
+A three-year paper exercise: $100,000 run strictly by the Buffett Engine from the close of
+**21 December 2026** to **20 December 2029**, with a weekly email on what the engine saw and did.
+It was planned for 12 months and extended on 18 Dec 2026, before launch. Checkpoints: a full report each
+December; December 2028 is the first point at which the real-money bar in `IMPROVEMENT.md` can be met.
 The point is not the return of one year. It is to find out, honestly and without hindsight,
 which parts of the engine work, and to improve them until the engine earns real money (see `IMPROVEMENT.md`).
 
 ## Money and sleeves
 
-The fund is split into three equal sleeves, one per part of the engine. The split stays fixed for the
-year, so a sleeve that does well is not rewarded with more money after the fact (that would be hindsight).
+The fund is split into three equal sleeves, one per part of the engine. The split stays fixed for each
+year (it can change only at the December checkpoint, by a logged rule change), so a sleeve that does well is not rewarded with more money after the fact (that would be hindsight).
 
 | Sleeve | Picks come from | Benchmark | Trading cost |
 |---|---|---|---|

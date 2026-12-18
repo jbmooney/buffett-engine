@@ -2,7 +2,7 @@
  "name": "Buffett Engine Fund (paper)",
  "capital": 100000,
  "start": "2026-12-18",
- "end": "2027-12-20",
+ "end": "2029-12-20",
  "cash_proxy": "BIL",
  "benchmarks": ["SPY", "IWM", "BRK-B"],
  "rebalance_band": 0.02,
