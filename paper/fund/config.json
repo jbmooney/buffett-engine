@@ -1,0 +1,18 @@
+{
+ "name": "Buffett Engine Fund (paper)",
+ "capital": 100000,
+ "start": "2026-12-18",
+ "end": "2027-12-20",
+ "cash_proxy": "BIL",
+ "benchmarks": ["SPY", "IWM", "BRK-B"],
+ "rebalance_band": 0.02,
+ "stale_days": 10,
+ "sleeves": {
+  "quality": {"weight": 0.3333, "source": "picks_20*-Q*.json", "cost": 0.001, "benchmark": "SPY",
+              "label": "Quality compounders (S&P 500 screen + owner-earnings DCF + 10-K read)"},
+  "smallcap": {"weight": 0.3333, "source": "picks_smallcap_*.json", "cost": 0.005, "benchmark": "IWM",
+               "label": "Small-cap deep read (every small-cap 10-K triaged, top 200 read in depth)"},
+  "partnership": {"weight": 0.3334, "source": "picks_partnership_*.json", "cost": 0.005, "benchmark": "IWM",
+                  "label": "Partnership (Graham generals, workouts, hidden assets; rest in T-bills)"}
+ }
+}

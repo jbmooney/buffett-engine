@@ -20,6 +20,14 @@ python run_phase3.py            # 10-K reader on the top 25 (25 API calls) + buy
 
 Raw downloads are cached in `~/.cache/buffett-engine` (override with `BUFFETT_DATA_DIR`).
 
+## The $100k paper fund
+
+`run_fund.py` runs $100,000 of paper money by the engine's own picks for 12 months from
+21 December 2026, in three sleeves (quality compounders, small-cap deep read, Partnership), with
+next-close fills, trading costs, T-bill cash and the engine's sell rules. GitHub Actions marks it to
+market every Friday (`.github/workflows/fund.yml`) and a weekly review emails a summary. Rules are in
+`paper/fund/policy.md`; the improvement backlog and the bar for real money are in `paper/fund/IMPROVEMENT.md`.
+
 ## Layout
 
 | File | What it does |

@@ -1,0 +1,51 @@
+name: Buffett Engine Fund
+
+# Weekly: fill orders, apply sell rules and mark the $100k paper fund to market (Fridays after the close).
+# Monthly: a new Partnership engine run on the 2nd (Feb-Dec; January's run is dispatched by hand),
+# which the fund's Partnership sleeve then follows. Needs the ANTHROPIC_API_KEY secret for the monthly run.
+on:
+  schedule:
+    - cron: "30 22 * * 5"
+    - cron: "0 15 2 2-12 *"
+  workflow_dispatch:
+    inputs:
+      partnership:
+        description: "Also run the Partnership engine first (about $25 of API credit)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fund
+  cancel-in-progress: false
+
+jobs:
+  fund:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Partnership engine (monthly)
+        if: ${{ github.event.schedule == '0 15 2 2-12 *' || inputs.partnership }}
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python run_partnership.py
+          python run_paper.py --record "$(ls -t paper/picks_partnership_*.json | head -1)"
+      - name: Mark the fund to market
+        run: python run_fund.py --filings
+      - name: Commit
+        run: |
+          git config user.name "buffett-engine bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add paper/ results/
+          git commit -m "Fund: week ending $(date +%F)" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push

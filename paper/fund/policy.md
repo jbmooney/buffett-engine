@@ -1,0 +1,58 @@
+# Buffett Engine Fund: rules (engine v1.0)
+
+A 12-month paper exercise: $100,000 run strictly by the Buffett Engine from the close of
+**21 December 2026** to **20 December 2027**, with a weekly email on what the engine saw and did.
+The point is not the return of one year. It is to find out, honestly and without hindsight,
+which parts of the engine work, and to improve them until the engine earns real money (see `IMPROVEMENT.md`).
+
+## Money and sleeves
+
+The fund is split into three equal sleeves, one per part of the engine. The split stays fixed for the
+year, so a sleeve that does well is not rewarded with more money after the fact (that would be hindsight).
+
+| Sleeve | Picks come from | Benchmark | Trading cost |
+|---|---|---|---|
+| Quality compounders ($33,330) | `paper/picks_YYYY-QN.json`, refreshed each quarter (14 Mar/Jun/Sep/Dec) | SPY | 0.1% a trade |
+| Small-cap deep read ($33,330) | `paper/picks_smallcap_*.json`, refreshed each April after 10-K season | IWM | 0.5% a trade |
+| Partnership ($33,340) | `paper/picks_partnership_*.json`, a new run on the 2nd of each month | IWM | 0.5% a trade |
+
+The fund as a whole is compared with SPY, IWM, Berkshire Hathaway (BRK-B) and T-bills (BIL).
+
+## How trades happen
+
+* A new picks file for a sleeve rebalances that sleeve to the file's target weights: names that left are
+  sold, new names bought, others trimmed or topped up when they are more than 2% of the sleeve off target.
+* Every order fills at the **close of the first trading day after the order is made**. Nothing is ever
+  bought at a price that was already known when the decision was made.
+* Cash that is not invested sits in T-bills (BIL total return). Dividends are reinvested.
+* Taxes are ignored. Trading costs cover commissions, spreads and price impact.
+
+## When the engine sells
+
+1. **Engine value reached.** Small caps sell at the engine's base value; Partnership generals and
+   hidden-asset plays sell at the conservative value. Checked at each Friday close, sold at the next close.
+2. **New picks.** A name the new picks file no longer holds is sold.
+3. **Deal done or delisted.** A holding with no price for 10 trading days is cashed out at its last price.
+4. **Thesis broken.** In the weekly review, Claude reads every new 8-K, 10-Q and deal filing of each
+   holding. A holding is sold only when the fact its valuation rests on is no longer true: a merger
+   terminated, an asset sale collapsed, a restatement or fraud, a going-concern warning, or new shares
+   diluting holders by more than 20%. A falling price alone is never a reason. Each such sale is a line in
+   `manual_exits.csv` with a link to the filing, so every judgement call is on the record.
+
+Workouts are held until the deal closes or breaks. Quality names are held until the next quarterly
+picks file drops them.
+
+## What runs when
+
+| When | What | Where |
+|---|---|---|
+| Fridays, after the close | Fill orders, apply sell rules, mark to market, list new filings, write `report.md` | GitHub Actions (`fund.yml`) |
+| Saturdays, 8:34 AM Toronto | Read the week's filings, decide thesis breaks, write the journal, email the summary | Claude scheduled task |
+| 2nd of each month | Partnership engine run (about $25 of API credit) | GitHub Actions (`fund.yml`) |
+| 14 Mar/Jun/Sep/Dec | New quality picks, plus the quarterly engine review | Claude scheduled task |
+| 20 April | Small-cap deep read (about $45) | GitHub Actions (`deepread.yml`) |
+
+## Changing the rules
+
+Rules change only at a quarterly review, never mid-quarter, and every change is logged in
+`IMPROVEMENT.md` with its reason and evidence and a new engine version number. Past trades are never edited.
