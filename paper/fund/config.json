@@ -10,22 +10,15 @@
   "IWC",
   "BRK-B"
  ],
- "rebalance_band": 0.02,
  "stale_days": 10,
  "sleeves": {
   "smallcap": {
-   "weight": 0.5,
    "source": "picks_smallcap_*.json",
-   "cost": 0.005,
-   "benchmark": "IWM",
-   "label": "Small-cap deep read (every small-cap 10-K triaged, top 200 read in depth)"
+   "label": "Small-cap deep read"
   },
   "partnership": {
-   "weight": 0.5,
    "source": "picks_partnership_*.json",
-   "cost": 0.005,
-   "benchmark": "IWM",
-   "label": "Partnership (Graham generals, workouts, hidden assets; rest in T-bills)"
+   "label": "Partnership (generals, workouts, hidden assets)"
   }
  },
  "liquidity": {
@@ -50,5 +43,14 @@
  },
  "shadow": {
   "quality": "picks_20*-Q*.json: S&P 500 quality picks, tracked on paper by run_paper.py and the scorecard, not funded (no edge in the survivorship-free backtest)"
+ },
+ "cost": 0.005,
+ "pool": {
+  "general_weight": 0.1,
+  "max_generals": 8,
+  "max_general_total": 0.7,
+  "max_workouts": 4,
+  "max_workout_total": 0.3,
+  "note": "One pool, as in the Buffett Partnership. Generals (cheap against value, incl. hidden assets): up to 8 and 70% of the fund; small-cap picks go in at 10% each, Partnership picks at the weight the run gives (15% for its two best, 10% otherwise). Workouts: up to 4 at 7.5%, at most 30%. The rest waits in T-bills."
  }
 }

@@ -12,8 +12,10 @@ Everything lives in paper/fund/:
   report.md          the latest weekly report; weekly/<date>.md keeps a copy of each
 
 Mechanics
-  * Two sleeves, half the capital each (small-cap deep read, Partnership), follow the engine's picks files in paper/.
-    A new picks file for a sleeve rebalances that sleeve to the new targets.
+  * One pool of money, run like the Buffett Partnership: every idea from the engine's picks files (small-cap
+    deep read, Partnership) competes for the same cash, within the pool limits in config.json (generals up to
+    8 and 70%, workouts up to 4 and 30%); whatever is not used waits in T-bills. Positions keep their
+    source, so each part of the engine still gets its own record.
   * Every order fills at the close of the first trading day after it is created, and no order is dated
     before the git commit that brought its picks file or exit line in (no hindsight).
   * Uninvested cash sits in T-bills (BIL total return). Dividends are reinvested (adjusted close).
@@ -22,8 +24,8 @@ Mechanics
   * Sell rules, checked at each run's latest close: small caps at the engine's base value,
     Partnership generals and hidden assets at the conservative value. Workouts are held until the deal
     closes; a holding with no price for 10 trading days (acquired or delisted) is cashed out at its last price.
-    Partnership generals and hidden assets are also sold after two years. Partnership picks files only add
-    names; small-cap and quality files replace the sleeve.
+    Generals and hidden assets are also sold after two years. A new picks file only adds names; holdings
+    leave through the sell rules, never because a later file does not list them again.
 """
 from __future__ import annotations
 
@@ -83,20 +85,23 @@ def pick_info(src: str, sym: str, asof: pd.Timestamp) -> dict:
     return best
 
 
-def targets(sleeve: str, batch: dict) -> dict[str, float]:
-    """Sleeve-relative target weight per symbol."""
-    picks = batch["picks"]
-    if sleeve == "partnership" or batch.get("weighted"):
-        return {p["symbol"]: float(p["weight"]) for p in picks}
-    n = max(len(picks), batch.get("slots", 0), 1)
-    return {p["symbol"]: 1 / n for p in picks}
+def role(pick: dict) -> str:
+    """'workout' (held to the deal's end) or 'general' (cheap against value; includes hidden assets)."""
+    return "workout" if pick.get("play") == "workout" else "general"
+
+
+def targets(pool: dict, batch: dict) -> dict[str, float]:
+    """Fund-level target weight per symbol, in the file's order."""
+    if batch.get("weighted"):
+        return {p["symbol"]: float(p["weight"]) for p in batch["picks"]}
+    return {p["symbol"]: pool["general_weight"] for p in batch["picks"]}
 
 
 def sell_price(sleeve: str, pick: dict) -> float | None:
     """The engine's own exit price for a holding, or None to hold."""
     if sleeve == "smallcap":
         return pick.get("value_base")
-    if sleeve == "partnership" and pick.get("play") in ("general", "hidden_asset"):
+    if sleeve == "partnership" and role(pick) == "general":
         return pick.get("conservative_value")
     return None
 
@@ -155,27 +160,40 @@ class Book:
         p = float(t["price"].iloc[-1]) if len(t) else float("nan")
         return p, p, (t["date"].iloc[-1] if len(t) else d)
 
-    def holdings(self, sleeve: str, d: pd.Timestamp) -> dict[str, float]:
-        """Units per symbol, in adjclose terms (value = units x adjclose)."""
-        t = self.trades[(self.trades["sleeve"] == sleeve) & (self.trades["date"] <= d)]
+    def holdings(self, sleeve: str | None, d: pd.Timestamp) -> dict[str, float]:
+        """Units per symbol, in adjclose terms (value = units x adjclose); sleeve None = the whole pool."""
+        t = self.trades[self.trades["date"] <= d]
+        if sleeve is not None:
+            t = t[t["sleeve"] == sleeve]
         u: dict[str, float] = {}
         for r in t.itertuples():
             n = r.dollars / self.mark(r.symbol, r.date)[1]
             u[r.symbol] = u.get(r.symbol, 0) + (n if r.side == "buy" else -n)
         return {k: v for k, v in u.items() if v > 1e-9}
 
-    def cash(self, sleeve: str, d: pd.Timestamp) -> float:
-        """Cash in dollars on d (held as T-bills)."""
+    def cash(self, d: pd.Timestamp) -> float:
+        """The pool's cash in dollars on d (held as T-bills)."""
         cfg, bil = self.cfg, self.cfg["cash_proxy"]
-        units = cfg["capital"] * cfg["sleeves"][sleeve]["weight"] / self.bil0
-        t = self.trades[(self.trades["sleeve"] == sleeve) & (self.trades["date"] <= d)]
+        units = cfg["capital"] / self.bil0
+        t = self.trades[self.trades["date"] <= d]
         for _, r in t.iterrows():
             flow = (-r["dollars"] if r["side"] == "buy" else r["dollars"]) - r["cost"]
             units += flow / self.px.at(bil, r["date"])[1]
         return units * self.px.at(bil, d)[1]
 
-    def value(self, sleeve: str, d: pd.Timestamp) -> float:
-        return self.cash(sleeve, d) + sum(u * self.mark(s, d)[1] for s, u in self.holdings(sleeve, d).items())
+    def positions(self, sleeve: str | None, d: pd.Timestamp) -> float:
+        return sum(u * self.mark(s, d)[1] for s, u in self.holdings(sleeve, d).items())
+
+    def value(self, d: pd.Timestamp) -> float:
+        return self.cash(d) + self.positions(None, d)
+
+    def source_return(self, sleeve: str, d: pd.Timestamp) -> float | None:
+        """Return on the money this part of the engine has put to work, costs included."""
+        t = self.trades[(self.trades["sleeve"] == sleeve) & (self.trades["date"] <= d)]
+        bought = t.loc[t.side == "buy", "dollars"].sum()
+        if not bought:
+            return None
+        return (self.positions(sleeve, d) + t.loc[t.side == "sell", "dollars"].sum() - t["cost"].sum()) / bought - 1
 
     def fill(self, d: pd.Timestamp, sleeve: str, sym: str, side: str, dollars: float, reason: str,
              at: tuple | None = None) -> None:
@@ -198,7 +216,7 @@ class Book:
 
     def cost_rate(self, sleeve: str, sym: str, d: pd.Timestamp) -> float:
         """Trading cost per dollar: the sleeve's base cost, raised for thinly traded stocks."""
-        base = self.cfg["sleeves"][sleeve]["cost"]
+        base = self.cfg["cost"]
         liq, adv = self.cfg.get("liquidity"), self.dollar_volume(sym, d)
         if not liq or adv is None:
             return base
@@ -219,41 +237,38 @@ class Book:
         if u > 0:
             self.fill(d, sleeve, sym, "sell", u * self.mark(sym, d)[1], reason, at)
 
-    def rebalance(self, d: pd.Timestamp, sleeve: str, batch_name: str, exited: list[str]) -> bool:
-        """Move the sleeve to the batch's targets. Partnership batches only add names: its holdings leave
-        through the sell rules, never because a later monthly run did not list them again.
-        Returns False if a buy had to be skipped for want of a price (the order is then retried)."""
-        batch = load_batch(batch_name)
-        add_only = sleeve == "partnership"
+    def add(self, d: pd.Timestamp, sleeve: str, batch_name: str, exited: list[str]) -> bool:
+        """Buy the batch's new names at their target weights of the whole fund, while the pool has room
+        (count and total limits for generals and workouts) and cash. Returns False if a buy had to be
+        skipped for want of a price (the order is then retried at the next close)."""
+        pool, batch = self.cfg["pool"], load_batch(batch_name)
+        src = self.cfg["sleeves"][sleeve]["source"]
         complete = True
-        tgt = {s: w for s, w in targets(sleeve, batch).items() if s not in exited}
-        nav = self.value(sleeve, d)
-        band = self.cfg["rebalance_band"] * nav
-        held = self.holdings(sleeve, d)
-        for s, u in ([] if add_only else held.items()):  # sells first
-            cur = u * self.mark(s, d)[1]
-            if s not in tgt:
-                self.sell_all(d, sleeve, s, f"not in {batch['batch']}")
-            elif cur - tgt[s] * nav > band:
-                self.fill(d, sleeve, s, "sell", cur - tgt[s] * nav, f"trim to target ({batch['batch']})")
-        for s, w in tgt.items():
-            if add_only and s in held:
+        for s, w in targets(pool, batch).items():
+            if s in exited or s in self.holdings(None, d):
+                continue
+            kind = role(next(p for p in batch["picks"] if p["symbol"] == s))
+            nav = self.value(d)
+            same = [(x, u) for sl in self.cfg["sleeves"] for x, u in self.holdings(sl, d).items()
+                    if role(pick_info(self.cfg["sleeves"][sl]["source"], x, d)) == kind]
+            used = sum(u * self.mark(x, d)[1] for x, u in same) / nav
+            room = pool[f"max_{kind}_total"] - used
+            if len(same) >= pool[f"max_{kind}s"] or room <= 0.01:
+                print(f"no room for {s}: {len(same)} {kind}s, {used:.0%} of the fund")
                 continue
             q = self.px.at(s, d)
             if q is None or q[2] < d - pd.Timedelta(days=5):
                 print(f"skip {s}: no price on {d:%Y-%m-%d}; order kept for the next close")
                 complete = False
                 continue
-            cur = held.get(s, 0) * q[1]
-            need = w * nav - cur
-            cash = self.cash(sleeve, d)
-            if need > band and cash > 1:
-                amt = min(need, cash / (1 + self.cost_rate(sleeve, s, d)))
-                why = self.too_illiquid(s, d, amt)
-                if why:
-                    print(f"not bought {s}: {why}")
-                    continue
-                self.fill(d, sleeve, s, "buy", amt, f"{batch['batch']} target {w:.1%}")
+            amt = min(w, room) * nav
+            amt = min(amt, self.cash(d) / (1 + self.cost_rate(sleeve, s, d)))
+            why = self.too_illiquid(s, d, amt)
+            if why:
+                print(f"not bought {s}: {why}")
+                continue
+            if amt > 0.005 * nav:
+                self.fill(d, sleeve, s, "buy", amt, f"{batch['batch']}: {kind}, target {w:.1%} of the fund")
         return complete
 
 
@@ -279,12 +294,12 @@ def run(list_filings: bool = False) -> None:
     book = Book(cfg, trades, px, inception)
     next_day = lambda d: cal[cal > d][0] if (cal > d).any() else None
 
-    # 1. New engine output -> rebalance orders; thesis-break exits from the weekly review -> exit orders.
+    # 1. New engine output -> add orders; thesis-break exits from the weekly review -> exit orders.
     for sleeve, sc in cfg["sleeves"].items():
         name = latest_batch(sc["source"], asof)
         if name and state["applied"].get(sleeve) != name:
             created = max(pd.Timestamp(load_batch(name)["date"]), start, git_date(PAPER / name))
-            state["pending"].append({"created": f"{created:%Y-%m-%d}", "sleeve": sleeve, "kind": "rebalance",
+            state["pending"].append({"created": f"{created:%Y-%m-%d}", "sleeve": sleeve, "kind": "add",
                                      "batch": name, "reason": f"new picks {name}"})
             state["applied"][sleeve] = name
             state["exited"][sleeve] = []
@@ -308,7 +323,7 @@ def run(list_filings: bool = False) -> None:
         if o["kind"] == "exit":
             book.sell_all(d, o["sleeve"], o["symbol"], o["reason"])
             state["exited"].setdefault(o["sleeve"], []).append(o["symbol"])
-        elif not book.rebalance(d, o["sleeve"], o["batch"], state["exited"].get(o["sleeve"], [])):
+        elif not book.add(d, o["sleeve"], o["batch"], state["exited"].get(o["sleeve"], [])):
             still.append({**o, "created": f"{d:%Y-%m-%d}"})
     state["pending"] = still
 
@@ -328,8 +343,7 @@ def run(list_filings: bool = False) -> None:
             first_buy = book.trades[(book.trades["sleeve"] == sleeve) & (book.trades["symbol"] == s)]["date"].min()
             if target and q[0] >= target:
                 reason = f"reached engine value {target:.2f}"
-            elif sleeve == "partnership" and pick.get("play") in ("general", "hidden_asset") \
-                    and asof - first_buy >= pd.Timedelta(days=730):
+            elif role(pick) == "general" and asof - first_buy >= pd.Timedelta(days=730):
                 reason = "held two years without reaching value (partnership rule)"
             else:
                 continue
@@ -352,13 +366,12 @@ def nav_series(book: Book, cfg: dict, cal, inception, asof) -> pd.DataFrame:
     days = cal[(cal >= inception) & (cal <= asof)]
     rows = []
     for d in days:
-        r = {"date": d}
+        r = {"date": d, "fund": book.value(d), "cash": book.cash(d)}
         for s in cfg["sleeves"]:
-            r[s] = book.value(s, d)
-        r["fund"] = sum(r[s] for s in cfg["sleeves"])
+            r[f"{s}_positions"] = book.positions(s, d)
         for b in cfg["benchmarks"] + [cfg["cash_proxy"]]:
             r[b] = cfg["capital"] * book.px.at(b, d)[1] / book.px.at(b, inception)[1]
-        r["cash_share"] = sum(book.cash(s, d) for s in cfg["sleeves"]) / r["fund"]
+        r["cash_share"] = r["cash"] / r["fund"]
         rows.append(r)
     nav = pd.DataFrame(rows).set_index("date")
     # The fair yardstick (IMPROVEMENT.md, test 2): SPY and T-bills mixed each day in the fund's own cash share.
@@ -412,36 +425,37 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
          f"**Value ${last['fund']:,.0f}**: {pct(last['fund'] / wk0['fund'] - 1)} this week, "
          f"{pct(last['fund'] / cap - 1)} since the start.", "",
          "| | This week | Since start | Worst drop |", "|---|---|---|---|"]
-    for col, label in [("fund", "**Fund**")] + [(s, s) for s in cfg["sleeves"]] + \
+    for col, label in [("fund", "**Fund**")] + \
             [(b, b) for b in cfg["benchmarks"]] + [("SPY+cash", "SPY + T-bills, same cash share"),
                                                 ("IWM+cash", "IWM + T-bills, same cash share"),
                                                 (cfg["cash_proxy"], "T-bills (BIL)")]:
-        base = cap if col in ["fund", "SPY+cash", "IWM+cash"] + cfg["benchmarks"] + [cfg["cash_proxy"]] else cap * cfg["sleeves"][col]["weight"]
+        base = cap
         L.append(f"| {label} | {pct(last[col] / wk0[col] - 1)} | {pct(last[col] / base - 1)} | "
                  f"{pct(drawdown(nav[col]))} |")
-    L += ["", f"Each sleeve is half the fund; sleeve returns are on their own half. "
-              f"Benchmarks are ${cap:,.0f} bought the same day.", ""]
-
+    cash = book.cash(asof)
+    L += ["", f"Benchmarks are ${cap:,.0f} bought the same day. The fund holds {max(cash, 0) / last['fund']:.0%} "
+              f"in T-bills (${cash:,.0f}).", "", "## Each part of the engine", "",
+          "| Source | Invested now | Return on money it used | Following |", "|---|---|---|---|"]
     for sleeve, sc in cfg["sleeves"].items():
-        name = state["applied"].get(sleeve)
-        v = book.value(sleeve, asof)
-        cash = book.cash(sleeve, asof)
-        L += [f"## {sleeve.title()}: ${v:,.0f} ({max(cash, 0) / v:.0%} in T-bills)", "", sc["label"] + ".",
-              f"Following `{name}`." if name else "No picks file yet.", ""]
-        held = book.holdings(sleeve, asof)
-        if held:
-            L += ["| Holding | Value | Weight | Return | Sell at | Price now |", "|---|---|---|---|---|---|"]
-            t = book.trades[book.trades["sleeve"] == sleeve]
-            rows = []
-            for s, u in held.items():
-                close, adj, _ = book.mark(s, asof)
-                ts = t[t["symbol"] == s]
-                invested = ts.loc[ts.side == "buy", "dollars"].sum() - ts.loc[ts.side == "sell", "dollars"].sum()
-                val = u * adj
-                tp = sell_price(sleeve, pick_info(sc["source"], s, asof))
-                rows.append((val, f"| {s} | ${val:,.0f} | {val / v:.0%} | {pct(val / invested - 1)} | "
-                                  f"{f'{tp:.2f}' if tp else 'hold'} | {close:.2f} |"))
-            L += [r for _, r in sorted(rows, reverse=True)] + [""]
+        r = book.source_return(sleeve, asof)
+        L.append(f"| {sc['label']} | ${book.positions(sleeve, asof):,.0f} | {pct(r) if r is not None else 'nothing bought yet'} | "
+                 f"{state['applied'].get(sleeve) or 'no picks file yet'} |")
+    held = [(sl, x, u) for sl in cfg["sleeves"] for x, u in book.holdings(sl, asof).items()]
+    if held:
+        L += ["", "## Holdings", "", "| Holding | Source | Kind | Value | Weight | Return | Sell at | Price now |",
+              "|---|---|---|---|---|---|---|---|"]
+        rows = []
+        for sl, x, u in held:
+            pick = pick_info(cfg["sleeves"][sl]["source"], x, asof)
+            close, adj, _ = book.mark(x, asof)
+            ts = book.trades[(book.trades["sleeve"] == sl) & (book.trades["symbol"] == x)]
+            invested = ts.loc[ts.side == "buy", "dollars"].sum() - ts.loc[ts.side == "sell", "dollars"].sum()
+            val = u * adj
+            tp = sell_price(sl, pick)
+            rows.append((val, f"| {x} | {sl} | {role(pick)} | ${val:,.0f} | {val / last['fund']:.0%} | "
+                              f"{pct(val / invested - 1)} | {f'{tp:.2f}' if tp else 'hold'} | {close:.2f} |"))
+        L += [r for _, r in sorted(rows, reverse=True)]
+    L.append("")
 
     recent = book.trades[book.trades["date"] > asof - pd.Timedelta(days=7)]
     L += ["## Trades this week", ""]

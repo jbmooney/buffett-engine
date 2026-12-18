@@ -9,17 +9,30 @@ December; December 2028 is the first point at which the real-money bar in `IMPRO
 The point is not the return of one year. It is to find out, honestly and without hindsight,
 which parts of the engine work, and to improve them until the engine earns real money (see `IMPROVEMENT.md`).
 
-## Money and sleeves
+## One pool of money
 
-The fund is split into two equal sleeves, the parts of the engine where an edge is plausible: small and
-odd companies that big investors can't buy and nobody has time to read. The split stays fixed for each
-year (it can change only at the December checkpoint, by a logged rule change), so a sleeve that does
-well is not rewarded with more money after the fact (that would be hindsight).
+The fund is one pool, run the way the Buffett Partnership was: every idea the engine finds competes for
+the same cash, and whatever is not used waits in T-bills. Nothing is reserved for any part of the engine,
+so when the small-cap read finds bargains and the Partnership run finds none (or the other way round),
+the money goes where the ideas are.
 
-| Sleeve | Picks come from | Benchmark |
+| Kind | What it is | Limits |
 |---|---|---|
-| Small-cap deep read ($50,000) | `paper/picks_smallcap_*.json`, refreshed each April after 10-K season | IWM, IWC |
-| Partnership ($50,000) | `paper/picks_partnership_*.json`, a new run on the 2nd of each month | IWM, T-bills |
+| Generals | Cheap against a conservative value: small-cap deep-read buys, Graham generals, hidden-asset plays | Up to 8 positions and 70% of the fund. Small-cap picks go in at 10% each; Partnership picks at the weight its run gives (15% for its two best, 10% otherwise) |
+| Workouts | Mergers, tenders, spin-offs, liquidations with a timetable | Up to 4 at 7.5% each, at most 30%, only if the expected annual return after break risk is at least 12% |
+| T-bills | Everything else | No limit. Nothing is forced |
+
+Ideas come from two parts of the engine, and each position keeps its source, so the weekly report shows
+how much money each part has put to work and what it earned on it:
+
+| Source | Picks file | Refreshed |
+|---|---|---|
+| Small-cap deep read | `paper/picks_smallcap_*.json` | each April, after 10-K season |
+| Partnership run | `paper/picks_partnership_*.json` | the 2nd of each month |
+
+When the pool is full, a new idea waits (it is not bought later at a better-known price; it simply
+isn't bought). Ranking ideas from both sources against each other when there is too little room is
+backlog item 26.
 
 The fund as a whole is compared with SPY, IWM, IWC (micro caps), Berkshire Hathaway, T-bills, and
 SPY and IWM each mixed with T-bills in the fund's own cash share.
@@ -35,8 +48,7 @@ order larger than 10% of a day's trading, because those returns could not be had
 
 ## How trades happen
 
-* A new picks file for a sleeve rebalances that sleeve to the file's target weights: names that left are
-  sold, new names bought, others trimmed or topped up when they are more than 2% of the sleeve off target.
+* A new picks file adds its names at their target weights while the pool has room and cash.
 * Every order fills at the **close of the first trading day after the order is made**, and an order is
   never dated before the git commit that brought in its picks file or exit line. Nothing is ever
   bought at a price that was already known when the decision was made.
@@ -48,8 +60,9 @@ order larger than 10% of a day's trading, because those returns could not be had
 
 1. **Engine value reached.** Small caps sell at the engine's base value; Partnership generals and
    hidden-asset plays sell at the conservative value. Checked at each Friday close, sold at the next close.
-2. **New picks.** A name the new small-cap picks file no longer holds is sold. Partnership files
-   only add names: its holdings leave through rules 1, 3 and 4, or after two years for generals and hidden assets.
+2. **Two years.** A general that has not reached its value after two years is sold (Buffett's rule).
+   A new picks file only adds names: holdings leave through these rules, never because a later file
+   does not list them again.
 3. **Deal done or delisted.** A holding with no price for 10 trading days is cashed out at its last price.
 4. **Thesis broken.** In the weekly review, Claude reads every new 8-K, 10-Q and deal filing of each
    holding. A holding is sold only when the fact its valuation rests on is no longer true: a merger

@@ -10,7 +10,8 @@ moves the goalposts later.
 
 2. **The yardsticks are fixed now.** The fund is measured against SPY (the S&P 500), IWM (small caps), IWC
    (micro caps), Berkshire Hathaway and T-bills, and against SPY and IWM mixed with T-bills in the fund's
-   own cash share. Each sleeve is measured against its own style benchmark. We will not pick
+   own cash share. Each source of ideas (small-cap read, Partnership run) is
+   measured on the money it put to work. We will not pick
    a friendlier benchmark later.
 
 3. **Relative results matter most.** In a year the market falls 20% and the fund falls 10%, the engine
@@ -27,7 +28,7 @@ moves the goalposts later.
 6. **No tinkering mid-stream.** Rules change only at a quarterly review, with evidence, a version number
    and a note in `IMPROVEMENT.md`. Sleeve sizes change only in December. Past trades are never edited.
 
-7. **Nothing is forced.** If the engine finds nothing cheap enough, the money waits in T-bills. A sleeve
+7. **Nothing is forced.** If the engine finds nothing cheap enough, the money waits in T-bills. A fund
    that sits in cash is an honest result, not a failure to act.
 
 8. **Reporting.** A short email every Saturday for building the engine. A partner letter each January

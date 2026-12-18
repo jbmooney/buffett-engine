@@ -13,9 +13,10 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 
 1. **Same rules for the last 12 months.** No change to a buy, sell or sizing rule in the final year
    before a checkpoint. Bug fixes and reporting changes don't count.
-2. **Beats its own style benchmark, fairly.** Each sleeve is compared with its style benchmark (IWM;
-   IWC for micro caps) mixed with T-bills in the same cash share the sleeve held each day, and must
-   beat it over the whole period after costs.
+2. **Beats its own style benchmark, fairly.** The fund is compared with its style benchmark (IWM;
+   IWC for micro caps) mixed with T-bills in the same cash share it held each day, and must beat it
+   over the whole period after costs. Each source of ideas must earn more on the money it used than
+   IWM did over the same holding periods, or it is cut or rebuilt.
 3. **Beats the real alternative.** The fund as a whole must beat plain SPY over the whole period.
    That is partly a bet on small-cap value versus mega-cap tech, but owning SPY is what this money
    would otherwise do, so the engine has to clear it.
@@ -78,13 +79,20 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 | 23 | Freshness check before every buy: read every filing between the last 10-K and the trade date | Outside review and IMXI/AIV/STRS; extends item 1 to the Partnership and to fills | Open, top priority |
 | 24 | Normalised maintenance capex instead of min(capex, D&A) | Outside review: understates upkeep in capital-heavy or inflationary businesses | With item 15 |
 | 25 | Walk-forward test on filings published after the models' training cutoff | The only clean history for the AI reader | Open |
+| 26 | Rank ideas across sources when the pool is full (expected value per unit of downside, against T-bills) | Outside review: one pool where every general and workout competes. Today the first to arrive gets the room | Open |
+| 27 | Workout model: filing-sourced break price (pre-announcement price, adjusted for the market), close-probability range, and risk/reward, not just the spread | Outside review. The analyst already gives a downside value and probability; make the break price explicit and checked | Open |
+| 28 | Deal-milestone watch: re-read 8-Ks, proxies, antitrust and financing news on every workout weekly and re-price | Outside review; the weekly review does this by hand today | Open |
+| 29 | Activist signal: SC 13D filings, insider cluster buying and "strategic alternatives" announcements as catalysts for generals (the Partnership's "controls", borrowed) | Outside review: a cheap net-net with an activist is a different bet from one without | Open |
+| 30 | Melting ice cube: recompute liquidation value per share each quarter from the 10-Q; sell early if it is shrinking (burn, dilution, pay) | Outside review | Open |
+| 31 | Odd-lot tenders and spin-off Form 10s as extra workout sources | Outside review; spin-offs are already searched (10-12B/G) | Open |
+| 32 | Footnote hunt for hidden assets: land at old cost, unconsolidated stakes, securities, NOLs, overfunded pensions | Outside review; overlaps item 17 | Open |
 | 11 | Read the 10-Ks of the main competitors | A moat is relative; the company's own report always says its position is strong | Open |
 
 ## Version history
 
 | Version | From | Change |
 |---|---|---|
-| 1.0 | 2026-12-21 | Launch: three equal sleeves, rules in `policy.md`. Two sleeves (small-cap deep read, Partnership), 50/50; the S&P 500 quality picks are an unfunded shadow. Liquidity-based trading costs. Pre-launch fixes from the Fable review: dividends and splits counted, Partnership files only add names, 2-year rule for generals coded, orders never dated before their git commit, missing prices retried |
+| 1.0 | 2026-12-21 | Launch, rules in `policy.md`. One pool of money (generals up to 8 and 70%, workouts up to 4 and 30%, rest T-bills) fed by the small-cap deep read and the Partnership run; the S&P 500 quality picks are an unfunded shadow. Liquidity-based trading costs. Pre-launch fixes from the Fable review: dividends and splits counted, Partnership files only add names, 2-year rule for generals coded, orders never dated before their git commit, missing prices retried |
 
 ## Weekly log
 
