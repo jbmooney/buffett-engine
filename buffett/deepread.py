@@ -193,7 +193,8 @@ def archive(client: anthropic.Anthropic, bid: str) -> Path:
     path = ARCHIVE / f"{bid}.jsonl.gz"
     if not path.exists():
         ARCHIVE.mkdir(parents=True, exist_ok=True)
-        with gzip.open(path, "wt") as f:
+        tmp = path.with_suffix(".tmp")  # renamed only when complete, so a failed download is retried
+        with gzip.open(tmp, "wt") as f:
             for r in client.messages.batches.results(bid):
                 row = {"custom_id": r.custom_id, "status": r.result.type}
                 if r.result.type == "succeeded":
@@ -201,6 +202,7 @@ def archive(client: anthropic.Anthropic, bid: str) -> Path:
                     row |= {"model": m.model, "stop_reason": m.stop_reason,
                             "text": next((b.text for b in m.content if b.type == "text"), "")}
                 f.write(json.dumps(row) + "\n")
+        tmp.rename(path)
     return path
 
 

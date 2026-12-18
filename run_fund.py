@@ -106,29 +106,43 @@ def sell_price(sleeve: str, pick: dict) -> float | None:
     return None
 
 
+PRICE_CACHE = FUND / "prices"   # last full series Yahoo served for each symbol, committed with the fund
+
+
 class Prices:
+    """Daily prices from Yahoo. Every series is saved to paper/fund/prices/, whole, each run: Yahoo drops
+    the history of acquired and delisted tickers (404), and the fund still has to value and sell them
+    from the last series it saw. Any other failure stops the run, so a rate limit is never mistaken
+    for a delisting."""
+
     def __init__(self, start: pd.Timestamp):
         self.start, self.cache = start - pd.Timedelta(days=10), {}
 
     def __call__(self, sym: str) -> pd.DataFrame:
-        if sym not in self.cache:
+        if sym in self.cache:
+            return self.cache[sym]
+        saved = PRICE_CACHE / f"{sym}.csv"
+        for attempt in range(4):  # Yahoo rate-limits now and then
             try:
-                for attempt in range(4):  # Yahoo rate-limits now and then
-                    try:
-                        px = daily(sym, f"{self.start:%Y-%m-%d}")
-                        break
-                    except Exception as e:
-                        if "404" in str(e) or attempt == 3:
-                            raise
-                        time.sleep(5 * (attempt + 1))
-                now = pd.Timestamp.now(tz="America/New_York")
-                if now.hour * 60 + now.minute < 16 * 60 + 30:  # today's bar is not a close yet
-                    px = px[px.index < now.tz_localize(None).normalize()]
-                self.cache[sym] = px
-            except Exception as e:  # delisted or unknown: treated as no price
-                print(f"no prices for {sym}: {e}")
-                self.cache[sym] = pd.DataFrame(columns=["close", "adjclose"])
-        return self.cache[sym]
+                px = daily(sym, f"{self.start:%Y-%m-%d}")
+                break
+            except Exception as e:
+                if "404" in str(e):
+                    px = pd.read_csv(saved, index_col=0, parse_dates=True) if saved.exists() else \
+                        pd.DataFrame(columns=["close", "adjclose", "volume"], index=pd.DatetimeIndex([]))
+                    print(f"{sym}: Yahoo has no prices (404); using the {len(px)} saved days")
+                    self.cache[sym] = px
+                    return px
+                if attempt == 3:
+                    raise SystemExit(f"Yahoo failed for {sym} ({e}); stopping so nothing is mispriced. Run again later.")
+                time.sleep(10 * (attempt + 1))
+        now = pd.Timestamp.now(tz="America/New_York")
+        if now.hour * 60 + now.minute < 16 * 60 + 30:  # today's bar is not a close yet
+            px = px[px.index < now.tz_localize(None).normalize()]
+        PRICE_CACHE.mkdir(parents=True, exist_ok=True)
+        px.to_csv(saved)
+        self.cache[sym] = px
+        return px
 
     def at(self, sym: str, d: pd.Timestamp) -> tuple[float, float, pd.Timestamp] | None:
         """(close, adjclose, date) on d, or the last one before it."""
@@ -171,9 +185,29 @@ class Book:
             t = t[t["sleeve"] == sleeve]
         u: dict[str, float] = {}
         for r in t.itertuples():
-            n = r.dollars / self.mark(r.symbol, r.date)[1]
-            u[r.symbol] = u.get(r.symbol, 0) + (n if r.side == "buy" else -n)
+            if r.side == "sell":  # every sale is of the whole position
+                u[r.symbol] = 0.0
+            else:
+                u[r.symbol] = u.get(r.symbol, 0) + r.dollars / self.mark(r.symbol, r.date)[1]
         return {k: v for k, v in u.items() if v > 1e-9}
+
+    def lot(self, sleeve: str, sym: str) -> pd.DataFrame:
+        """The buys of the position now held (after its last sale, if it was held before)."""
+        t = self.trades[(self.trades["sleeve"] == sleeve) & (self.trades["symbol"] == sym)]
+        sells = t.loc[t.side == "sell", "date"]
+        if len(sells):
+            t = t[t["date"] > sells.max()]
+        return t[t.side == "buy"]
+
+    def target(self, sleeve: str, sym: str, pick: dict) -> float | None:
+        """The engine's sell price in today's (split-adjusted) dollars. The pick's value is in dollars of
+        the pick date; today's series at the first buy, over the price actually paid, is the split factor."""
+        tp = sell_price(sleeve, pick)
+        buys = self.lot(sleeve, sym)
+        if not tp or buys.empty:
+            return tp
+        then = self.px.at(sym, buys["date"].min())
+        return tp * (then[0] / buys["price"].iloc[0]) if then else tp
 
     def cash(self, d: pd.Timestamp) -> float:
         """The pool's cash in dollars on d (held as T-bills)."""
@@ -241,15 +275,15 @@ class Book:
         if u > 0:
             self.fill(d, sleeve, sym, "sell", u * self.mark(sym, d)[1], reason, at)
 
-    def add(self, d: pd.Timestamp, sleeve: str, batch_name: str, exited: list[str]) -> bool:
+    def add(self, d: pd.Timestamp, sleeve: str, batch_name: str, exited: list[str],
+            only: set[str] | None = None) -> set[str]:
         """Buy the batch's new names at their target weights of the whole fund, while the pool has room
-        (count and total limits for generals and workouts) and cash. Returns False if a buy had to be
-        skipped for want of a price (the order is then retried at the next close)."""
+        (count and total limits for generals and workouts) and cash. Names skipped for room or liquidity
+        are simply not bought. Returns the names that had no price on d, to be tried at later closes."""
         pool, batch = self.cfg["pool"], load_batch(batch_name)
-        src = self.cfg["sleeves"][sleeve]["source"]
-        complete = True
+        missing: set[str] = set()
         for s, w in targets(pool, batch).items():
-            if s in exited or s in self.holdings(None, d):
+            if (only is not None and s not in only) or s in exited or s in self.holdings(None, d):
                 continue
             ban = self.banned.get(s)
             if ban and d - pd.Timestamp(ban) < pd.Timedelta(days=365):
@@ -266,8 +300,8 @@ class Book:
                 continue
             q = self.px.at(s, d)
             if q is None or q[2] < d - pd.Timedelta(days=5):
-                print(f"skip {s}: no price on {d:%Y-%m-%d}; order kept for the next close")
-                complete = False
+                print(f"skip {s}: no price on {d:%Y-%m-%d}; trying the next close")
+                missing.add(s)
                 continue
             amt = min(w, room) * nav
             amt = min(amt, self.cash(d) / (1 + self.cost_rate(sleeve, s, d)))
@@ -277,7 +311,7 @@ class Book:
                 continue
             if amt > 0.005 * nav:
                 self.fill(d, sleeve, s, "buy", amt, f"{batch['batch']}: {kind}, target {w:.1%} of the fund")
-        return complete
+        return missing
 
 
 # ---------------------------------------------------------------- one run
@@ -333,8 +367,21 @@ def run(list_filings: bool = False) -> None:
         if o["kind"] == "exit":
             book.sell_all(d, o["sleeve"], o["symbol"], o["reason"])
             state["exited"].setdefault(o["sleeve"], []).append(o["symbol"])
-        elif not book.add(d, o["sleeve"], o["batch"], state["exited"].get(o["sleeve"], [])):
-            still.append({**o, "created": f"{d:%Y-%m-%d}"})
+        else:
+            # Names with no price are tried at each later close, for up to stale_days closes, then dropped.
+            only, first = set(o["only"]) if o.get("only") else None, pd.Timestamp(o.get("first_try", d))
+            while d is not None and d <= asof:
+                only = book.add(d, o["sleeve"], o["batch"], state["exited"].get(o["sleeve"], []), only)
+                if not only:
+                    break
+                if len(cal[(cal >= first) & (cal <= d)]) >= cfg["stale_days"]:
+                    print(f"gave up on {sorted(only)}: no price for {cfg['stale_days']} closes")
+                    only = set()
+                    break
+                d = next_day(d)
+            if only:
+                still.append({**o, "created": f"{asof:%Y-%m-%d}", "only": sorted(only),
+                              "first_try": f"{first:%Y-%m-%d}"})
     state["pending"] = still
 
     # 3. Sell rules at the latest close; stale prices (acquired / delisted) cashed out at the last price.
@@ -349,15 +396,8 @@ def run(list_filings: bool = False) -> None:
                 continue
             if s in pending_syms:
                 continue
-            buys = book.trades[(book.trades["sleeve"] == sleeve) & (book.trades["symbol"] == s)
-                               & (book.trades["side"] == "buy")]
-            first_buy = buys["date"].min()
-            target = sell_price(sleeve, pick)
-            if target:
-                # The target is in dollars of the pick date; Yahoo's closes are split-adjusted. Today's series
-                # at the first buy, over the price actually paid, is the split factor since then.
-                then = book.px.at(s, first_buy)
-                target *= (then[0] / buys["price"].iloc[0]) if then else 1.0
+            first_buy = book.lot(sleeve, s)["date"].min()
+            target = book.target(sleeve, s, pick)
             if target and q[0] >= target:
                 reason = f"reached engine value {target:.2f}"
             elif role(pick) == "general" and asof - first_buy >= pd.Timedelta(days=730):
@@ -465,10 +505,9 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
         for sl, x, u in held:
             pick = pick_info(cfg["sleeves"][sl]["source"], x, asof)
             close, adj, _ = book.mark(x, asof)
-            ts = book.trades[(book.trades["sleeve"] == sl) & (book.trades["symbol"] == x)]
-            invested = ts.loc[ts.side == "buy", "dollars"].sum() - ts.loc[ts.side == "sell", "dollars"].sum()
+            invested = book.lot(sl, x)["dollars"].sum()
             val = u * adj
-            tp = sell_price(sl, pick)
+            tp = book.target(sl, x, pick)
             rows.append((val, f"| {x} | {sl} | {role(pick)} | ${val:,.0f} | {val / last['fund']:.0%} | "
                               f"{pct(val / invested - 1)} | {f'{tp:.2f}' if tp else 'hold'} | {close:.2f} |"))
         L += [r for _, r in sorted(rows, reverse=True)]
@@ -484,7 +523,7 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
     near = []
     for sleeve, sc in cfg["sleeves"].items():
         for s in book.holdings(sleeve, asof):
-            tp = sell_price(sleeve, pick_info(sc["source"], s, asof))
+            tp = book.target(sleeve, s, pick_info(sc["source"], s, asof))
             if tp:
                 gap = tp / book.mark(s, asof)[0] - 1
                 if 0 < gap <= 0.10:

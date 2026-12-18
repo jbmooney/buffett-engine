@@ -51,7 +51,8 @@ def check(obj, source: str) -> dict:
     qs = quotes_in(obj)
     missing = [q for q in qs if not found(q, src)]
     n = len(qs)
-    return {"quotes": n, "found": n - len(missing), "share": (n - len(missing)) / n if n else 1.0,
+    # No quotes at all is no evidence at all: share 0, so a pass without quotes is dropped.
+    return {"quotes": n, "found": n - len(missing), "share": (n - len(missing)) / n if n else 0.0,
             "missing": missing}
 
 

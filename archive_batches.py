@@ -12,6 +12,9 @@ client = anthropic.Anthropic()
 n = 0
 for b in client.messages.batches.list(limit=100):
     if b.processing_status == "ended":
-        print(archive(client, b.id))
-        n += 1
+        try:
+            print(archive(client, b.id))
+            n += 1
+        except Exception as e:  # expired or unreachable: skip it, keep the rest
+            print(f"{b.id}: not archived ({e})")
 print(f"{n} batches archived")

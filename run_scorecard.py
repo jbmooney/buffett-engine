@@ -66,10 +66,17 @@ def predictions() -> list[dict]:
 
 def score(pred: dict) -> dict:
     try:
-        px = daily(pred["symbol"], pred["entry_date"])["close"]
+        full = daily(pred["symbol"], pred["entry_date"])["close"]
     except Exception:
-        return {**pred, "verdict": "no prices"}
-    px = px[px.index > pd.Timestamp(pred["entry_date"])]
+        return {**pred, "price_now": float("nan"), "progress": None, "hit_date": "", "floor_broken": False,
+                "verdict": "no prices"}
+    # Values are in dollars of the pick date; Yahoo's closes are split-adjusted. Rescale by the split factor
+    # (today's series on the entry date over the price recorded then).
+    then = full[full.index <= pd.Timestamp(pred["entry_date"])]
+    f = float(then.iloc[-1]) / pred["entry"] if len(then) and pred["entry"] else 1.0
+    pred = {**pred, "entry": pred["entry"] * f, "value": pred["value"] * f,
+            "floor": float(pred["floor"]) * f if pred["floor"] is not None else None}
+    px = full[full.index > pd.Timestamp(pred["entry_date"])]
     now = float(px.iloc[-1]) if len(px) else pred["entry"]
     hits = px[px >= pred["value"]]
     gap = pred["value"] - pred["entry"]
@@ -117,7 +124,7 @@ def main() -> None:
     for r in rows.sort_values(["batch", "symbol"]).itertuples():
         prog = f"{r.progress:.0%}" if pd.notna(getattr(r, "progress", None)) else "n/a"
         L.append(f"| {r.batch} | {r.symbol} | {r.entry:.2f} | {r.value:.2f} | {getattr(r, 'price_now', float('nan')):.2f} | "
-                 f"{prog} | {'yes' if r.floor_broken else ''} | {r.verdict}{' ' + r.hit_date if r.hit_date else ''} |")
+                 f"{prog} | {'yes' if r.floor_broken else ''} | {r.verdict}{' ' + r.hit_date if isinstance(r.hit_date, str) and r.hit_date else ''} |")
     (RESULTS / "scorecard.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
