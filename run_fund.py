@@ -149,7 +149,11 @@ class Book:
 
     def __init__(self, cfg: dict, trades: pd.DataFrame, px: Prices, inception: pd.Timestamp):
         self.cfg, self.trades, self.px, self.inception = cfg, trades, px, inception
-        self.bil0 = px.at(cfg["cash_proxy"], inception)[1]
+        self.banned: dict[str, str] = {}
+        bil = px.at(cfg["cash_proxy"], inception)
+        if bil is None:  # no T-bill prices means no honest cash balance: stop rather than guess
+            raise SystemExit(f"no {cfg['cash_proxy']} prices from Yahoo; try again later")
+        self.bil0 = bil[1]
 
     def mark(self, sym: str, d: pd.Timestamp) -> tuple[float, float, pd.Timestamp]:
         """(close, adjclose, date) on or before d; with no price history at all, the last fill price."""
@@ -247,6 +251,10 @@ class Book:
         for s, w in targets(pool, batch).items():
             if s in exited or s in self.holdings(None, d):
                 continue
+            ban = self.banned.get(s)
+            if ban and d - pd.Timestamp(ban) < pd.Timedelta(days=365):
+                print(f"not bought {s}: sold on a broken thesis {ban}; barred for a year")
+                continue
             kind = role(next(p for p in batch["picks"] if p["symbol"] == s))
             nav = self.value(d)
             same = [(x, u) for sl in self.cfg["sleeves"] for x, u in self.holdings(sl, d).items()
@@ -292,6 +300,7 @@ def run(list_filings: bool = False) -> None:
     state["inception"] = f"{inception:%Y-%m-%d}"
     asof = min(cal[-1], pd.Timestamp(cfg["end"]) + pd.Timedelta(days=6))
     book = Book(cfg, trades, px, inception)
+    book.banned = state.setdefault("banned", {})  # thesis-break sales: never reset by a new picks file
     next_day = lambda d: cal[cal > d][0] if (cal > d).any() else None
 
     # 1. New engine output -> add orders; thesis-break exits from the weekly review -> exit orders.
@@ -312,6 +321,7 @@ def run(list_filings: bool = False) -> None:
             state["pending"].append({"created": f"{created:%Y-%m-%d}", "sleeve": m["sleeve"], "kind": "exit",
                                      "symbol": m["symbol"], "reason": f"review: {m['reason']}"})
             state["manual_done"].append(key)
+            state["banned"][m["symbol"]] = f"{created:%Y-%m-%d}"
 
     # 2. Fill every order whose fill day (first close after it was created) has arrived. Exits go first.
     still = []
@@ -339,8 +349,15 @@ def run(list_filings: bool = False) -> None:
                 continue
             if s in pending_syms:
                 continue
+            buys = book.trades[(book.trades["sleeve"] == sleeve) & (book.trades["symbol"] == s)
+                               & (book.trades["side"] == "buy")]
+            first_buy = buys["date"].min()
             target = sell_price(sleeve, pick)
-            first_buy = book.trades[(book.trades["sleeve"] == sleeve) & (book.trades["symbol"] == s)]["date"].min()
+            if target:
+                # The target is in dollars of the pick date; Yahoo's closes are split-adjusted. Today's series
+                # at the first buy, over the price actually paid, is the split factor since then.
+                then = book.px.at(s, first_buy)
+                target *= (then[0] / buys["price"].iloc[0]) if then else 1.0
             if target and q[0] >= target:
                 reason = f"reached engine value {target:.2f}"
             elif role(pick) == "general" and asof - first_buy >= pd.Timedelta(days=730):

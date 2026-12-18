@@ -55,7 +55,7 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 
 | # | Idea | Why | Status |
 |---|---|---|---|
-| 1 | Small-cap deep read must read the latest 10-Q and 8-Ks, not only the 10-K | IMXI was picked on a $16 merger that Western Union had already walked away from (8-K, 12 Nov 2026). Caught before launch and sold out of the plan | Open: due before the April 2027 run |
+| 1 | (Done 18 Dec: deep reads now get the latest 10-Q and 8-Ks and are told they override the 10-K) Small-cap deep read must read the latest 10-Q and 8-Ks, not only the 10-K | IMXI was picked on a $16 merger that Western Union had already walked away from (8-K, 12 Nov 2026). Caught before launch and sold out of the plan | Open: due before the April 2027 run |
 | 2 | Partnership kill filter may be too strict | The December trial passed 0 of 5 reads; a sleeve that is always in T-bills teaches nothing | Watch the January run's pass rate |
 | 3 | Looser small-cap buy rule | Blind backtest: the strict rule bought 3 times in 8 years; the ranked top 10 returned +22%/yr vs IWM +7% (with survivor and leakage caveats) | Needs a cleaner test |
 | 4 | Mid-cycle (normalized) valuation for quality picks | Helped in 3 of 4 backtest periods, small samples | Test at the March review |
@@ -70,7 +70,7 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 | 14 | (Done: removed from the fund before launch, kept as an unfunded shadow) Quality sleeve is Claude's judgment, not the engine's mechanical buy list | Fable review: only ADBE is an engine BUY; 6 of 12 picks sit above engine value; moat reads were an in-session pass on excerpts. Sleeve relabelled; next: a mechanical shadow sleeve of engine BUYs only, and the full API moat read | Open (March review) |
 | 15 | DCF fixes: subtract stock-based pay, mid-cycle base, cap growth for eroding moats, allow negative growth | Fable review: 10% growth = ~24x owner earnings, 0% = ~11x; ADBE's stock pay is 27% of net income | Open (test on Sharadar data) |
 | 16 | Re-check small-cap values against distributions and events since the 10-K | AIV and STRS paid $1.30 and $5.00 liquidating distributions after the 10-K the read used; both fail the buy rule on current facts and were dropped before launch | Folded into item 1 |
-| 17 | Give the Partnership reader the financial-statement notes, not mostly Business and MD&A; keep 8-K exhibits | Fable review: ~50k of 140k characters reach the notes, where hidden assets and debt terms sit | Open |
+| 17 | (Done 18 Dec: Business 15k, MD&A 30k, key notes found by heading and guaranteed a place) Give the Partnership reader the financial-statement notes, not mostly Business and MD&A; keep 8-K exhibits | Fable review: ~50k of 140k characters reach the notes, where hidden assets and debt terms sit | Open |
 | 18 | Small-cap sell targets should drop by any distribution paid while held | A liquidating distribution lowers the remaining value per share | Open |
 | 19 | Quote check should also test that a quote supports its claim, and require 100% found | Fable review | Open |
 | 20 | Poison-pill test: plant realistic traps (related-party lease, warrant overhang, covenant breach, going concern, customer concentration) in 20 real filings and check the kill filter and analyst catch them | Outside review: the only fast test of whether the reader catches traps | Open (January, ~$5) |
@@ -86,13 +86,15 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 | 30 | Melting ice cube: recompute liquidation value per share each quarter from the 10-Q; sell early if it is shrinking (burn, dilution, pay) | Outside review | Open |
 | 31 | Odd-lot tenders and spin-off Form 10s as extra workout sources | Outside review; spin-offs are already searched (10-12B/G) | Open |
 | 32 | Footnote hunt for hidden assets: land at old cost, unconsolidated stakes, securities, NOLs, overfunded pensions | Outside review; overlaps item 17 | Open |
+| 33 | Trailing-twelve-month cash burn from 10-Q year-to-date figures (annual OCF can be 15 months stale) | Outside code review. Mitigated: the Partnership reader gets the latest 10-Q and is told the code figure is last fiscal year | Open |
+| 34 | Find dissolution and liquidation plans in ordinary proxies (`events.is_dissolution` is written but not used) | Outside code review | Open |
 | 11 | Read the 10-Ks of the main competitors | A moat is relative; the company's own report always says its position is strong | Open |
 
 ## Version history
 
 | Version | From | Change |
 |---|---|---|
-| 1.0 | 2026-12-21 | Launch, rules in `policy.md`. One pool of money (generals up to 8 and 70%, workouts up to 4 and 30%, rest T-bills) fed by the small-cap deep read and the Partnership run; the S&P 500 quality picks are an unfunded shadow. Liquidity-based trading costs. Pre-launch fixes from the Fable review: dividends and splits counted, Partnership files only add names, 2-year rule for generals coded, orders never dated before their git commit, missing prices retried |
+| 1.0 | 2026-12-21 | Launch, rules in `policy.md`. One pool of money (generals up to 8 and 70%, workouts up to 4 and 30%, rest T-bills) fed by the small-cap deep read and the Partnership run; the S&P 500 quality picks are an unfunded shadow. Liquidity-based trading costs. Pre-launch fixes from the Fable review and two outside code reviews: split-proof sell targets, one-year bar on names sold for a broken thesis, workouts net of round-trip costs with a 3% minimum net spread, notes-first 10-K packing for the Partnership reader, 10-Q and 8-Ks in small-cap deep reads, no paid reads of stocks trading under $250k a day, minority interest and restricted cash out of NCAV, S-4 deals searched; dividends and splits counted, Partnership files only add names, 2-year rule for generals coded, orders never dated before their git commit, missing prices retried |
 
 ## Weekly log
 

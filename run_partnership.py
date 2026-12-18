@@ -41,6 +41,8 @@ HERE = Path(__file__).parent
 RESULTS, PAPER = HERE / "results", HERE / "paper"
 MAX_HIDDEN, MAX_WORKOUTS, MAX_ANALYST = 300, 80, 150
 MIN_QUOTES_FOUND = 0.8
+ROUND_TRIP = 0.04       # worst-case trading cost in and out (paper/fund/config.json liquidity tiers)
+MIN_NET_SPREAD = 0.03
 LIMITS = {"10-K": 140_000, "10-Q": 70_000, "8-K": 25_000, "event": 90_000}
 
 
@@ -49,7 +51,9 @@ def tenk_doc(cik: int) -> str:
     if not k:
         return ""
     text = filings.filing_text(cik, k[0])
-    return dr.pack_document(filings.split_sections(text), text, limit=LIMITS["10-K"]) if len(text) > 5000 else ""
+    # Generals and hidden assets live in the notes: small Business/MD&A budgets, notes guaranteed a place.
+    return dr.pack_document(filings.split_sections(text), text, limit=LIMITS["10-K"], biz_cap=15_000,
+                            mdna_cap=30_000, notes_first=True) if len(text) > 5000 else ""
 
 
 def docs_for(row: pd.Series, idx: pd.DataFrame, today: pd.Timestamp) -> dict[str, str]:
@@ -90,10 +94,13 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
     prob = p["event_probability"].clip(0, 1)
     exp_value = prob * p["conservative_value_ps"] + (1 - prob) * p["downside_value_ps"]
     years = (p["months_to_realise"].clip(lower=1)) / 12
-    p["annualized"] = (exp_value / p["price"]) ** (1 / years) - 1
+    # Workouts pay the round trip (up to 2% a side for thin stocks), and a short deal can't clear the
+    # hurdle on annualising alone: the net spread itself must be at least MIN_NET_SPREAD.
+    p["net_spread"] = (exp_value - ROUND_TRIP * p["price"]) / p["price"] - 1
+    p["annualized"] = (1 + p["net_spread"]).clip(lower=0) ** (1 / years) - 1
     gens = p[(p["play"].isin(["general", "hidden_asset"])) & (p["mos"] >= 1.5)
              & (p["downside_value_ps"] >= 0.8 * p["price"])].sort_values("rank_score", ascending=False).head(8)
-    wos = p[(p["play"] == "workout") & (p["annualized"] >= 0.12)].sort_values("annualized", ascending=False).head(4)
+    wos = p[(p["play"] == "workout") & (p["annualized"] >= 0.12) & (p["net_spread"] >= MIN_NET_SPREAD)].sort_values("annualized", ascending=False).head(4)
     picks = []
     for i, (_, r) in enumerate(gens.iterrows()):
         picks.append({"symbol": r["ticker"], "play": r["play"], "weight": 0.15 if i < 2 else 0.10,
@@ -107,7 +114,8 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
         picks.append({"symbol": r["ticker"], "play": "workout", "weight": 0.075,
                       "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
                       "probability": r["event_probability"], "months": r["months_to_realise"],
-                      "expected_annualized": round(float(r["annualized"]), 3), "reason": r["valuation_basis"]})
+                      "expected_annualized": round(float(r["annualized"]), 3),
+                      "net_spread": round(float(r["net_spread"]), 3), "reason": r["valuation_basis"]})
     return picks
 
 

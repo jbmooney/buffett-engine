@@ -47,8 +47,12 @@ def annual(tags: list[str], today: pd.Timestamp, unit="USD") -> pd.Series:
 def balance_sheet(today: pd.Timestamp) -> pd.DataFrame:
     d = pd.DataFrame({
         "current_assets": instant(["AssetsCurrent"], today),
-        "cash": instant(["CashAndCashEquivalentsAtCarryingValue",
-                         "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"], today),
+        # Unrestricted cash only: restricted cash is usually pledged and can't reach shareholders.
+        "cash": instant(["CashAndCashEquivalentsAtCarryingValue"], today),
+        "cash_incl_restricted": instant(["CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"], today),
+        "restricted_cash": instant(["RestrictedCashAndCashEquivalents", "RestrictedCash",
+                                    "RestrictedCashAndCashEquivalentsAtCarryingValue"], today),
+        "minority_interest": instant(["MinorityInterest"], today),
         "st_investments": instant(["ShortTermInvestments", "MarketableSecuritiesCurrent",
                                    "AvailableForSaleSecuritiesDebtSecuritiesCurrent"], today),
         "receivables": instant(["AccountsReceivableNetCurrent"], today),
@@ -76,6 +80,12 @@ def balance_sheet(today: pd.Timestamp) -> pd.DataFrame:
     d["shares_weighted_diluted"] = diluted.reindex(d.index)
     # Unfunded pensions and lease liabilities are already inside total liabilities under current US GAAP.
     d["liabilities"] = d["liabilities"].combine_first(d["liab_and_equity"] - d["equity_total"])
+    fallback = (d["cash_incl_restricted"] - d["restricted_cash"].fillna(0)).clip(lower=0)
+    d["cash_restricted_unknown"] = d["cash"].isna() & d["cash_incl_restricted"].notna() & d["restricted_cash"].isna()
+    d["cash"] = d["cash"].combine_first(fallback)
+    # Minority holders own part of the subsidiaries' assets; equity_total minus parent equity is their share.
+    d["minority_interest"] = d["minority_interest"].combine_first(
+        (d["equity_total"] - d["equity"]).where(lambda x: x > 0))
     return d
 
 
@@ -91,7 +101,7 @@ def graham_numbers(d: pd.DataFrame) -> pd.DataFrame:
     known = z("cash") + z("st_investments") + z("receivables") + z("inventory")
     d["other_current"] = (d["current_assets"] - known).clip(lower=0)
     d["adj_current_assets"] = sum(HAIRCUTS[k] * z(k) for k in HAIRCUTS)
-    d["adj_ncav"] = d["adj_current_assets"] - d["liabilities"] - z("preferred")
+    d["adj_ncav"] = d["adj_current_assets"] - d["liabilities"] - z("preferred") - z("minority_interest")
     d["adj_ncav_ps"] = d["adj_ncav"] / d["shares_diluted"]
     d["mcap_diluted"] = d["price"] * d["shares_diluted"]
     d["price_to_adj_ncav"] = np.where(d["adj_ncav"] > 0, d["mcap_diluted"] / d["adj_ncav"], np.nan)
@@ -122,10 +132,12 @@ def facts_text(r: pd.Series) -> str:
         f"Cash {m(r.get('cash'))} @100% | Short-term investments {m(r.get('st_investments'))} @100% | "
         f"Receivables {m(r.get('receivables'))} @80% | Inventory {m(r.get('inventory'))} @50% | "
         f"Other current {m(r.get('other_current'))} @0%",
-        f"Total liabilities {m(r.get('liabilities'))} | Preferred {m(r.get('preferred'))}",
+        f"Total liabilities {m(r.get('liabilities'))} | Preferred {m(r.get('preferred'))} | "
+        f"Minority interest {m(r.get('minority_interest'))}"
+        + (" | Cash figure may include restricted cash" if r.get("cash_restricted_unknown") else ""),
         f"Haircut NCAV {m(r.get('adj_ncav'))} = {ps(r.get('adj_ncav_ps'))}/share | "
         f"Price / haircut NCAV = {r.get('price_to_adj_ncav', np.nan):.2f}",
-        f"Operating cash flow (last FY) {m(r.get('ocf'))} | Net income {m(r.get('net_income'))} | "
+        f"Operating cash flow (last full fiscal year; check the 10-Q for the latest burn) {m(r.get('ocf'))} | Net income {m(r.get('net_income'))} | "
         f"Revenue {m(r.get('revenue'))}",
         f"Debt due within a year {m(r.get('debt_current'))} | Buybacks {m(r.get('buybacks'))} | "
         f"Dividends {m(r.get('dividends'))} | Stock issued {m(r.get('issuance'))}",

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import time
 from pathlib import Path
 
@@ -38,7 +39,9 @@ Read the 10-K excerpts and figures as a skeptic. Estimate what a private buyer w
 business today, from the assets and the earning power you can verify in the filing, and express it per
 share. Give a low (bear) and base value. Count cash only after the burn needed to reach breakeven or
 liquidation; haircut receivables and inventory; ignore goodwill. Say plainly when the filing does not
-give enough to value the company. Verdict 'buy' only when the base value is at least 50% above the
+give enough to value the company. Filings made since the annual report (10-Q, 8-Ks, deal documents)
+override it: value the company as it stands today, after any distributions, offerings, sales or
+terminated deals they show, and say so in the valuation basis. Verdict 'buy' only when the base value is at least 50% above the
 price AND the low value is at or above the price AND nothing in the filing suggests minority
 shareholders will be prevented from receiving that value."""
 
@@ -75,14 +78,45 @@ DEEP_SCHEMA = {
 }
 
 
-def pack_document(sections: dict[str, str], full_text: str, limit: int = MAX_DOC_CHARS) -> str:
-    """Business + MD&A + financial statements and notes, trimmed to fit."""
-    biz = sections.get("item1_business", "")[:40_000]
-    mdna = sections.get("item7_mdna", "")[:90_000]
+# A note heading: "Note 7 - Debt", "7. Debt", "(7) Debt", with the title sometimes on the next line.
+_NUM = r"(?im)^[ \t]*(?:note[ \t]+\(?\d{1,2}\)?[ \t]*[.:\-\u2013\u2014]?|\(?\d{1,2}\)?[ \t]*[.:\-\u2013\u2014)])[ \t]*\n?[ \t]*"
+KEY_NOTES = re.compile(_NUM + r"[^\n]{0,80}?(debt|borrowing|credit facilit|notes payable|lease|related part|equity|"
+                       r"stockholders|shareholders|warrant|preferred|contingenc|commitment|subsequent event|real estate|"
+                       r"land|investment|income tax|pension|going concern|liquidity|discontinued|noncontrolling)[^\n]{0,80}$")
+ANY_NOTE = re.compile(_NUM + r"[A-Z][^\n]{2,120}$")
+
+
+def key_notes(fin: str, budget: int, per_note: int = 15_000) -> str:
+    """The notes where traps and hidden assets live (debt, leases, related parties, equity and warrants,
+    contingencies, subsequent events, real estate, investments, taxes, pensions), found by heading."""
+    heads = [m.start() for m in KEY_NOTES.finditer(fin)]
+    any_heads = [m.start() for m in ANY_NOTE.finditer(fin)]
+    out, used = [], 0
+    for h in heads:
+        end = next((x for x in any_heads if x > h + 20), len(fin))
+        chunk = fin[h:min(end, h + per_note)]
+        if used + len(chunk) > budget:
+            break
+        out.append(chunk)
+        used += len(chunk)
+    return "\n\n".join(out)
+
+
+def pack_document(sections: dict[str, str], full_text: str, limit: int = MAX_DOC_CHARS,
+                  biz_cap: int = 40_000, mdna_cap: int = 90_000, notes_first: bool = False) -> str:
+    """Business + MD&A + financial statements and notes, trimmed to fit. With notes_first (the
+    Partnership reader), the key notes are guaranteed a place before the statements fill the rest."""
+    biz = sections.get("item1_business", "")[:biz_cap]
+    mdna = sections.get("item7_mdna", "")[:mdna_cap]
     pos = full_text.find(mdna[:2000]) if mdna else -1
     fin = full_text[pos + len(mdna):] if pos >= 0 else full_text[-200_000:]
     room = max(limit - len(biz) - len(mdna), 50_000)
-    parts = [("BUSINESS", biz), ("MD&A", mdna), ("FINANCIAL STATEMENTS AND NOTES", fin[:room])]
+    if notes_first:
+        notes = key_notes(fin, int(room * 0.6))
+        fin_part = fin[:room - len(notes)] + ("\n\n=== KEY NOTES ===\n" + notes if notes else "")
+    else:
+        fin_part = fin[:room]
+    parts = [("BUSINESS", biz), ("MD&A", mdna), ("FINANCIAL STATEMENTS AND NOTES", fin_part)]
     if not biz and not mdna:
         parts = [("10-K TEXT", full_text[:limit])]
     return "\n\n".join(f"=== {t} ===\n{x}" for t, x in parts if x)
@@ -108,9 +142,11 @@ def triage_request(c: dict, doc: str) -> dict:
     return request(f"t-{c['cik']}", TRIAGE_MODEL, TRIAGE_SYSTEM, TRIAGE_SCHEMA, prompt, "low", 4000)
 
 
-def deep_request(c: dict, doc: str, triage: dict) -> dict:
+def deep_request(c: dict, doc: str, triage: dict, recent: str = "") -> dict:
     prompt = (f"<figures>\n{facts_block(c)}\n</figures>\n\n<first_read>\n{json.dumps(triage)}\n</first_read>\n\n"
               f"<annual_report>\n{doc}\n</annual_report>")
+    if recent:
+        prompt += f"\n\n<since_the_annual_report>\n{recent}\n</since_the_annual_report>"
     return request(f"d-{c['cik']}", DEEP_MODEL, DEEP_SYSTEM, DEEP_SCHEMA, prompt, "high", 32000)
 
 

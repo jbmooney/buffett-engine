@@ -84,8 +84,36 @@ def build_universe(today: pd.Timestamp) -> pd.DataFrame:
         df["price"] = list(ex.map(price, df["ticker"]))
     df["mcap"] = df["price"] * df["shares"]
     df = df[(df["price"] >= 0.5) & df["mcap"].between(5e6, 2e9)].copy()
+    # Don't pay to read companies whose shares trade too thinly to buy (unknown volume is kept).
+    with ThreadPoolExecutor(4) as ex:
+        df["dollar_volume"] = list(ex.map(dollar_volume, df["ticker"]))
+    df = df[~(df["dollar_volume"] < MIN_DOLLAR_VOLUME)].copy()
     df.index.name = "cik"
     return df.reset_index()
+
+
+def recent_text(cik: int, idx: pd.DataFrame, today: pd.Timestamp) -> str:
+    """The latest 10-Q and the 8-Ks of the last 120 days: what happened after the annual report."""
+    from buffett import events
+    rec = events.recent_filings(cik, today, idx)
+    parts = [f"=== 10-Q (latest quarter) ===\n{events.doc_text(p, 60_000)}" for p in rec["10-Q"]]
+    if rec["8-K"]:
+        parts.append("=== 8-Ks (last 120 days) ===\n" +
+                     "\n\n---\n\n".join(events.doc_text(p, 8000) for p in rec["8-K"])[:30_000])
+    return "\n\n".join(parts)
+
+
+def dollar_volume(sym: str) -> float | None:
+    """30-day average daily dollar volume, to skip stocks the fund could not trade."""
+    from run_paper import daily
+    try:
+        px = daily(sym, f"{pd.Timestamp.now() - pd.Timedelta(days=50):%Y-%m-%d}").tail(30)
+        return float((px["close"] * px["volume"]).mean())
+    except Exception:
+        return None
+
+
+MIN_DOLLAR_VOLUME = 250_000   # same floor as the paper fund (paper/fund/config.json)
 
 
 def load_doc(cik: int) -> tuple[str, dict] | None:
@@ -141,7 +169,11 @@ def main() -> None:
         deep, u2 = dr.collect(client, dr.recent_batches(client, "d-"))
         deep = {k: v for k, v in deep.items() if int(k[2:]) in cos}
     else:
-        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c]) for c in ranked])
+        from buffett import events
+        idx = events.recent_index(today)
+        with ThreadPoolExecutor(6) as ex:
+            recent = dict(zip(ranked, ex.map(lambda c: recent_text(c, idx, today), ranked)))
+        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c], recent[c]) for c in ranked])
     rows = []
     for k, v in deep.items():
         c = int(k[2:])

@@ -19,7 +19,7 @@ EVENT_FORMS = {
     "SC 13E3": "going-private transaction", "SC 14D9": "target's response to a tender offer",
     "DEFM14A": "definitive merger proxy", "PREM14A": "preliminary merger proxy",
     "DEFM14C": "merger information statement", "10-12B": "spin-off registration",
-    "10-12G": "spin-off / new registration",
+    "10-12G": "spin-off / new registration", "S-4": "merger or exchange-offer registration (stock deal)",
 }
 DISSOLUTION = re.compile(r"plan of (complete )?(liquidation|dissolution)", re.I)
 HEADERS = {"User-Agent": SEC_USER_AGENT}
