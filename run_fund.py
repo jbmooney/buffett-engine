@@ -199,25 +199,33 @@ class Book:
             t = t[t["date"] > sells.max()]
         return t[t.side == "buy"]
 
-    def target(self, sleeve: str, sym: str, pick: dict) -> float | None:
+    def target(self, sleeve: str, sym: str, pick: dict, d: pd.Timestamp | None = None) -> float | None:
         """The engine's sell price in today's (split-adjusted) dollars. A pick's value is in dollars of
         the run that wrote it, so the split factor is today's series on that run's pricing date over the
         price the run saw (the latest batch's own price when a stock is picked again after a split).
         Picks without a recorded price fall back to the lot's first buy, which only holds when the
-        pick came before the buy."""
+        pick came before the buy.
+
+        Distributions paid since the pick lower the target too (backlog 18): a $5 liquidating payout
+        on a $20 stock leaves less value per share. The factor is the dividend part of Yahoo's
+        adjustment, (adjclose / close) on the pick's date over the same ratio on d."""
         tp = sell_price(sleeve, pick)
         if not tp:
             return tp
         ref = pick.get("entry_price") or pick.get("price")
         ref_date = pick.get("entry_date") or pick.get("_date")
         if ref and ref_date:
-            then = self.px.at(sym, pd.Timestamp(ref_date))
-            return tp * (then[0] / float(ref)) if then else tp
-        buys = self.lot(sleeve, sym)
-        if buys.empty or pd.Timestamp(pick.get("_date", "1900-01-01")) > buys["date"].min():
+            then, ref = self.px.at(sym, pd.Timestamp(ref_date)), float(ref)
+        else:
+            buys = self.lot(sleeve, sym)
+            if buys.empty or pd.Timestamp(pick.get("_date", "1900-01-01")) > buys["date"].min():
+                return tp
+            then, ref = self.px.at(sym, buys["date"].min()), float(buys["price"].iloc[0])
+        if not then:
             return tp
-        then = self.px.at(sym, buys["date"].min())
-        return tp * (then[0] / buys["price"].iloc[0]) if then else tp
+        now = self.px.at(sym, d if d is not None else pd.Timestamp.today())
+        paid_out = (then[1] / then[0]) / (now[1] / now[0]) if now and then[0] and now[0] else 1.0
+        return tp * (then[0] / ref) * min(paid_out, 1.0)
 
     def cash(self, d: pd.Timestamp) -> float:
         """The pool's cash in dollars on d (held as T-bills)."""
@@ -415,7 +423,7 @@ def run(list_filings: bool = False) -> None:
             if s in pending_syms:
                 continue
             first_buy = book.lot(sleeve, s)["date"].min()
-            target = book.target(sleeve, s, pick)
+            target = book.target(sleeve, s, pick, asof)
             if target and q[0] >= target:
                 reason = f"reached engine value {target:.2f}"
             elif role(pick) == "general" and asof - first_buy >= pd.Timedelta(days=730):
@@ -525,7 +533,7 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
             close, adj, _ = book.mark(x, asof)
             invested = book.lot(sl, x)["dollars"].sum()
             val = u * adj
-            tp = book.target(sl, x, pick)
+            tp = book.target(sl, x, pick, asof)
             rows.append((val, f"| {x} | {sl} | {role(pick)} | ${val:,.0f} | {val / last['fund']:.0%} | "
                               f"{pct(val / invested - 1)} | {f'{tp:.2f}' if tp else 'hold'} | {close:.2f} |"))
         L += [r for _, r in sorted(rows, reverse=True)]
@@ -541,7 +549,7 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
     near = []
     for sleeve, sc in cfg["sleeves"].items():
         for s in book.holdings(sleeve, asof):
-            tp = book.target(sleeve, s, pick_info(sc["source"], s, asof))
+            tp = book.target(sleeve, s, pick_info(sc["source"], s, asof), asof)
             if tp:
                 gap = tp / book.mark(s, asof)[0] - 1
                 if 0 < gap <= 0.10:

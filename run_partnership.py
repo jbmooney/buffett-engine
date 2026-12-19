@@ -86,17 +86,41 @@ def candidates(uni: pd.DataFrame, today: pd.Timestamp, idx: pd.DataFrame) -> pd.
     d = uni.reindex(columns=["cik", "ticker", "name", "price", "shares", "dollar_volume"]).rename(columns={"shares": "shares_universe"}) \
         .set_index("cik").join(bs, how="left")
     d = graham.graham_numbers(d)
+    # Trailing-twelve-month cash flow for every name that could become a candidate: the annual figure
+    # alone can be 15 months old, long enough for a cushion to melt (backlog 33).
+    maybe = d.index[d["near_general"] | (d["equity"] > d["mcap_diluted"])]
+    with ThreadPoolExecutor(6) as ex:
+        ttm = dict(zip(maybe, ex.map(lambda c: graham.ttm_ocf(int(c), today), maybe)))
+    ttm = pd.Series({c: v for c, v in ttm.items() if v is not None}, dtype=float)
+    print(f"ttm cash flow: {len(ttm)} of {len(maybe)} possible candidates updated from 10-Qs", flush=True)
+    d.loc[ttm.index, "ocf"] = ttm
+    d = graham.graham_numbers(d)
     d["source"] = ""
     d.loc[d["near_general"], "source"] = "general"
     book_ok = (d["equity"] > d["mcap_diluted"]) & ((d["ocf"] > 0) | d["returns_capital"]) & (d["source"] == "")
     hidden = d[book_ok].assign(pb=lambda x: x["mcap_diluted"] / x["equity"]).nsmallest(MAX_HIDDEN, "pb").index
     d.loc[hidden, "source"] = "hidden_asset"
-    ev = events.find_workouts(today).set_index("cik")
+    ev = pd.concat([events.find_workouts(today), events.find_dissolutions(today, d.index)]) \
+        .sort_values("filed").drop_duplicates("cik", keep="last").set_index("cik")
     ev = ev[ev.index.isin(d.index)].tail(MAX_WORKOUTS)
     d.loc[ev.index, "source"] = "workout"
     d = d.join(ev.rename(columns={"form": "event_form", "filed": "event_filed", "path": "event_path"})
                [["event_form", "event", "event_filed", "event_path"]], how="left")
     return d[d["source"] != ""].reset_index()
+
+
+def trap_score(d: pd.DataFrame) -> pd.Series:
+    """Order in which kill-filter survivors reach the analyst (only MAX_ANALYST are read). On Sharadar
+    2017-2026, within the candidate list, bigger companies that don't dilute, buy back stock and carry
+    no code flags did far better: the best fifth by this score had a median 12-month return of +6.7%
+    with 16% losing over 30%; the worst fifth -8.2% with 35%, the best ahead in 8 of 9 years. Ordering
+    by cheapness alone was ahead in only 4 of 9 years (results/sharadar_features.md)."""
+    z = lambda c: d[c] if c in d else pd.Series(np.nan, index=d.index)
+    buyback_yield = z("buybacks").fillna(0) / d["mcap_diluted"]
+    score = (d["mcap_diluted"].rank(pct=True) + (-z("dilution_2y")).rank(pct=True).fillna(0.5)
+             + buyback_yield.rank(pct=True))
+    flagged = z("code_flags").apply(lambda f: bool(f) if isinstance(f, list) else False)
+    return score - flagged.astype(float)
 
 
 def portfolio(reads: pd.DataFrame) -> list[dict]:
@@ -196,7 +220,8 @@ def main() -> None:
     alive = cand[cand["cik"].isin([c for c, k in kills.items() if not pt.killed(k, src[c])])].copy()
     order = {"workout": 0, "general": 1, "hidden_asset": 2}
     alive["o"] = alive["source"].map(order)
-    alive = alive.sort_values(["o", "price_to_adj_ncav"]).head(MAX_ANALYST)
+    alive["trap_score"] = trap_score(alive)
+    alive = alive.sort_values(["o", "trap_score"], ascending=[True, False]).head(MAX_ANALYST)
     print(f"kill filter: {len(kills)} read, {len(alive)} survivors sent on, {u1}", flush=True)
     reads, u2 = dr.run_batch(client, [pt.analyst_request(f"a-{c}", figs[c], docs[c], kills[c]) for c in alive["cik"]])
 

@@ -44,6 +44,46 @@ def annual(tags: list[str], today: pd.Timestamp, unit="USD") -> pd.Series:
     return out
 
 
+OCF_TAGS = ["NetCashProvidedByUsedInOperatingActivities",
+            "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"]
+
+
+def ttm_ocf(cik: int, today: pd.Timestamp) -> float | None:
+    """Trailing-twelve-month operating cash flow from filings public by `today`: the last fiscal year
+    plus the latest year-to-date 10-Q figure minus the same period a year earlier. Cash flow statements
+    are year-to-date in 10-Qs, so the annual frame alone can be up to 15 months stale (backlog 33)."""
+    from .fetch import fetch_companyfacts
+    facts = fetch_companyfacts(cik)
+    if not facts:
+        return None
+    rows = []
+    for tag in OCF_TAGS:
+        rows += facts.get("facts", {}).get("us-gaap", {}).get(tag, {}).get("units", {}).get("USD", [])
+    if not rows:
+        return None
+    f = pd.DataFrame(rows)
+    if "start" not in f:
+        return None
+    f["start"], f["end"], f["filed"] = (pd.to_datetime(f[c], errors="coerce") for c in ("start", "end", "filed"))
+    f = f[(f["filed"] <= today) & f["start"].notna()].copy()
+    f["days"] = (f["end"] - f["start"]).dt.days
+    f = f.sort_values("filed").drop_duplicates(["start", "end"], keep="last")
+    years = f[f["days"].between(350, 380)]
+    if years.empty:
+        return None
+    fy = years.sort_values("end").iloc[-1]
+    ytd = f[(f["end"] > fy["end"]) & (f["start"] > fy["end"] - pd.Timedelta(days=10))
+            & f["days"].between(80, 300)].sort_values("end")
+    if ytd.empty:
+        return float(fy["val"])
+    y = ytd.iloc[-1]
+    prior = f[(abs((f["end"] - (y["end"] - pd.DateOffset(years=1))).dt.days) <= 10)
+              & (abs(f["days"] - y["days"]) <= 10)]
+    if prior.empty:
+        return float(fy["val"])
+    return float(fy["val"] + y["val"] - prior.iloc[-1]["val"])
+
+
 def balance_sheet(today: pd.Timestamp) -> pd.DataFrame:
     d = pd.DataFrame({
         "current_assets": instant(["AssetsCurrent"], today),
@@ -137,7 +177,7 @@ def facts_text(r: pd.Series) -> str:
         + (" | Cash figure may include restricted cash" if r.get("cash_restricted_unknown") else ""),
         f"Haircut NCAV {m(r.get('adj_ncav'))} = {ps(r.get('adj_ncav_ps'))}/share | "
         f"Price / haircut NCAV = {r.get('price_to_adj_ncav', np.nan):.2f}",
-        f"Operating cash flow (last full fiscal year; check the 10-Q for the latest burn) {m(r.get('ocf'))} | Net income {m(r.get('net_income'))} | "
+        f"Operating cash flow (trailing 12 months, from the latest 10-Q where filed) {m(r.get('ocf'))} | Net income {m(r.get('net_income'))} | "
         f"Revenue {m(r.get('revenue'))}",
         f"Debt due within a year {m(r.get('debt_current'))} | Buybacks {m(r.get('buybacks'))} | "
         f"Dividends {m(r.get('dividends'))} | Stock issued {m(r.get('issuance'))}",
