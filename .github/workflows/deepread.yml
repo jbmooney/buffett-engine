@@ -39,7 +39,7 @@ jobs:
         if: ${{ inputs.job == 'blind_partnership' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python run_blind_partnership.py ${{ inputs.limit && format('--years 2019 2023 --limit {0}', inputs.limit) || '' }}
+        run: python run_blind_partnership.py --reuse results/blind_partnership_candidates_v1.csv ${{ inputs.limit && format('--years 2019 2023 --limit {0}', inputs.limit) || '' }}
       - name: Archive batch answers
         if: ${{ inputs.job == 'archive' }}
         env:

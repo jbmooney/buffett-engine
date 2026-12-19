@@ -39,7 +39,7 @@ HERE = Path(__file__).parent
 RESULTS = HERE / "results"
 CANDS = RESULTS / "blind_partnership_candidates.csv"
 DATES = [pd.Timestamp(f"{y}-06-01") for y in range(2017, 2026)]
-KILL_PER_DATE, WORKOUTS_PER_DATE, ANALYST_PER_DATE = 55, 8, 12
+KILL_PER_DATE, GENERALS_PER_DATE, WORKOUTS_PER_DATE, ANALYST_PER_DATE = 55, 30, 8, 12
 
 
 # ---------------------------------------------------------------- step 1: candidates (Sharadar, local)
@@ -59,7 +59,7 @@ def prepare() -> None:
         sc = b.screen(b.facts(data["sf"], d), raw.loc[t0].dropna(), data["dv30"].loc[t0], unadj.loc[t0])
         sc = sc[~sc.index.duplicated()]
         sc["source"] = np.where(sc["near_general"], "general", np.where(sc["hidden"], "hidden_asset", ""))
-        wo = events.find_workouts(t0).sort_values("filed").drop_duplicates("cik", keep="last")
+        wo = events.find_workouts(d - pd.Timedelta(days=1)).sort_values("filed").drop_duplicates("cik", keep="last")
         wo["ticker"] = wo["cik"].map(by_cik)
         wo = wo[wo["ticker"].isin(sc.index)].set_index("ticker")
         sc.loc[wo.index, "source"] = "workout"
@@ -188,14 +188,47 @@ def select(c: pd.DataFrame, limit: int | None) -> pd.DataFrame:
     per = []
     for _, g in c.groupby("date"):
         wo = g[g["source"] == "workout"].sort_values("event_filed", ascending=False).head(WORKOUTS_PER_DATE)
-        rest = g[g["source"] != "workout"].sort_values("trap_score", ascending=False).head(KILL_PER_DATE)
+        # Generals are small and score low on trap_score, so give them their own quota (the live run
+        # reads every candidate; here hidden assets would crowd them out).
+        gen = g[g["source"] == "general"].sort_values("trap_score", ascending=False).head(GENERALS_PER_DATE)
+        hid = g[g["source"] == "hidden_asset"].sort_values("trap_score", ascending=False) \
+            .head(KILL_PER_DATE - len(gen))
+        rest = pd.concat([gen, hid])
         if limit:
             wo, rest = wo.head(1), rest.head(max(1, limit - 1))
         per.append(pd.concat([wo, rest]))
     return pd.concat(per, ignore_index=True)
 
 
-def run(limit: int | None, years: list[int] | None) -> None:
+def archived(reusable: set[str]) -> dict:
+    """Earlier answers (results/llm_archive) for keys whose documents haven't changed, so a re-run pays
+    only for new reads."""
+    import gzip
+    out = {}
+    for f in sorted((RESULTS / "llm_archive").glob("*.jsonl.gz")):
+        for line in gzip.open(f, "rt"):
+            r = json.loads(line)
+            cid = r.get("custom_id", "")
+            if cid[2:] in reusable and r.get("status") == "succeeded" and r.get("stop_reason") == "end_turn":
+                try:
+                    out[cid] = json.loads(r["text"])
+                except (json.JSONDecodeError, KeyError):
+                    pass
+    return out
+
+
+_SUBMIT = dr.run_batch
+
+
+def run_batch(client, reqs: list[dict], cache: dict) -> tuple[dict, dict]:
+    have = {r["custom_id"]: cache[r["custom_id"]] for r in reqs if r["custom_id"] in cache}
+    new = [r for r in reqs if r["custom_id"] not in cache]
+    got, usage = _SUBMIT(client, new) if new else ({}, {"input_tokens": 0, "output_tokens": 0, "failed": 0})
+    print(f"  {len(have)} answers reused, {len(new)} new", flush=True)
+    return {**have, **got}, usage
+
+
+def run(limit: int | None, years: list[int] | None, reuse: str | None = None) -> None:
     import anthropic
     client = anthropic.Anthropic()
     c = pd.read_csv(CANDS, parse_dates=["date", "event_filed"])
@@ -209,10 +242,17 @@ def run(limit: int | None, years: list[int] | None) -> None:
         docs = dict(zip(sel["key"], ex.map(lambda r: docs_for(r, idx[r["date"]], tenks[r["date"]]),
                                            [r for _, r in sel.iterrows()])))
     figs = {r["key"]: figures(r) for _, r in sel.iterrows()}
+    cache = {}
+    if reuse:   # earlier candidate file: reuse answers only where the key was, and still is, not a workout
+        prev = pd.read_csv(reuse, parse_dates=["date"])
+        prev["key"] = prev.apply(key, axis=1)
+        same = set(prev.loc[prev["source"] != "workout", "key"]) & set(sel.loc[sel["source"] != "workout", "key"])
+        cache = archived(same)
+        print(f"{len(cache)} archived answers available for {len(same)} unchanged candidates", flush=True)
     docs = {k: v for k, v in docs.items() if v}
     print(f"documents for {len(docs)} of {len(sel)}", flush=True)
 
-    kills, u1 = dr.run_batch(client, [blinded(pt.kill_request(f"k-{k}", figs[k], docs[k])) for k in docs])
+    kills, u1 = run_batch(client, [blinded(pt.kill_request(f"k-{k}", figs[k], docs[k])) for k in docs], cache)
     kills = {k[2:]: v for k, v in kills.items()}
     src = dict(zip(sel["key"], sel["source"]))
     alive = sel[sel["key"].isin([k for k, v in kills.items() if not pt.killed(v, src[k])])].copy()
@@ -220,8 +260,8 @@ def run(limit: int | None, years: list[int] | None) -> None:
     alive = alive.sort_values(["date", "o", "trap_score"], ascending=[True, True, False]) \
         .groupby("date").head(ANALYST_PER_DATE)
     print(f"kill filter: {len(kills)} read, {len(alive)} sent on, {u1}", flush=True)
-    reads, u2 = dr.run_batch(client, [blinded(pt.analyst_request(f"a-{k}", figs[k], docs[k], kills[k]))
-                                      for k in alive["key"]])
+    reads, u2 = run_batch(client, [blinded(pt.analyst_request(f"a-{k}", figs[k], docs[k], kills[k]))
+                                   for k in alive["key"]], cache)
     rows = []
     for k, v in reads.items():
         k = k[2:]
@@ -235,8 +275,11 @@ def run(limit: int | None, years: list[int] | None) -> None:
                      "evidence": json.dumps(v["evidence"])})
     orig = pt.bear_request
     pt.bear_request = lambda *a, **kw: blinded(orig(*a, **kw))
-    u3 = rp.bear_check(client, rows, figs, docs, reads)
-    pt.bear_request = orig
+    dr.run_batch = lambda client, reqs, poll=60: run_batch(client, reqs, cache)   # bear_check calls dr.run_batch
+    try:
+        u3 = rp.bear_check(client, rows, figs, docs, reads)
+    finally:
+        pt.bear_request, dr.run_batch = orig, _SUBMIT
     out = pd.DataFrame(rows)
     stem = "blind_partnership_trial" if limit else "blind_partnership"
     out.to_csv(RESULTS / f"{stem}_reads.csv", index=False)
@@ -291,8 +334,9 @@ def main() -> None:
     ap.add_argument("--prepare", action="store_true")
     ap.add_argument("--limit", type=int, help="trial: about N reads per date")
     ap.add_argument("--years", type=int, nargs="*")
+    ap.add_argument("--reuse", help="earlier candidates CSV: reuse archived answers for unchanged candidates")
     a = ap.parse_args()
-    prepare() if a.prepare else run(a.limit, a.years)
+    prepare() if a.prepare else run(a.limit, a.years, a.reuse)
 
 
 if __name__ == "__main__":

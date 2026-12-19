@@ -1,5 +1,7 @@
 # Blinded backtest of the Partnership engine (Sharadar, June 2017-2025)
 
+**INVALID (found 19 Dec 2026): look-ahead bug.** The workout list was built from EDGAR quarter indexes without capping at the test date, so all five picks (ENOC, TPTX, DICE, KDNY, VERV) were takeovers announced 2-4 weeks after the June date. Generals were also crowded out of the reads by hidden assets. Kept for the record; see blind_partnership.md for the corrected run.
+
 Each June the engine read blinded filings (no names, tickers or calendar years) for that date's candidates: up to 55 generals/hidden assets (least trap-like first) and 8 workouts through the kill filter, up to 12 survivors through the analyst, then the bear case. Picks sized by the live portfolio rules, held 12 months; unfilled weight earns T-bills. Delisted names count (acquisition price, or half the last trade).
 
 | June | Picks | Picks + T-bills | All candidates (mean) | Candidates (median) | IWM |

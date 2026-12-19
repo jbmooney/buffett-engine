@@ -46,7 +46,8 @@ def _index(y: int, q: int) -> pd.DataFrame:
 def recent_index(today: pd.Timestamp, days: int = 120) -> pd.DataFrame:
     qs = pd.period_range(end=pd.Period(today, "Q"), periods=2, freq="Q")
     idx = pd.concat([_index(q.year, q.quarter) for q in qs], ignore_index=True)
-    return idx[idx["filed"] >= today - pd.Timedelta(days=days)]
+    # Capped at today: a run dated in the past (the blinded backtests) must not see later filings.
+    return idx[(idx["filed"] >= today - pd.Timedelta(days=days)) & (idx["filed"] <= today)]
 
 
 def find_workouts(today: pd.Timestamp, days: int = 120) -> pd.DataFrame:
