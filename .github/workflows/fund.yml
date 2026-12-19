@@ -1,12 +1,11 @@
 name: Buffett Engine Fund
 
 # Weekly: fill orders, apply sell rules and mark the $100k paper fund to market (Fridays after the close).
-# Monthly: a new Partnership engine run on the 2nd (January 2027's run is dispatched separately),
-# which the fund's Partnership sleeve then follows. Needs the ANTHROPIC_API_KEY secret for the monthly run.
+# The monthly Partnership run (about $25 of API credit) was stopped on 19 Dec 2026 at Jonathan's choice, after the
+# blinded backtest found no edge (results/blind_partnership.md). It can still be run by hand ("partnership" input).
 on:
   schedule:
     - cron: "30 22 * * 5"
-    - cron: '0 15 2 * *'
   workflow_dispatch:
     inputs:
       partnership:

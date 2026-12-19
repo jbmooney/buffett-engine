@@ -1,11 +1,9 @@
 name: Small-cap deep read
 
 # Reads every small-cap 10-K with the Claude API and commits a new paper-portfolio batch.
-# Needs the repository secret ANTHROPIC_API_KEY. Runs each 20 April (after most 10-Ks are filed)
-# and on demand from the Actions tab ("Run workflow"), where you can set a trial limit.
+# Needs the repository secret ANTHROPIC_API_KEY. Runs only on demand from the Actions tab ("Run workflow");
+# the yearly April run (~$43) was stopped on 19 Dec 2026 with the other paid AI runs.
 on:
-  schedule:
-    - cron: "0 14 20 4 *"
   workflow_dispatch:
     inputs:
       job:
