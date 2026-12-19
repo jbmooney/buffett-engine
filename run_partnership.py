@@ -109,6 +109,20 @@ def candidates(uni: pd.DataFrame, today: pd.Timestamp, idx: pd.DataFrame) -> pd.
     return d[d["source"] != ""].reset_index()
 
 
+def trap_score(d: pd.DataFrame) -> pd.Series:
+    """Order in which kill-filter survivors reach the analyst (only MAX_ANALYST are read). On Sharadar
+    2017-2026, within the candidate list, bigger companies that don't dilute, buy back stock and carry
+    no code flags did far better: the best fifth by this score had a median 12-month return of +6.7%
+    with 16% losing over 30%; the worst fifth -8.2% with 35%, the best ahead in 8 of 9 years. Ordering
+    by cheapness alone was ahead in only 4 of 9 years (results/sharadar_features.md)."""
+    z = lambda c: d[c] if c in d else pd.Series(np.nan, index=d.index)
+    buyback_yield = z("buybacks").fillna(0) / d["mcap_diluted"]
+    score = (d["mcap_diluted"].rank(pct=True) + (-z("dilution_2y")).rank(pct=True).fillna(0.5)
+             + buyback_yield.rank(pct=True))
+    flagged = z("code_flags").apply(lambda f: bool(f) if isinstance(f, list) else False)
+    return score - flagged.astype(float)
+
+
 def portfolio(reads: pd.DataFrame) -> list[dict]:
     p = reads[reads["verdict"] == "pass"].copy()
     p["mos"] = p["conservative_value_ps"] / p["price"]
@@ -206,7 +220,8 @@ def main() -> None:
     alive = cand[cand["cik"].isin([c for c, k in kills.items() if not pt.killed(k, src[c])])].copy()
     order = {"workout": 0, "general": 1, "hidden_asset": 2}
     alive["o"] = alive["source"].map(order)
-    alive = alive.sort_values(["o", "price_to_adj_ncav"]).head(MAX_ANALYST)
+    alive["trap_score"] = trap_score(alive)
+    alive = alive.sort_values(["o", "trap_score"], ascending=[True, False]).head(MAX_ANALYST)
     print(f"kill filter: {len(kills)} read, {len(alive)} survivors sent on, {u1}", flush=True)
     reads, u2 = dr.run_batch(client, [pt.analyst_request(f"a-{c}", figs[c], docs[c], kills[c]) for c in alive["cik"]])
 
