@@ -26,3 +26,19 @@ Compound per year: engine +2.3%, all candidates +13.6%, IWM +9.9%.
 API cost about $20.02.
 
 Hindsight can only flatter these picks: treat a win as a ceiling and a loss as decisive. The forward paper fund decides.
+
+## Reading (19 Dec 2026)
+
+- Audit: no look-ahead. Every workout's deal filing predates its June date (SBBX: merger proxy filed 8 May 2020);
+  filings were found for 559 of 567 candidates. Cost $20.02 (plus $28.77 for the invalid first run).
+- The answer is a clear no for the engine as written. The analyst passed 2 of 108 reads in nine years, so the
+  fund sat in T-bills: +2.3% a year vs IWM +9.9%. Hindsight could only have flattered this, so the loss is decisive.
+- Looser readings of the same answers (computed afterwards, no extra cost) also fail: the analyst's top 5 a year by
+  its own rank +1.3% a year, top 5 by conservative value / price +4.3%.
+- The kill filter is a good risk filter but not a return source. Survivors lost >30% half as often as killed names
+  (16% vs 32%, median +1.3% vs -5.5%), but the killed names include the multi-baggers (mean +39.6%). Equal-weight
+  baskets: survivors +10.5% a year, killed +27.5%, IWM +9.9%, before trading costs in thinly traded stocks.
+- What this means: the AI reading, as built, avoids losers but does not find winners. The live fund will mostly hold
+  T-bills until that changes. Proposed next (no rule change in the live fund): track a no-AI shadow of the
+  least-trap candidates (top 10 by trap_score each June: +17.5% a year here, but trap_score was fitted on this same
+  period and 2020 alone was +142%, so it is in-sample) and test a looser AI buy rule only as a shadow.
