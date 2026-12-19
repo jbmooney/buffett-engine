@@ -26,6 +26,7 @@ import pandas as pd
 import run_sharadar_backtest as b
 
 CACHE = b.DATA / "patterns.parquet"
+TINY_CACHE = b.DATA / "patterns_tiny.parquet"
 OUT = b.RESULTS / "pattern_search.md"
 TRAIN = (pd.Timestamp("2017-07-01"), pd.Timestamp("2020-12-01"))
 TEST = (pd.Timestamp("2022-01-01"), pd.Timestamp("2025-11-01"))
@@ -42,7 +43,8 @@ def latest(sf, dim, lo, hi, cols):
     return x.sort_values("datekey").groupby("ticker").tail(1).set_index("ticker")[cols]
 
 
-def build() -> None:
+def build(tiny: bool = False) -> None:
+    """tiny=True: the listed stocks the fund's floor skips: $5M-$300M, price >= $0.50, $10k-$250k a day."""
     data = b.load()
     adj, raw, unadj, dv30 = data["adj"], data["raw"], data["unadj"], data["dv30"]
     tick = data["tickers"]
@@ -71,7 +73,10 @@ def build() -> None:
         px = raw.loc[t0].reindex(f.index)
         f["mcap"] = px * f["shares"]
         f["traded"], f["dv"] = unadj.loc[t0].reindex(f.index), dv30.loc[t0].reindex(f.index)
-        f = f[f["mcap"].between(*MCAP) & (f["traded"] >= MIN_PRICE) & (f["dv"] >= LIQ["min_dollar_volume"])]
+        if tiny:
+            f = f[f["mcap"].between(5e6, 3e8) & (f["traded"] >= 0.5) & f["dv"].between(1e4, LIQ["min_dollar_volume"])]
+        else:
+            f = f[f["mcap"].between(*MCAP) & (f["traded"] >= MIN_PRICE) & (f["dv"] >= LIQ["min_dollar_volume"])]
         m, a = f["mcap"], f["assets"].where(f["assets"] > 0)
         s = f.index
         a21, a252 = adj.iloc[max(i - 21, 0)][s], adj.iloc[max(i - 252, 0)][s]
@@ -93,7 +98,7 @@ def build() -> None:
         x["dv"], x["date"] = f["dv"], d
         rows.append(x.replace([np.inf, -np.inf], np.nan).dropna(subset=["fwd_12m"]))
         print(d.date(), len(x), flush=True)
-    pd.concat(rows).rename_axis("ticker").reset_index().to_parquet(CACHE)
+    pd.concat(rows).rename_axis("ticker").reset_index().to_parquet(TINY_CACHE if tiny else CACHE)
 
 
 # ---------------------------------------------------------------- search (train only)
@@ -104,13 +109,22 @@ FEATURES = ["earnings_yield", "cash_flow_yield", "free_cash_flow_yield", "book_t
             "earnings_change", "momentum_12_1", "reversal_1m", "volatility", "near_52w_high", "size", "liquidity"]
 
 
+TEXTBOOK = {"earnings_yield": 1, "free_cash_flow_yield": 1, "gross_profit_to_assets": 1, "momentum_12_1": 1,
+            "dilution_2y": -1, "buyback_yield": 1, "volatility": -1}
+
+
 def ranks(F: pd.DataFrame, cols) -> pd.DataFrame:
     return F.groupby("date")[cols].rank(pct=True)
 
 
 def cost(dv: pd.Series) -> pd.Series:
+    """Round trip. Below the fund's $250k floor: 3% a side from $100k a day, 5% below (thin stocks)."""
     tiers = LIQ["cost_tiers"]
-    return dv.map(lambda v: 2 * next(c for floor, c in tiers if v >= floor))
+    def one(v):
+        if v < LIQ["min_dollar_volume"]:
+            return 2 * (0.03 if v >= 1e5 else 0.05)
+        return 2 * next(c for floor, c in tiers if v >= floor)
+    return dv.map(one)
 
 
 def portfolio(F: pd.DataFrame, score: pd.Series, n: int = TOP_N) -> pd.DataFrame:
@@ -188,7 +202,11 @@ def search(F: pd.DataFrame, log: list[str]) -> dict[str, pd.Series]:
                 return sum(best_sign[x][0] * RG[x].fillna(0.5) for x in good) / max(len(good), 1)
             return pd.Series(model.predict(RG[FEATURES]), index=G.index)
         return score
-    return {"Greedy composite": make("greedy"), "Broad composite": make("broad"), "Machine-learned model": make("ml")}
+    def textbook(G):   # directions fixed from published research, not fitted here
+        RG = ranks(G, list(TEXTBOOK))
+        return sum(sg * RG[c].fillna(0.5) for c, sg in TEXTBOOK.items()) / len(TEXTBOOK)
+    return {"Greedy composite": make("greedy"), "Broad composite": make("broad"), "Machine-learned model": make("ml"),
+            "Textbook factors (not fitted)": textbook}
 
 
 # ---------------------------------------------------------------- sealed test
@@ -196,15 +214,22 @@ def search(F: pd.DataFrame, log: list[str]) -> dict[str, pd.Series]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--tiny", action="store_true", help="the listed stocks below the fund's $250k-a-day floor")
     a = ap.parse_args()
-    if a.build or not CACHE.exists():
-        build()
-    F = pd.read_parquet(CACHE)
+    cache = TINY_CACHE if a.tiny else CACHE
+    if a.build or not cache.exists():
+        build(a.tiny)
+    F = pd.read_parquet(cache)
+    out = OUT.with_name("pattern_search_tiny.md") if a.tiny else OUT
     bench = {s: b.yahoo(s) for s in ("IWM", "SPY")}
-    log = ["# What would have beaten the market? Pattern search with a sealed test (Sharadar 2017-2026)", "",
-           f"Universe: {F.groupby('date').size().mean():.0f} liquid US stocks a month on average (no financials or "
-           "real estate, $50M-$10B, price >= $2, >= $250k a day). Strategies buy the top "
-           f"{TOP_N} each month and hold 12 months, paying the fund's round-trip costs (1-4%).", ""]
+    log = ["# What would have beaten the market? Pattern search with a sealed test (Sharadar 2017-2026)"
+           + (": tiny listed stocks" if a.tiny else ""), "",
+           (f"Universe: {F.groupby('date').size().mean():.0f} tiny listed US stocks a month on average (no financials "
+            "or real estate, $5M-$300M, price >= $0.50, $10k-$250k a day). Strategies buy the top "
+            f"{TOP_N} each month and hold 12 months, paying 6-10% round trip (3-5% a side)." if a.tiny else
+            f"Universe: {F.groupby('date').size().mean():.0f} liquid US stocks a month on average (no financials or "
+            "real estate, $50M-$10B, price >= $2, >= $250k a day). Strategies buy the top "
+            f"{TOP_N} each month and hold 12 months, paying the fund's round-trip costs (1-4%)."), ""]
     finalists = search(F, log)
     te = F[F["date"].between(*TEST)]
 
@@ -225,7 +250,7 @@ def main() -> None:
     log += [f"| Whole universe, equal weight (no costs) | {u.mean():+.1%} | {(u - iwm.reindex(u.index)).mean():+.1%} "
             f"| {(u - spy.reindex(u.index)).mean():+.1%} | {((u - iwm.reindex(u.index)) > 0).mean():.0%} | |",
             f"| IWM | {iwm.mean():+.1%} | | | | |", f"| SPY | {spy.mean():+.1%} | | | | |", ""]
-    OUT.write_text("\n".join(log) + "\n")
+    out.write_text("\n".join(log) + "\n")
     print("\n".join(log))
 
 
