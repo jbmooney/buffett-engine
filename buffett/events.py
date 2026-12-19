@@ -59,6 +59,18 @@ def find_workouts(today: pd.Timestamp, days: int = 120) -> pd.DataFrame:
     return ev
 
 
+def find_dissolutions(today: pd.Timestamp, ciks, days: int = 120) -> pd.DataFrame:
+    """Liquidations and dissolutions put to a vote in an ordinary proxy (PRE 14A / DEF 14A), which the
+    event forms above miss: read each recent proxy of the given companies and keep those that propose
+    a plan of liquidation or dissolution (backlog 34)."""
+    idx = recent_index(today, days)
+    px = idx[idx["form"].isin(["PRE 14A", "DEF 14A", "PRER14A", "DEFA14A"]) & idx["cik"].isin(set(ciks))]
+    px = px.sort_values("filed").drop_duplicates("cik", keep="last")
+    hits = px[[is_dissolution(doc_text(p, 60_000)) for p in px["path"]]].copy()
+    hits["event"] = "plan of liquidation or dissolution put to a shareholder vote"
+    return hits
+
+
 def doc_text(path: str, limit: int = 150_000) -> str:
     """Plain text of a full submission (.txt), cached."""
     local = DATA_DIR / "events" / path.replace("/", "_")

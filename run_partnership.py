@@ -86,12 +86,22 @@ def candidates(uni: pd.DataFrame, today: pd.Timestamp, idx: pd.DataFrame) -> pd.
     d = uni.reindex(columns=["cik", "ticker", "name", "price", "shares", "dollar_volume"]).rename(columns={"shares": "shares_universe"}) \
         .set_index("cik").join(bs, how="left")
     d = graham.graham_numbers(d)
+    # Trailing-twelve-month cash flow for every name that could become a candidate: the annual figure
+    # alone can be 15 months old, long enough for a cushion to melt (backlog 33).
+    maybe = d.index[d["near_general"] | (d["equity"] > d["mcap_diluted"])]
+    with ThreadPoolExecutor(6) as ex:
+        ttm = dict(zip(maybe, ex.map(lambda c: graham.ttm_ocf(int(c), today), maybe)))
+    ttm = pd.Series({c: v for c, v in ttm.items() if v is not None}, dtype=float)
+    print(f"ttm cash flow: {len(ttm)} of {len(maybe)} possible candidates updated from 10-Qs", flush=True)
+    d.loc[ttm.index, "ocf"] = ttm
+    d = graham.graham_numbers(d)
     d["source"] = ""
     d.loc[d["near_general"], "source"] = "general"
     book_ok = (d["equity"] > d["mcap_diluted"]) & ((d["ocf"] > 0) | d["returns_capital"]) & (d["source"] == "")
     hidden = d[book_ok].assign(pb=lambda x: x["mcap_diluted"] / x["equity"]).nsmallest(MAX_HIDDEN, "pb").index
     d.loc[hidden, "source"] = "hidden_asset"
-    ev = events.find_workouts(today).set_index("cik")
+    ev = pd.concat([events.find_workouts(today), events.find_dissolutions(today, d.index)]) \
+        .sort_values("filed").drop_duplicates("cik", keep="last").set_index("cik")
     ev = ev[ev.index.isin(d.index)].tail(MAX_WORKOUTS)
     d.loc[ev.index, "source"] = "workout"
     d = d.join(ev.rename(columns={"form": "event_form", "filed": "event_filed", "path": "event_path"})
