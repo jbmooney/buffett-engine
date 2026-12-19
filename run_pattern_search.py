@@ -27,6 +27,7 @@ import run_sharadar_backtest as b
 
 CACHE = b.DATA / "patterns.parquet"
 TINY_CACHE = b.DATA / "patterns_tiny.parquet"
+LARGE_CACHE = b.DATA / "patterns_large.parquet"
 OUT = b.RESULTS / "pattern_search.md"
 TRAIN = (pd.Timestamp("2017-07-01"), pd.Timestamp("2020-12-01"))
 TEST = (pd.Timestamp("2022-01-01"), pd.Timestamp("2025-11-01"))
@@ -43,12 +44,12 @@ def latest(sf, dim, lo, hi, cols):
     return x.sort_values("datekey").groupby("ticker").tail(1).set_index("ticker")[cols]
 
 
-def build(tiny: bool = False) -> None:
+def build(tiny: bool = False, large: bool = False) -> None:
     """tiny=True: the listed stocks the fund's floor skips: $5M-$300M, price >= $0.50, $10k-$250k a day."""
     data = b.load()
     adj, raw, unadj, dv30 = data["adj"], data["raw"], data["unadj"], data["dv30"]
     tick = data["tickers"]
-    ok = set(tick.index[~tick["sector"].isin(FIN)])
+    ok = set(tick.index) if large else set(tick.index[~tick["sector"].isin(FIN)])
     cols = ["ticker", "dimension", "datekey", "netinccmn", "ncfo", "capex", "revenue", "gp", "ncfcommon", "ncfdiv",
             "sbcomp", "assets", "equity", "debt", "cashneq", "sharesbas", "shareswadil"]
     sf = pd.read_parquet(b.DATA / "SHARADAR_SF1.parquet", columns=cols, filters=[("dimension", "in", ["ARQ", "ART"])])
@@ -73,7 +74,9 @@ def build(tiny: bool = False) -> None:
         px = raw.loc[t0].reindex(f.index)
         f["mcap"] = px * f["shares"]
         f["traded"], f["dv"] = unadj.loc[t0].reindex(f.index), dv30.loc[t0].reindex(f.index)
-        if tiny:
+        if large:   # every US company over $10B, financials included (insurers, Berkshire)
+            f = f[(f["mcap"] >= 1e10) & (f["traded"] >= MIN_PRICE)]
+        elif tiny:
             f = f[f["mcap"].between(5e6, 3e8) & (f["traded"] >= 0.5) & f["dv"].between(1e4, LIQ["min_dollar_volume"])]
         else:
             f = f[f["mcap"].between(*MCAP) & (f["traded"] >= MIN_PRICE) & (f["dv"] >= LIQ["min_dollar_volume"])]
@@ -98,7 +101,8 @@ def build(tiny: bool = False) -> None:
         x["dv"], x["date"] = f["dv"], d
         rows.append(x.replace([np.inf, -np.inf], np.nan).dropna(subset=["fwd_12m"]))
         print(d.date(), len(x), flush=True)
-    pd.concat(rows).rename_axis("ticker").reset_index().to_parquet(TINY_CACHE if tiny else CACHE)
+    pd.concat(rows).rename_axis("ticker").reset_index().to_parquet(
+        LARGE_CACHE if large else TINY_CACHE if tiny else CACHE)
 
 
 # ---------------------------------------------------------------- search (train only)
