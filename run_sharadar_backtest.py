@@ -93,21 +93,32 @@ def facts(sf: pd.DataFrame, d: pd.Timestamp) -> pd.DataFrame:
     return out
 
 
-def screen(f: pd.DataFrame, price: pd.Series, dv30: pd.Series, traded: pd.Series) -> pd.DataFrame:
-    """buffett/graham.graham_numbers on Sharadar fields, plus the universe filters of the live engine.
-    price is split-adjusted (to match Sharadar's restated share counts); traded is the price as it traded."""
-    d = f.join(price.rename("price"), how="inner").join(dv30.rename("dollar_volume"), how="left") \
-        .join(traded.rename("traded"), how="left")
+def shares_used(d: pd.DataFrame) -> pd.Series:
     wd = d["shareswadil"].where((d["shareswadil"] / d["sharesbas"]).between(0.5, 3))
-    d["shares"] = pd.concat([d["sharesbas"], wd], axis=1).max(axis=1)
-    d["mcap"] = d["price"] * d["shares"]
-    d = d[(d["traded"] >= 0.5) & d["mcap"].between(*MCAP) & (d["dollar_volume"] >= LIQ["min_dollar_volume"])]
+    return pd.concat([d["sharesbas"], wd], axis=1).max(axis=1)
+
+
+def haircut_ncav(d: pd.DataFrame) -> pd.Series:
+    """Graham's haircut net current assets (buffett/graham.HAIRCUTS) minus all liabilities."""
     z = lambda c: d[c].fillna(0.0)
     cash, sti = z("cashneq"), z("investmentsc")
     other = (d["assetsc"] - cash - sti - z("receivables") - z("inventory")).clip(lower=0)
     adj_ca = HAIRCUTS["cash"] * cash + HAIRCUTS["st_investments"] * sti + HAIRCUTS["receivables"] * z("receivables") \
         + HAIRCUTS["inventory"] * z("inventory") + HAIRCUTS["other_current"] * other
-    d["adj_ncav"] = adj_ca - d["liabilities"]
+    return adj_ca - d["liabilities"]
+
+
+def screen(f: pd.DataFrame, price: pd.Series, dv30: pd.Series, traded: pd.Series) -> pd.DataFrame:
+    """buffett/graham.graham_numbers on Sharadar fields, plus the universe filters of the live engine.
+    price is split-adjusted (to match Sharadar's restated share counts); traded is the price as it traded."""
+    d = f.join(price.rename("price"), how="inner").join(dv30.rename("dollar_volume"), how="left") \
+        .join(traded.rename("traded"), how="left")
+    d["shares"] = shares_used(d)
+    d["mcap"] = d["price"] * d["shares"]
+    d = d[(d["traded"] >= 0.5) & d["mcap"].between(*MCAP) & (d["dollar_volume"] >= LIQ["min_dollar_volume"])]
+    z = lambda c: d[c].fillna(0.0)
+    cash, sti = z("cashneq"), z("investmentsc")
+    d["adj_ncav"] = haircut_ncav(d)
     d["adj_ncav_ps"] = d["adj_ncav"] / d["shares"]
     d["p_ncav"] = np.where(d["adj_ncav"] > 0, d["mcap"] / d["adj_ncav"], np.nan)
     classified = d["assetsc"].notna() & (d["assetsc"] > 0)
@@ -197,11 +208,17 @@ def cost_rate(dv: float) -> float:
     return next(c for floor, c in LIQ["cost_tiers"] if dv >= floor)
 
 
-def fund(data: dict, dates, bil: pd.Series) -> tuple[pd.Series, pd.DataFrame]:
+def fund(data: dict, dates, bil: pd.Series, cushion: str | None = None,
+         drop: float = 0.15) -> tuple[pd.Series, pd.DataFrame]:
+    """Mechanical strict-Graham generals. cushion (backlog item 30, the melting ice cube): at each monthly
+    rebalance re-compute each holding's haircut NCAV per share from the latest 10-Q.
+      None       sell target frozen at entry (the live rule)
+      "sell"     sell if NCAV per share has fallen more than `drop` since entry
+      "retarget" move the sell target to the latest NCAV per share (up or down)"""
     adj, raw, dv30, act = data["adj"], data["raw"], data["dv30"], data["actions"]
     days = adj.index[(adj.index >= dates[0])]
     bil = bil.reindex(days).ffill()
-    cash, pos, trades, nav = 100_000.0, {}, [], {}
+    cash, pos, trades, nav, banned = 100_000.0, {}, [], {}, {}
     rebal = {adj.index[adj.index.searchsorted(d, side="right")]: d for d in dates
              if adj.index.searchsorted(d, side="right") < len(adj)}
     prev = None
@@ -231,10 +248,30 @@ def fund(data: dict, dates, bil: pd.Series) -> tuple[pd.Series, pd.DataFrame]:
         for s, p in pos.items():
             if np.isfinite(adj.at[t, s]):
                 p["last"] = adj.at[t, s]
+        if t in rebal and cushion and pos:
+            f = facts(data["sf"], rebal[t])
+            f = f[f.index.isin(list(pos))]
+            now = (haircut_ncav(f) / shares_used(f)).dropna()
+            for s, ncav_ps in now.items():
+                p = pos[s]
+                if not (np.isfinite(adj.at[t, s]) and np.isfinite(raw.at[t, s])):
+                    continue
+                ncav_adj = ncav_ps * adj.at[t, s] / raw.at[t, s]
+                if cushion == "retarget":
+                    p["target_adj"] = ncav_adj
+                elif ncav_adj < (1 - drop) * p["ncav_entry_adj"]:
+                    gross = p["units"] * adj.at[t, s]
+                    cash += gross * (1 - cost_rate(dv30.at[t, s]))
+                    trades.append({"date": t, "symbol": s, "side": "sell", "dollars": gross,
+                                   "return": adj.at[t, s] / p["entry_adj"] - 1,
+                                   "reason": f"cushion fell {ncav_adj / p['ncav_entry_adj'] - 1:.0%}"})
+                    del pos[s]
+                    banned[s] = t + pd.Timedelta(days=365)   # like the live one-year bar after a thesis break
         if t in rebal and len(pos) < 7:
             d = rebal[t]
             sc = screen(facts(data["sf"], d), raw.loc[t].dropna(), dv30.loc[t], data["unadj"].loc[t])
-            buys = sc[sc["general"] & ~sc["flagged"] & ~sc.index.isin(list(pos))].sort_values("p_ncav")
+            buys = sc[sc["general"] & ~sc["flagged"] & ~sc.index.isin(list(pos))
+                      & ~sc.index.isin([b for b, until in banned.items() if until > t])].sort_values("p_ncav")
             for s, r in buys.iterrows():
                 if len(pos) >= 7:   # 10% each, generals capped at 70% of the fund
                     break
@@ -247,6 +284,7 @@ def fund(data: dict, dates, bil: pd.Series) -> tuple[pd.Series, pd.DataFrame]:
                 cash -= amt
                 ratio = adj.at[t, s] / raw.at[t, s]
                 pos[s] = {"units": units, "entry_adj": adj.at[t, s], "target_adj": r["adj_ncav_ps"] * ratio,
+                          "ncav_entry_adj": r["adj_ncav_ps"] * ratio,
                           "date": t, "last": adj.at[t, s]}
                 trades.append({"date": t, "symbol": s, "side": "buy", "dollars": amt, "return": np.nan,
                                "reason": f"price/haircut NCAV {r['p_ncav']:.2f}"})
