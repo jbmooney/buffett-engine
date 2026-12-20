@@ -9,7 +9,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [deepread, deepread_resume, blind_backtest, blind_partnership, partnership, archive, redline_pilot]
+        options: [deepread, deepread_resume, blind_backtest, blind_partnership, partnership, archive, redline_pilot, redline_pilot_reuse]
         default: deepread
       limit:
         description: "Trial run on the first N companies (blank = all)"
@@ -39,10 +39,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_blind_partnership.py --reuse results/blind_partnership_candidates_v1.csv ${{ inputs.limit && format('--years 2019 2023 --limit {0}', inputs.limit) || '' }}
       - name: Redline pilot (Stage 2, 200 blinded 10-K diffs, ~$0.15, approved 20 Dec 2026)
-        if: ${{ inputs.job == 'redline_pilot' }}
+        if: ${{ inputs.job == 'redline_pilot' || inputs.job == 'redline_pilot_reuse' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python run_redline_pilot.py
+        run: python run_redline_pilot.py ${{ inputs.job == 'redline_pilot_reuse' && '--reuse' || '' }}
       - name: Archive batch answers
         if: ${{ inputs.job == 'archive' }}
         env:
@@ -54,12 +54,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_partnership.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
       - name: Read 10-Ks and pick
-        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'partnership' && inputs.job != 'archive' && inputs.job != 'redline_pilot' }}
+        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'partnership' && inputs.job != 'archive' && inputs.job != 'redline_pilot' && inputs.job != 'redline_pilot_reuse' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_deepread.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} ${{ inputs.job == 'deepread_resume' && '--resume' || '' }}
       - name: Record entry prices
-        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'deepread_resume' && inputs.job != 'archive' && inputs.job != 'redline_pilot' }}
+        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'deepread_resume' && inputs.job != 'archive' && inputs.job != 'redline_pilot' && inputs.job != 'redline_pilot_reuse' }}
         run: |
           f=$(ls -t paper/picks_*.json | head -1)
           python run_paper.py --record "$f"

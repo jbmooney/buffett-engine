@@ -297,8 +297,8 @@ def run(reuse: bool) -> None:
         L.append(f"| {f} | {d[f].mean():+.2f} | {(d[f] != 0).mean():.0%} | {vc.get(-1, 0)} / {vc.get(0, 0)} / {vc.get(1, 0)} |")
     L += ["", "Agreement with the free measures (Spearman):", ""]
     for f in ("new_existential_risks", "risks_removed", "guidance_or_tone_shift"):
-        L.append(f"- {f} vs 1 - Jaccard (whole 10-K): {d[f].corr(1 - d['jac_all'], method='spearman'):+.2f}; "
-                 f"vs risk-factor length change: {d[f].corr(d['risk_len_change'], method='spearman'):+.2f}")
+        L.append(f"- {f} vs 1 - Jaccard (whole 10-K): {d[f].rank().corr((1 - d['jac_all']).rank()):+.2f}; "
+                 f"vs risk-factor length change: {d[f].rank().corr(d['risk_len_change'].rank()):+.2f}")
     L += ["", "Manual spot-check of 20 random answers: see results/redline_pilot_spotcheck.md (written by hand "
           "after this run).", ""]
     (RESULTS / "redline_pilot.md").write_text("\n".join(L))
