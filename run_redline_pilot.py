@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 S1 = Path.home() / ".cache" / "stage1"
 OUTDIR = HERE / "paper" / "redline"
 REQS = OUTDIR / "pilot_requests.jsonl.gz"
+S3 = OUTDIR / "stage3"
 META = OUTDIR / "pilot_meta.csv"
 RESULTS = HERE / "results"
 MODEL = "claude-haiku-5-5"
@@ -47,18 +48,12 @@ Extract objective facts about what changed. Do not judge whether the stock is a 
 who the company is. Ignore pure wording edits, renumbering and boilerplate that says the same thing.
 
 Fields:
-- new_existential_risks: number of newly added risks about going concern, covenant breaches or waivers, \
-liquidity shortfalls, debt maturities the company may not meet, delisting, or SEC/DOJ investigations.
-- risks_removed: number of previously disclosed operational, supply-chain, customer, regulatory or litigation \
-risks that were deleted outright (not just reworded).
-- pricing_power_shift: +1 if the added text reports raising prices, price increases sticking, or growing backlog; \
--1 if it reports discounting, price pressure, or softening demand; 0 if neither or both equally.
-- capacity_or_demand_inflection: +1 if it reports capacity constraints, adding shifts, plants or headcount to meet \
-demand; -1 if it reports layoffs, restructuring, plant closures or idle capacity; 0 otherwise.
-- guidance_or_tone_shift: +1 if forward-looking MD&A language turned more confident, -1 if more cautious, 0 if \
-unchanged or unclear.
-- evidence: one entry per non-zero field above (and per counted risk), each with the field name and an exact \
-verbatim quote copied from the ADDED or REMOVED text, at most 40 words. Copy the words exactly; do not paraphrase.
+- new_existential_risks: number of newly added disclosures of a threat to the company's survival or listing, and only these: substantial doubt about going concern; a breach of, or waiver obtained for, a debt covenant; an inability to repay or refinance a specific debt maturity; a delisting or exchange deficiency notice; an SEC or DOJ investigation of the company itself. Lawsuits, tariffs, cyber incidents, generic financing or credit-market risks and generic "we may need capital" language do NOT count.
+- risks_removed: number of previously disclosed operational, supply-chain, customer, regulatory or litigation risks that were deleted outright (not just reworded or moved).
+- pricing_power_shift: about the company's OWN selling prices only. +1 if the added text reports raising prices, price increases sticking, or higher average selling prices; -1 if it reports price cuts, discounting, lower price realisations or pricing pressure; 0 otherwise. Product mix, cost savings and offsetting cost inflation are NOT pricing.
+- capacity_or_demand_inflection: +1 if it reports capacity constraints, backlog growth, or adding shifts, plants or headcount to meet demand; -1 if it reports layoffs, plant closures, idle capacity or demand-driven restructuring; 0 otherwise. Selling or refranchising a business or closing a few stores in a portfolio review is NOT a capacity signal.
+- guidance_or_tone_shift: +1 if forward-looking MD&A language turned more confident, -1 if more cautious, 0 if unchanged or unclear. Promotional phrases without forward-looking content do not count.
+- evidence: one entry per non-zero field above (and per counted risk), each with the field name and an exact verbatim quote copied from the ADDED or REMOVED text, at most 40 words. Copy the words exactly; do not paraphrase.
 - boilerplate_only: true if nearly all of the changes are wording edits with no new facts."""
 
 SCHEMA = {
@@ -152,6 +147,51 @@ def load(cik: int, filed: pd.Timestamp) -> dict:
         return json.load(fh)
 
 
+def pairs() -> pd.DataFrame:
+    """Each Stage 1 10-K with its prior 10-K (270-460 days earlier), in the top-half trap-score universe in the
+    month of filing."""
+    ch = pd.read_parquet(S1 / "tenk_changes.parquet")
+    P = pd.read_parquet(S1 / "panel.parquet")
+    files = pd.DataFrame([(int(f.name.split("_")[0]), pd.Timestamp(f.name.split("_")[1][:8]))
+                          for f in (S1 / "text").glob("*.json.gz")], columns=["cik", "filed"])
+    files = files.sort_values(["cik", "filed"])
+    files["prior"] = files.groupby("cik")["filed"].shift()
+    files = files[(files["filed"] - files["prior"]).dt.days.between(270, 460)]
+    ch = ch.merge(files, on=["cik", "filed"])
+    ch["date"] = ch["filed"].dt.to_period("M").dt.to_timestamp()
+    return ch.merge(P[P["trap_half"]][["cik", "date", "ticker"]], on=["cik", "date"])
+
+
+def names() -> pd.Series:
+    t = pd.read_parquet(Path.home() / ".cache" / "sharadar" / "SHARADAR_TICKERS.parquet")
+    return t[t["table"] == "SF1"].drop_duplicates("ticker").set_index("ticker")["name"]
+
+
+def build(r, t: pd.Series) -> tuple[str, int, int] | None:
+    """The blinded prompt for one pair, or None when there is too little new text to read."""
+    new, old = load(r.cik, r.filed), load(r.cik, r.prior)
+    if not (new["risk"] or new["mdna"]):
+        return None
+    added, removed = [], []
+    for part, limit in (("risk", 1700), ("mdna", 1300)):     # risk factors first, MD&A gets the rest
+        a, d = redline(old[part], new[part])
+        added += cap(a, limit)
+        removed += cap(d, limit)
+    if len(" ".join(added).split()) < 50:
+        return None
+    pats = name_patterns(str(t.get(r.ticker, "")), r.ticker)
+    a_txt = blind("\n".join(added), pats, r.ticker)
+    d_txt = blind("\n".join(removed), pats, r.ticker)
+    return f"<added>\n{a_txt}\n</added>\n\n<removed>\n{d_txt}\n</removed>", len(a_txt.split()), len(d_txt.split())
+
+
+def _build_one(arg):
+    from types import SimpleNamespace
+    d, name = arg
+    r = SimpleNamespace(**d)
+    return build(r, pd.Series({r.ticker: name}))
+
+
 def prepare() -> None:
     from buffett.deepread import request
     ch = pd.read_parquet(S1 / "tenk_changes.parquet")
@@ -179,7 +219,7 @@ def prepare() -> None:
         if not (new["risk"] or new["mdna"]):
             continue
         added, removed = [], []
-        for part, limit in (("risk", 2000), ("mdna", 1500)):     # risk factors first, MD&A gets the rest
+        for part, limit in (("risk", 1700), ("mdna", 1300)):     # risk factors first, MD&A gets the rest
             a, d = redline(old[part], new[part])
             added += cap(a, limit)
             removed += cap(d, limit)
@@ -206,7 +246,42 @@ def prepare() -> None:
     audit(reqs, m, words)
 
 
-def audit(reqs: list[dict], m: pd.DataFrame, words: list[int]) -> None:
+def stage3_prepare() -> None:
+    """Every 10-K pair in the Stage 1 universe filed 2017-2020 (train) or 2022-2025 (sealed test)."""
+    from buffett.deepread import request
+    ch = pairs()
+    ch = ch[ch["filed"].dt.year.isin([2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025])]
+    t = names()
+    from concurrent.futures import ProcessPoolExecutor
+    from types import SimpleNamespace
+    rows = [SimpleNamespace(**d) for d in ch.sample(frac=1, random_state=SEED).to_dict("records")]
+    with ProcessPoolExecutor(4) as ex:
+        built_all = list(ex.map(_build_one, [(vars(r), str(t.get(r.ticker, ""))) for r in rows], chunksize=20))
+    reqs, meta, words = [], [], []
+    for r, built in zip(rows, built_all):
+        if built is None:
+            continue
+        prompt, aw, dw = built
+        cid = f"r3-{len(reqs):05d}"
+        reqs.append(request(cid, MODEL, SYSTEM, SCHEMA, prompt, "low", 3000))
+        meta.append({"custom_id": cid, "cik": r.cik, "ticker": r.ticker, "name": t.get(r.ticker, ""),
+                     "filed": r.filed.date(), "prior": r.prior.date(), "jac_all": r.jac_all,
+                     "risk_len_change": r.risk_len_change, "added_words": aw, "removed_words": dw})
+        words.append(len(prompt.split()))
+    S3.mkdir(parents=True, exist_ok=True)
+    for old in S3.glob("requests_*.jsonl.gz"):
+        old.unlink()
+    for i in range(0, len(reqs), 800):
+        with gzip.open(S3 / f"requests_{i // 800:02d}.jsonl.gz", "wt") as fh:
+            for q in reqs[i:i + 800]:
+                fh.write(json.dumps(q) + "\n")
+    m = pd.DataFrame(meta)
+    m.to_csv(S3 / "meta.csv", index=False)
+    audit(reqs, m, words, RESULTS / "redline_stage3_audit.md", "Redline Stage 3", "$5")
+
+
+def audit(reqs: list[dict], m: pd.DataFrame, words: list[int], out: Path | None = None,
+          title: str = "Redline pilot", approved: str = "$1") -> None:
     """Leak audit of the inputs, written before anything is sent."""
     leaks = Counter()
     examples = []
@@ -226,15 +301,15 @@ def audit(reqs: list[dict], m: pd.DataFrame, words: list[int]) -> None:
                 leaks[k] += 1
                 if len(examples) < 15:
                     examples.append(f"{q['custom_id']} {k} x{v}")
-    tokens_in = sum(words) * 1.35 + len(reqs) * 900          # words to tokens, plus system prompt and schema
+    # words to tokens: the pilot billed 2.58M input tokens where this formula said 1.69M, so scale by 1.53
+    tokens_in = (sum(words) * 1.35 + len(reqs) * 900) * (1.53 if title != "Redline pilot" else 1.0)
     cost = tokens_in / 1e6 * 0.10 * 0.5 + len(reqs) * 600 / 1e6 * 0.50 * 0.5
     years = pd.to_datetime(m["filed"]).dt.year.value_counts().sort_index()
-    L = ["# Redline pilot: leak audit of the inputs (written before dispatch)", "",
+    L = [f"# {title}: leak audit of the inputs (written before dispatch)", "",
          f"- Requests: {len(reqs)} pairs of consecutive 10-Ks, filed {m['filed'].min()} to {m['filed'].max()} "
-         f"(train years only; by year: {', '.join(f'{y}: {n}' for y, n in years.items())}). Nothing from the sealed "
-         "2022-2025 window is sent.",
+         f"(by year: {', '.join(f'{y}: {n}' for y, n in years.items())}).",
          "- Each request holds only sentences added to or removed from Item 1A and Item 7 (normalised so a "
-         "rolled-forward date is not a change), fuzzy-matched (a sentence whose word set is 80%+ the same as one in the other year counts as unchanged), capped at 2,000 words of risk factors and 1,500 of MD&A a side.",
+         "rolled-forward date is not a change), fuzzy-matched (a sentence whose word set is 80%+ the same as one in the other year counts as unchanged), capped at 1,700 words of risk factors and 1,300 of MD&A a side (2,000 and 1,500 in the pilot).",
          "- Blinding: company name (core words), its first distinctive word and the ticker replaced; every year "
          "1980-2049 and \"fiscal 'NN\" replaced with [YEAR]; requests shuffled.",
          f"- Requests still containing a 4-digit year: {leaks['year']}; the ticker: {leaks['ticker']}; the first "
@@ -247,8 +322,11 @@ def audit(reqs: list[dict], m: pd.DataFrame, words: list[int]) -> None:
          "later filing date. Returns will only ever be measured from the first close after that date.",
          f"- Model {MODEL}, Batch API, effort low, max 3,000 output tokens. Estimated input "
          f"{tokens_in / 1e6:.2f}M tokens. Estimated cost ${cost:.2f} (at $0.10/$0.50 per million, half price in "
-         "batch); hard ceiling well under the $1 approved.", ""]
-    (RESULTS / "redline_pilot_audit.md").write_text("\n".join(L))
+         f"batch); within the {approved} approved.",
+         "- Hindsight: the model's training data runs past 2025, so it may know how some companies fared. It is "
+         "never told who the company is or asked about the stock, and the features are counts and flags tied to "
+         "quotes; still, a win on 2022-2025 is read as a reason to run a forward shadow, not as proof.", ""]
+    (out or RESULTS / "redline_pilot_audit.md").write_text("\n".join(L))
     print("\n".join(L))
 
 
@@ -305,8 +383,42 @@ def run(reuse: bool) -> None:
     print("\n".join(L))
 
 
+def stage3_run(reuse: bool) -> None:
+    """GitHub Actions: one batch over every Stage 3 request; writes results/redline_stage3_features.csv."""
+    import anthropic
+    from buffett import deepread as dr
+    from buffett.quotecheck import check
+    reqs = [json.loads(x) for f in sorted(S3.glob("requests_*.jsonl.gz")) for x in gzip.open(f, "rt")]
+    client = anthropic.Anthropic()
+    if reuse:
+        got, usage = dr.collect(client, dr.recent_batches(client, "r3-", max_age_hours=24 * 28))
+    else:
+        got, usage = dr.run_batch(client, reqs, poll=60)
+    m = pd.read_csv(S3 / "meta.csv").set_index("custom_id")
+    rows = []
+    for q in reqs:
+        a = got.get(q["custom_id"])
+        if a is None:
+            continue
+        qc = check(a, q["params"]["messages"][0]["content"])
+        rows.append({"custom_id": q["custom_id"], **{k: a[k] for k in SCHEMA["required"] if k != "evidence"},
+                     "quotes": qc["quotes"], "quotes_found": qc["found"], **m.loc[q["custom_id"]].to_dict()})
+    d = pd.DataFrame(rows)
+    d.to_csv(RESULTS / "redline_stage3_features.csv", index=False)
+    cost = usage["input_tokens"] / 1e6 * 0.05 + usage["output_tokens"] / 1e6 * 0.25
+    (RESULTS / "redline_stage3_run.md").write_text(
+        f"# Redline Stage 3 batch\n\n- Answers {len(d)} of {len(reqs)}; failed or refused {usage['failed']}.\n"
+        f"- Tokens in {usage['input_tokens']:,}, out {usage['output_tokens']:,}; cost about ${cost:.2f}.\n"
+        f"- Quotes found verbatim: {d['quotes_found'].sum()} of {d['quotes'].sum()}.\n")
+    print(len(d), usage, cost)
+
+
 if __name__ == "__main__":
     if "--prepare" in sys.argv:
         prepare()
+    elif "--stage3-prepare" in sys.argv:
+        stage3_prepare()
+    elif "--stage3" in sys.argv:
+        stage3_run("--reuse" in sys.argv)
     else:
         run("--reuse" in sys.argv)
