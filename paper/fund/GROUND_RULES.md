@@ -29,7 +29,7 @@ moves the goalposts later.
 6. **No tinkering mid-stream.** Rules change only at a quarterly review, with evidence, a version number
    and a note in `IMPROVEMENT.md`. Sleeve sizes change only in December. Past trades are never edited.
 
-7. **Nothing is forced.** If the engine finds nothing cheap enough, the money waits in T-bills. A fund
+7. **Nothing is forced.** If the engine finds nothing cheap enough, the money waits in SPY (T-bills before v1.3). A fund
    that sits in cash is an honest result, not a failure to act.
 
 8. **Reporting.** A short email every Saturday for building the engine. A partner letter each January

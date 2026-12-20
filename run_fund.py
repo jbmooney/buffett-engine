@@ -14,11 +14,12 @@ Everything lives in paper/fund/:
 Mechanics
   * One pool of money, run like the Buffett Partnership: every idea from the engine's picks files (small-cap
     deep read, Partnership) competes for the same cash, within the pool limits in config.json (generals up to
-    8 and 70%, workouts up to 4 and 30%); whatever is not used waits in T-bills. Positions keep their
+    8 and 70%, workouts up to 4 and 30%); whatever is not used is held in SPY (v1.3; T-bills before). Positions keep their
     source, so each part of the engine still gets its own record.
   * Every order fills at the close of the first trading day after it is created, and no order is dated
     before the git commit that brought its picks file or exit line in (no hindsight).
-  * Uninvested cash sits in T-bills (BIL total return). Dividends are reinvested (adjusted close).
+  * Uninvested money sits in SPY (cash_proxy, total return; v1.3, 20 Dec 2026). The report also shows the same
+    fund with that money in T-bills (tbill_proxy, BIL). Dividends are reinvested (adjusted close).
   * Trading cost per fill by liquidity (config "liquidity"): 0.5% for stocks trading $5M+ a day, 1% for
     $1-5M, 2% below that; no buy below $250k a day or above 10% of a day's trading.
   * Sell rules, checked at each run's latest close: small caps at the engine's base value,
@@ -165,7 +166,7 @@ class Book:
         self.cfg, self.trades, self.px, self.inception = cfg, trades, px, inception
         self.banned: dict[str, str] = {}
         bil = px.at(cfg["cash_proxy"], inception)
-        if bil is None:  # no T-bill prices means no honest cash balance: stop rather than guess
+        if bil is None:  # no prices for the idle-money holding means no honest balance: stop rather than guess
             raise SystemExit(f"no {cfg['cash_proxy']} prices from Yahoo; try again later")
         self.bil0 = bil[1]
 
@@ -227,10 +228,11 @@ class Book:
         paid_out = (then[1] / then[0]) / (now[1] / now[0]) if now and then[0] and now[0] else 1.0
         return tp * (then[0] / ref) * min(paid_out, 1.0)
 
-    def cash(self, d: pd.Timestamp) -> float:
-        """The pool's cash in dollars on d (held as T-bills)."""
-        cfg, bil = self.cfg, self.cfg["cash_proxy"]
-        units = cfg["capital"] / self.bil0
+    def cash(self, d: pd.Timestamp, proxy: str | None = None) -> float:
+        """The pool's idle money in dollars on d, held in the cash proxy (SPY from v1.3), or in `proxy` for the
+        comparison line (the same trades with idle money in T-bills)."""
+        cfg, bil = self.cfg, proxy or self.cfg["cash_proxy"]
+        units = cfg["capital"] / (self.px.at(bil, self.inception)[1] if proxy else self.bil0)
         t = self.trades[self.trades["date"] <= d]
         for _, r in t.iterrows():
             flow = (-r["dollars"] if r["side"] == "buy" else r["dollars"]) - r["cost"]
@@ -450,18 +452,22 @@ def nav_series(book: Book, cfg: dict, cal, inception, asof) -> pd.DataFrame:
     rows = []
     for d in days:
         r = {"date": d, "fund": book.value(d), "cash": book.cash(d)}
+        if cfg.get("tbill_proxy") and cfg["tbill_proxy"] != cfg["cash_proxy"]:
+            r["fund_tbills"] = book.positions(None, d) + book.cash(d, cfg["tbill_proxy"])
         for s in cfg["sleeves"]:
             r[f"{s}_positions"] = book.positions(s, d)
-        for b in cfg["benchmarks"] + [cfg["cash_proxy"]]:
+        for b in dict.fromkeys(cfg["benchmarks"] + [cfg["cash_proxy"], cfg.get("tbill_proxy", "BIL")]):
             r[b] = cfg["capital"] * book.px.at(b, d)[1] / book.px.at(b, inception)[1]
         r["cash_share"] = r["cash"] / r["fund"]
         rows.append(r)
     nav = pd.DataFrame(rows).set_index("date")
-    # The fair yardstick (IMPROVEMENT.md, test 2): SPY and T-bills mixed each day in the fund's own cash share.
+    # Style yardsticks (IMPROVEMENT.md, test 2): SPY and IWM mixed each day with T-bills in the fund's own
+    # idle-money share, as before v1.3, so the record stays comparable.
+    tb = cfg.get("tbill_proxy", "BIL")
     w = nav["cash_share"].shift(1).fillna(1.0)
-    ret = w * nav[cfg["cash_proxy"]].pct_change() + (1 - w) * nav["SPY"].pct_change()
+    ret = w * nav[tb].pct_change() + (1 - w) * nav["SPY"].pct_change()
     nav["SPY+cash"] = cfg["capital"] * (1 + ret.fillna(0)).cumprod()
-    ret = w * nav[cfg["cash_proxy"]].pct_change() + (1 - w) * nav["IWM"].pct_change()
+    ret = w * nav[tb].pct_change() + (1 - w) * nav["IWM"].pct_change()
     nav["IWM+cash"] = cfg["capital"] * (1 + ret.fillna(0)).cumprod()
     return nav
 
@@ -508,16 +514,19 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
          f"**Value ${last['fund']:,.0f}**: {pct(last['fund'] / wk0['fund'] - 1)} this week, "
          f"{pct(last['fund'] / cap - 1)} since the start.", "",
          "| | This week | Since start | Worst drop |", "|---|---|---|---|"]
-    for col, label in [("fund", "**Fund**")] + \
-            [(b, b) for b in cfg["benchmarks"]] + [("SPY+cash", "SPY + T-bills, same cash share"),
-                                                ("IWM+cash", "IWM + T-bills, same cash share"),
-                                                (cfg["cash_proxy"], "T-bills (BIL)")]:
+    tb = cfg.get("tbill_proxy", "BIL")
+    extra = [("fund_tbills", "Same fund, idle money in T-bills")] if "fund_tbills" in nav else []
+    for col, label in [("fund", "**Fund**")] + extra + \
+            [(b, b) for b in cfg["benchmarks"]] + [("SPY+cash", "SPY + T-bills, same idle share"),
+                                                ("IWM+cash", "IWM + T-bills, same idle share"),
+                                                (tb, "T-bills (BIL)")]:
         base = cap
         L.append(f"| {label} | {pct(last[col] / wk0[col] - 1)} | {pct(last[col] / base - 1)} | "
                  f"{pct(drawdown(nav[col]))} |")
     cash = book.cash(asof)
+    where = "SPY" if cfg["cash_proxy"] == "SPY" else "T-bills"
     L += ["", f"Benchmarks are ${cap:,.0f} bought the same day. The fund holds {max(cash, 0) / last['fund']:.0%} "
-              f"in T-bills (${cash:,.0f}).", "", "## Each part of the engine", "",
+              f"of its money outside picks, in {where} (${cash:,.0f}).", "", "## Each part of the engine", "",
           "| Source | Invested now | Return on money it used | Following |", "|---|---|---|---|"]
     for sleeve, sc in cfg["sleeves"].items():
         r = book.source_return(sleeve, asof)
