@@ -28,6 +28,23 @@ Top half by quality in the large-cap panel ($10B+ style universe, ~600 names a m
 | company-specific | 2021-25 (sealed) | 131 | -1.4% | -7.9% | +9.9% | -11.4% | 31% | -9.5% |
 | company-specific | all | 155 | +3.0% | -6.8% | +11.1% | -8.1% | 34% | -4.9% |
 
+Market-panic events split by balance sheet (debt/assets vs the month's median) and price (earnings yield vs the month's median, measured at the panic month; Jonathan 20 Dec: are the fundamentals unchanged?):
+
+| Variant | Years | Events | Mean 12m | Median 12m | Mean vs SPY | Share beating SPY |
+|---|---|---|---|---|---|---|
+| all | 2017-20 | 37 | +86.5% | +93.1% | +29.5% | 76% |
+| all | 2021-25 | 20 | +32.5% | +26.2% | +14.3% | 55% |
+| low debt | 2017-20 | 20 | +88.1% | +93.8% | +34.6% | 75% |
+| low debt | 2021-25 | 11 | +42.6% | +32.6% | +24.4% | 64% |
+| high debt | 2017-20 | 17 | +84.7% | +90.7% | +23.3% | 76% |
+| high debt | 2021-25 | 9 | +20.1% | +3.1% | +1.9% | 44% |
+| not dear | 2017-20 | 31 | +86.0% | +93.6% | +26.1% | 77% |
+| not dear | 2021-25 | 9 | +34.6% | +48.4% | +16.4% | 67% |
+| dear | 2017-20 | 6 | +89.4% | +49.4% | +46.8% | 67% |
+| dear | 2021-25 | 11 | +30.8% | +13.9% | +12.6% | 45% |
+| low debt and not dear | 2017-20 | 15 | +83.8% | +94.0% | +25.3% | 73% |
+| low debt and not dear | 2021-25 | 4 | +25.4% | +34.1% | +7.2% | 75% |
+
 Events by month (market panic):
 
 | Month | Events | Mean 12m | SPY 12m |

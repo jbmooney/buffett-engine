@@ -89,6 +89,8 @@ def single_names() -> list[str]:
             p3 = past.get(x.ticker, np.nan)
             if np.isfinite(p3) and p3 <= -0.30 and np.isfinite(x.fwd_12m):
                 rows.append({"date": d, "ticker": x.ticker, "drop3m": p3, "spy3m": s3,
+                             "low_debt": bool(x.debt_to_assets <= g["debt_to_assets"].median()),
+                             "not_dear": bool(x.earnings_yield >= g["earnings_yield"].median()),
                              "ret": x.fwd_12m - 0.01, "spy12": s12,
                              "kind": "market panic" if s3 <= -0.10 else "company-specific"})
     E = pd.DataFrame(rows)
@@ -118,6 +120,19 @@ def single_names() -> list[str]:
             wo = S.nsmallest(max(len(S) - 5, 0), "ret")["ret"].mean() if len(S) > 5 else np.nan
             L.append(f"| {kind} | {lab} | {len(S)} | {S['ret'].mean():+.1%} | {S['ret'].median():+.1%} | "
                      f"{S['spy12'].mean():+.1%} | {S['excess'].mean():+.1%} | {(S['excess'] > 0).mean():.0%} | {wo:+.1%} |")
+    L += ["", "Market-panic events split by balance sheet (debt/assets vs the month's median) and price "
+          "(earnings yield vs the month's median, measured at the panic month; Jonathan 20 Dec: are the fundamentals unchanged?):", "",
+          "| Variant | Years | Events | Mean 12m | Median 12m | Mean vs SPY | Share beating SPY |", "|---|---|---|---|---|---|---|"]
+    M = E[E["kind"] == "market panic"]
+    for lab, mask in (("all", M.index == M.index), ("low debt", M["low_debt"]), ("high debt", ~M["low_debt"]),
+                      ("not dear", M["not_dear"]), ("dear", ~M["not_dear"]), ("low debt and not dear", M["low_debt"] & M["not_dear"])):
+        for yl, lo, hi in (("2017-20", "2017", "2020-12-31"), ("2021-25", "2021", "2025-12-31")):
+            S = M[mask & (M["date"] >= lo) & (M["date"] <= hi)]
+            if S.empty:
+                L.append(f"| {lab} | {yl} | 0 | | | | |")
+                continue
+            L.append(f"| {lab} | {yl} | {len(S)} | {S['ret'].mean():+.1%} | {S['ret'].median():+.1%} | "
+                     f"{S['excess'].mean():+.1%} | {(S['excess'] > 0).mean():.0%} |")
     L += ["", "Events by month (market panic):", ""]
     mp = E[E["kind"] == "market panic"].groupby(E["date"].dt.strftime("%Y-%m")).agg(n=("ret", "size"), mean=("ret", "mean"),
                                                                                     spy=("spy12", "mean"))
