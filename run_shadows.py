@@ -1,0 +1,352 @@
+"""Shadow sleeves: rules that did well on paper in the backtests, tracked forward with no money.
+
+A shadow sleeve is never part of the fund. Each month it writes a cohort of picks (add-only, committed to git
+before the fill date, like the fund's picks); every cohort is bought equally at the first close after the
+formation date, held a fixed time, and scored after trading costs against its benchmark over the same days.
+At a quarterly review a sleeve can be promoted only on its own forward record (paper/fund/IMPROVEMENT.md).
+
+Sleeves (each backed by a free, survivorship-free backtest on Sharadar 2017-2025):
+  lazy_10k      10-Ks that barely changed from last year's (top fifth by Jaccard word overlap), inside the
+                top half by trap score; $100M-$10B, >= $250k a day; 6 months; benchmark IWM.
+                results/redline_stage1.md: sealed 2022-25 +10.5%/yr vs base +3.8%, IWM +6.2%.
+  cash_biotech  drug developers priced below net cash (cash + short-term investments - all liabilities)
+                with >= 2 years of runway, skipping any that did a reverse split in the last two years
+                (serial reverse-splitters, and their share counts are unreliable in free data); >= $250k a day; 12 months; benchmark XBI.
+                results/cash_biotech.md: sealed 2021-25 +28.4% avg vs XBI +5.9% (lottery: median -10.6%).
+  cash_biotech_small  the same rule down to $50k a day, positions sized $2-5k (the small-capacity idea).
+  momentum_large  the 30 US companies over $10B with the best 12-1 month return; 12 months; benchmark SPY.
+                results/quality_momentum.md: 2017-25 +19.7% vs SPY +15.5%, but carried by a few names.
+
+Free data only: EDGAR (index, filings, companyfacts, submissions), Yahoo prices. The list of companies to
+consider for cash_biotech and momentum_large comes from paper/shadows/universe.csv (Sharadar's ticker table,
+December 2026: SIC code and size class), so listings after that date are missed until it is refreshed.
+
+    python run_shadows.py --form [--date YYYY-MM-DD]   # write this month's cohorts (first trading days)
+    python run_shadows.py                               # mark every cohort, write paper/shadows/report.md
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from buffett import events, fetch
+from run_paper import daily
+
+HERE = Path(__file__).parent
+SH = HERE / "paper" / "shadows"
+CFG = json.loads((HERE / "paper" / "fund" / "config.json").read_text())["liquidity"]
+UNIVERSE = SH / "universe.csv"
+BIO_SIC = {2834, 2835, 2836, 8731}
+SLEEVES = {
+    "lazy_10k": {"hold": 6, "bench": "IWM", "max": 15},
+    "cash_biotech": {"hold": 12, "bench": "XBI", "max": 30},
+    "cash_biotech_small": {"hold": 12, "bench": "XBI", "max": 30},
+    "momentum_large": {"hold": 12, "bench": "SPY", "max": 30},
+}
+
+
+def side_cost(dv: float) -> float:
+    if dv < CFG["min_dollar_volume"]:
+        return 0.03 if dv >= 1e5 else 0.05
+    return next(c for floor, c in CFG["cost_tiers"] if dv >= floor)
+
+
+# ---------------------------------------------------------------- free data helpers
+
+_px: dict[str, pd.DataFrame | None] = {}
+
+
+def px(sym: str) -> pd.DataFrame | None:
+    if sym not in _px:
+        try:
+            _px[sym] = daily(sym, "2025-01-01")
+        except Exception:
+            _px[sym] = None
+    return _px[sym]
+
+
+def tape(sym: str, d: pd.Timestamp) -> dict | None:
+    """Last close before d, 30-day dollar volume, 12-1 month return."""
+    p = px(sym)
+    if p is None:
+        return None
+    p = p[p.index < d]
+    if len(p) < 40 or p.index[-1] < d - pd.Timedelta(days=7):   # stale: delisted or halted
+        return None
+    dv = float((p["close"] * p["volume"].fillna(0)).tail(30).mean())
+    a = p["adjclose"]
+    mom = float(a.iloc[-22] / a.iloc[-253] - 1) if len(a) > 253 else np.nan
+    return {"close": float(p["close"].iloc[-1]), "dv": dv, "momentum": mom}
+
+
+_facts: dict[int, dict] = {}
+
+
+def splits(sym: str, d: pd.Timestamp) -> list[tuple[pd.Timestamp, float]]:
+    """(date, new shares per old share) for every split before d, from Yahoo's events."""
+    try:
+        raw = fetch.fetch_prices(sym, start="2020-01-01", refresh=True) or {}
+        ev = raw["chart"]["result"][0].get("events", {}).get("splits", {})
+    except Exception:
+        return []
+    out = [(pd.Timestamp(v["date"], unit="s"), v["numerator"] / v["denominator"]) for v in ev.values()]
+    return [(t, r) for t, r in out if t < d]
+
+
+def shares_now(f: dict, sym: str, d: pd.Timestamp) -> tuple[float, bool]:
+    """Reported shares carried forward through later splits (Yahoo prices are split-adjusted), and whether
+    the company did a reverse split in the last two years (a red flag the rules skip)."""
+    sp = splits(sym, d)
+    end = pd.Timestamp(f["shares_end"]) if f.get("shares_end") else d
+    factor = float(np.prod([r for t, r in sp if t > end] or [1.0]))
+    reverse = any(r < 1 and t >= d - pd.Timedelta(days=730) for t, r in sp)
+    return f["shares"] * factor, reverse
+
+
+def facts_asof(cik: int, d: pd.Timestamp) -> dict:
+    """Latest values filed before d from EDGAR companyfacts (point in time by filing date)."""
+    if cik in _facts:
+        return _facts[cik]
+    cached = fetch.DATA_DIR / "companyfacts" / f"CIK{cik:010d}.json.gz"
+    fresh = cached.exists() and pd.Timestamp.now() - pd.Timestamp(cached.stat().st_mtime, unit="s") < pd.Timedelta(days=2)
+    data = fetch.fetch_companyfacts(cik, refresh=not fresh) or {}
+    f = data.get("facts", {})
+
+    def last(tax, tags, unit="USD", annual=False):
+        for t in tags:
+            rows = f.get(tax, {}).get(t, {}).get("units", {}).get(unit, [])
+            rows = [r for r in rows if pd.Timestamp(r["filed"]) < d and (not annual or r.get("fp") == "FY")
+                    and (not annual or "start" in r)]
+            if rows:
+                rows.sort(key=lambda r: (r["end"], r["filed"]))
+                return float(rows[-1]["val"]), rows[-1]["end"]
+        return np.nan, None
+
+    def ago(tax, tags, unit, days):
+        for t in tags:
+            rows = f.get(tax, {}).get(t, {}).get("units", {}).get(unit, [])
+            rows = [r for r in rows if pd.Timestamp(r["filed"]) < d
+                    and pd.Timestamp(r["end"]) <= d - pd.Timedelta(days=days)]
+            if rows:
+                rows.sort(key=lambda r: r["end"])
+                return float(rows[-1]["val"])
+        return np.nan
+
+    shares_tags = ["EntityCommonStockSharesOutstanding"]
+    sh, sh_end = last("dei", shares_tags, "shares")
+    out = {
+        "shares": sh, "shares_end": sh_end,
+        "shares_2y": ago("dei", shares_tags, "shares", 700),
+        "cash": last("us-gaap", ["CashAndCashEquivalentsAtCarryingValue",
+                                 "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"])[0],
+        "sti": last("us-gaap", ["ShortTermInvestments", "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+                                "MarketableSecuritiesCurrent"])[0],
+        "liabilities": last("us-gaap", ["Liabilities"])[0],
+        "ocf": last("us-gaap", ["NetCashProvidedByUsedInOperatingActivities"], annual=True)[0],
+        "buybacks": last("us-gaap", ["PaymentsForRepurchaseOfCommonStock"], annual=True)[0],
+        "issuance": last("us-gaap", ["ProceedsFromIssuanceOfCommonStock"], annual=True)[0],
+    }
+    if np.isnan(out["shares"]):
+        out["shares"], out["shares_end"] = last("us-gaap", ["CommonStockSharesOutstanding"], "shares")
+    _facts[cik] = out
+    return out
+
+
+def universe() -> pd.DataFrame:
+    """Companies to consider, kept only where EDGAR's current ticker list still gives the same ticker for the
+    CIK (a ticker reused by a new company after a takeover would otherwise be priced as the old one)."""
+    u = pd.read_csv(UNIVERSE)
+    tm = tickers()
+    return u[[tm.get(int(c)) == t for c, t in zip(u["cik"], u["ticker"])]]
+
+
+def tickers() -> dict[int, str]:
+    from run_smallcap import ticker_map
+    return ticker_map()
+
+
+# ---------------------------------------------------------------- formation
+
+def form_lazy(d: pd.Timestamp) -> list[dict]:
+    import run_redline as rl
+    from buffett.filings import ARCHIVE_URL  # noqa: F401  (keeps the import path checked)
+    idx = events.recent_index(d - pd.Timedelta(days=1), days=45)
+    tk = idx[(idx["form"] == "10-K")].drop_duplicates("cik", keep="last")
+    tmap = tickers()
+    uni = universe().set_index("cik")
+    rows = []
+    for r in tk.itertuples():
+        sym = tmap.get(r.cik)
+        if not sym:
+            continue
+        sec = uni["sector"].get(r.cik) if r.cik in uni.index else None
+        if isinstance(sec, str) and sec in ("Financial Services", "Real Estate"):
+            continue
+        rows.append({"cik": r.cik, "ticker": sym, "filed": r.filed, "path": r.path})
+    C = pd.DataFrame(rows)
+    if C.empty:
+        return []
+    with ThreadPoolExecutor(6) as ex:
+        tp = list(ex.map(lambda s: tape(s, d), C["ticker"]))
+    C["close"] = [t["close"] if t else np.nan for t in tp]
+    C["dv"] = [t["dv"] if t else np.nan for t in tp]
+    C = C[(C["close"] >= 2) & (C["dv"] >= CFG["min_dollar_volume"])]
+    F = pd.DataFrame([facts_asof(c, d) for c in C["cik"]], index=C.index)
+    C = C.join(F)
+    C["shares"] = [shares_now(f, t, d)[0] for f, t in zip(F.to_dict("records"), C["ticker"])]
+    C["mcap"] = C["close"] * C["shares"]
+    C = C[C["mcap"].between(1e8, 1e10)]
+    C["dilution_2y"] = C["shares"] / C["shares_2y"] - 1
+    C["buyback_yield"] = (C["buybacks"].fillna(0) - C["issuance"].fillna(0)) / C["mcap"]
+    burn = (-C["ocf"]).clip(lower=0)
+    netcash = C["cash"].fillna(0) + C["sti"].fillna(0) - C["liabilities"].fillna(0)
+    C["flag"] = ((burn > 0) & (netcash / (burn / 12) < 24)) | (C["dilution_2y"] > 0.2)
+    rk = lambda s: s.rank(pct=True)
+    C["trap_score"] = rk(C["mcap"]) + rk(-C["dilution_2y"]).fillna(0.5) + rk(C["buyback_yield"]) - C["flag"]
+    C = C[C["trap_score"] >= C["trap_score"].median()]
+    # Previous 10-K of each company, filed 9-15 months before this one.
+    past = pd.concat([events._index(q.year, q.quarter) for q in
+                      pd.period_range(d - pd.Timedelta(days=480), d - pd.Timedelta(days=250), freq="Q")])
+    past = past[past["form"] == "10-K"]
+    jac = []
+    for r in C.itertuples():
+        p = past[(past["cik"] == r.cik) & (past["filed"] <= r.filed - pd.Timedelta(days=270))
+                 & (past["filed"] >= r.filed - pd.Timedelta(days=460))]
+        if p.empty:
+            jac.append(np.nan)
+            continue
+        a = rl._vec(rl.html_text(rl.first_document(r.path)))
+        b_ = rl._vec(rl.html_text(rl.first_document(p["path"].iloc[-1])))
+        jac.append(rl._jac(a, b_) if sum(a.values()) >= 500 and sum(b_.values()) >= 500 else np.nan)
+    C["jaccard"] = jac
+    C = C.dropna(subset=["jaccard"])
+    C = C[C["jaccard"] >= C["jaccard"].quantile(0.8)].nlargest(SLEEVES["lazy_10k"]["max"], "jaccard")
+    return [{"ticker": r.ticker, "cik": int(r.cik), "why": f"10-K filed {r.filed:%Y-%m-%d}, word overlap with "
+             f"last year's {r.jaccard:.3f}, trap score {r.trap_score:.2f}", "dv": r.dv} for r in C.itertuples()]
+
+
+def form_biotech(d: pd.Timestamp, floor: float) -> list[dict]:
+    u = universe()
+    u = u[u["siccode"].isin(BIO_SIC)]
+    rows = []
+    for r in u.itertuples():
+        t = tape(r.ticker, d)
+        if not t or t["close"] < 1 or t["dv"] < floor:
+            continue
+        f = facts_asof(int(r.cik), d)
+        shares, reverse = shares_now(f, r.ticker, d)
+        if reverse:
+            continue
+        net = np.nan_to_num(f["cash"]) + np.nan_to_num(f["sti"]) - np.nan_to_num(f["liabilities"])
+        mcap = t["close"] * shares
+        if not (net > 0 and mcap > 0 and mcap < net):
+            continue
+        burn = max(-(f["ocf"] if np.isfinite(f["ocf"]) else 0.0), 0.0)
+        runway = net / (burn / 12) if burn > 0 else np.inf
+        if runway < 24:
+            continue
+        rows.append({"ticker": r.ticker, "cik": int(r.cik), "dv": t["dv"], "p_cash": mcap / net,
+                     "why": f"price {mcap / net:.2f}x net cash, runway {min(runway, 999):.0f} months"})
+    rows.sort(key=lambda x: x["p_cash"])
+    return rows[:SLEEVES["cash_biotech"]["max"]]
+
+
+def form_momentum(d: pd.Timestamp) -> list[dict]:
+    u = universe()
+    u = u[u["scalemarketcap"].isin(["5 - Large", "6 - Mega"])]
+    rows = []
+    for r in u.itertuples():
+        t = tape(r.ticker, d)
+        if not t or not np.isfinite(t["momentum"]):
+            continue
+        f = facts_asof(int(r.cik), d)
+        if not (t["close"] * shares_now(f, r.ticker, d)[0] >= 1e10):
+            continue
+        rows.append({"ticker": r.ticker, "cik": int(r.cik), "dv": t["dv"], "momentum": t["momentum"],
+                     "why": f"12-1 month return {t['momentum']:+.0%}"})
+    rows.sort(key=lambda x: -x["momentum"])
+    return rows[:SLEEVES["momentum_large"]["max"]]
+
+
+def form(d: pd.Timestamp) -> None:
+    for name, fn in [("lazy_10k", lambda: form_lazy(d)),
+                     ("cash_biotech", lambda: form_biotech(d, CFG["min_dollar_volume"])),
+                     ("cash_biotech_small", lambda: form_biotech(d, 5e4)),
+                     ("momentum_large", lambda: form_momentum(d))]:
+        out = SH / name / f"{d:%Y-%m}.json"
+        if out.exists():          # cohorts are add-only: never rewrite one
+            print(name, "exists")
+            continue
+        picks = fn()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({"sleeve": name, "formed": f"{d:%Y-%m-%d}", "hold_months": SLEEVES[name]["hold"],
+                                   "benchmark": SLEEVES[name]["bench"], "picks": picks}, indent=1, default=float))
+        print(name, len(picks), "picks")
+
+
+# ---------------------------------------------------------------- marking
+
+def mark_cohort(c: dict) -> dict | None:
+    d0 = pd.Timestamp(c["formed"])
+    end = d0 + pd.DateOffset(months=c["hold_months"])
+    bp = px(c["benchmark"])
+    if bp is None or bp.index[-1] <= d0:
+        return None
+    upto = min(end, bp.index[-1])
+    rets = []
+    for p in c["picks"]:
+        s = px(p["ticker"])
+        if s is None:
+            continue
+        a = s.loc[s.index > d0, "adjclose"]
+        if a.empty:
+            continue
+        held = a.loc[:upto]
+        r = float(held.iloc[-1] / a.iloc[0] - 1) - 2 * side_cost(p.get("dv", 1e9))
+        rets.append(r)
+    b = bp.loc[bp.index > d0, "adjclose"]
+    bench = float(b.loc[:upto].iloc[-1] / b.iloc[0] - 1)
+    return {"formed": c["formed"], "n": len(rets), "ret": float(np.mean(rets)) if rets else 0.0,
+            "median": float(np.median(rets)) if rets else np.nan, "bench": bench, "done": upto >= end}
+
+
+def mark() -> None:
+    L = ["# Shadow sleeves (paper only, no money)", "",
+         "Each monthly cohort: equal weight, bought at the first close after formation, after round-trip costs; "
+         "an empty cohort holds cash at 0%. Benchmark over the same days.", ""]
+    for name, cfg in SLEEVES.items():
+        files = sorted((SH / name).glob("*.json"))
+        rows = [m for f in files if (m := mark_cohort(json.loads(f.read_text())))]
+        L += [f"## {name} (hold {cfg['hold']} months, vs {cfg['bench']})", ""]
+        if not rows:
+            L += ["No cohort priced yet.", ""]
+            continue
+        L += ["| Formed | Names | Return so far | Median name | Benchmark | Ahead | Finished |", "|---|---|---|---|---|---|---|"]
+        for m in rows:
+            L.append(f"| {m['formed']} | {m['n']} | {m['ret']:+.1%} | {m['median']:+.1%} | {m['bench']:+.1%} | "
+                     f"{'yes' if m['ret'] > m['bench'] else 'no'} | {'yes' if m['done'] else 'no'} |")
+        L.append("")
+    (SH / "report.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--form", action="store_true")
+    ap.add_argument("--date")
+    a = ap.parse_args()
+    if a.form:
+        d = pd.Timestamp(a.date) if a.date else pd.Timestamp.now().normalize()
+        form(d)
+    else:
+        mark()
+
+
+if __name__ == "__main__":
+    main()

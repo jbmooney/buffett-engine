@@ -1,0 +1,218 @@
+{
+ "sleeve": "momentum_large",
+ "formed": "2026-12-20",
+ "hold_months": 12,
+ "benchmark": "SPY",
+ "picks": [
+  {
+   "ticker": "MRNA",
+   "cik": 1682852,
+   "dv": 2453514559.0504966,
+   "momentum": 5.450016119627705,
+   "why": "12-1 month return +545%"
+  },
+  {
+   "ticker": "SNDK",
+   "cik": 2023554,
+   "dv": 11076907321.816866,
+   "momentum": 2.7529370199259877,
+   "why": "12-1 month return +275%"
+  },
+  {
+   "ticker": "MU",
+   "cik": 723125,
+   "dv": 28446918614.58598,
+   "momentum": 2.1308574398562126,
+   "why": "12-1 month return +213%"
+  },
+  {
+   "ticker": "AMD",
+   "cik": 2488,
+   "dv": 17715161202.768757,
+   "momentum": 1.6759881531227294,
+   "why": "12-1 month return +168%"
+  },
+  {
+   "ticker": "DELL",
+   "cik": 1571996,
+   "dv": 3139870682.544149,
+   "momentum": 1.4740935456828281,
+   "why": "12-1 month return +147%"
+  },
+  {
+   "ticker": "BE",
+   "cik": 1664703,
+   "dv": 3025484760.7229614,
+   "momentum": 1.2213848644392309,
+   "why": "12-1 month return +122%"
+  },
+  {
+   "ticker": "MPC",
+   "cik": 1510295,
+   "dv": 1018766856.0288492,
+   "momentum": 1.173380329103448,
+   "why": "12-1 month return +117%"
+  },
+  {
+   "ticker": "VLO",
+   "cik": 1035002,
+   "dv": 959113218.3429972,
+   "momentum": 1.1409840316255608,
+   "why": "12-1 month return +114%"
+  },
+  {
+   "ticker": "RVMD",
+   "cik": 1628171,
+   "dv": 469961564.9593608,
+   "momentum": 1.0826167809899423,
+   "why": "12-1 month return +108%"
+  },
+  {
+   "ticker": "GKOS",
+   "cik": 1192448,
+   "dv": 305524589.774882,
+   "momentum": 1.073296616503951,
+   "why": "12-1 month return +107%"
+  },
+  {
+   "ticker": "SN",
+   "cik": 1957132,
+   "dv": 543449840.9420776,
+   "momentum": 1.0370960828208458,
+   "why": "12-1 month return +104%"
+  },
+  {
+   "ticker": "CRWD",
+   "cik": 1535527,
+   "dv": 2884490259.3678284,
+   "momentum": 1.017190794601735,
+   "why": "12-1 month return +102%"
+  },
+  {
+   "ticker": "DINO",
+   "cik": 1915657,
+   "dv": 224587835.1169332,
+   "momentum": 0.9655243097921622,
+   "why": "12-1 month return +97%"
+  },
+  {
+   "ticker": "HPE",
+   "cik": 1645590,
+   "dv": 890428118.2228088,
+   "momentum": 0.9402786001291927,
+   "why": "12-1 month return +94%"
+  },
+  {
+   "ticker": "BTSG",
+   "cik": 1865782,
+   "dv": 218511618.08265686,
+   "momentum": 0.920741788108695,
+   "why": "12-1 month return +92%"
+  },
+  {
+   "ticker": "PSX",
+   "cik": 1534701,
+   "dv": 900573096.0966492,
+   "momentum": 0.9034519894143389,
+   "why": "12-1 month return +90%"
+  },
+  {
+   "ticker": "APA",
+   "cik": 1841666,
+   "dv": 249743086.443189,
+   "momentum": 0.901010804547784,
+   "why": "12-1 month return +90%"
+  },
+  {
+   "ticker": "STX",
+   "cik": 1137789,
+   "dv": 2406002360.544332,
+   "momentum": 0.8690471636386392,
+   "why": "12-1 month return +87%"
+  },
+  {
+   "ticker": "PANW",
+   "cik": 1327567,
+   "dv": 3470262165.32725,
+   "momentum": 0.8530310123404541,
+   "why": "12-1 month return +85%"
+  },
+  {
+   "ticker": "DOCN",
+   "cik": 1582961,
+   "dv": 222734887.03081766,
+   "momentum": 0.8364464679814829,
+   "why": "12-1 month return +84%"
+  },
+  {
+   "ticker": "RPRX",
+   "cik": 1802768,
+   "dv": 281699565.1089732,
+   "momentum": 0.8233383994485852,
+   "why": "12-1 month return +82%"
+  },
+  {
+   "ticker": "FROG",
+   "cik": 1800667,
+   "dv": 327021765.7803345,
+   "momentum": 0.7874667018786445,
+   "why": "12-1 month return +79%"
+  },
+  {
+   "ticker": "MRVL",
+   "cik": 1835632,
+   "dv": 4314037272.986145,
+   "momentum": 0.7843992196850398,
+   "why": "12-1 month return +78%"
+  },
+  {
+   "ticker": "VTRS",
+   "cik": 1792044,
+   "dv": 207635150.02503714,
+   "momentum": 0.7741940791379021,
+   "why": "12-1 month return +77%"
+  },
+  {
+   "ticker": "TGT",
+   "cik": 27419,
+   "dv": 753586742.3850504,
+   "momentum": 0.741384346355618,
+   "why": "12-1 month return +74%"
+  },
+  {
+   "ticker": "CNC",
+   "cik": 1071739,
+   "dv": 357466676.1022568,
+   "momentum": 0.7352713867175711,
+   "why": "12-1 month return +74%"
+  },
+  {
+   "ticker": "WDC",
+   "cik": 106040,
+   "dv": 2192293069.721273,
+   "momentum": 0.7352081049434793,
+   "why": "12-1 month return +74%"
+  },
+  {
+   "ticker": "LITE",
+   "cik": 1633978,
+   "dv": 2565399771.5506997,
+   "momentum": 0.7207494373902226,
+   "why": "12-1 month return +72%"
+  },
+  {
+   "ticker": "TXN",
+   "cik": 97476,
+   "dv": 2425902378.1351724,
+   "momentum": 0.7124210466496366,
+   "why": "12-1 month return +71%"
+  },
+  {
+   "ticker": "ROIV",
+   "cik": 1635088,
+   "dv": 523423961.88574475,
+   "momentum": 0.7061673233715402,
+   "why": "12-1 month return +71%"
+  }
+ ]
+}

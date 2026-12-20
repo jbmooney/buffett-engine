@@ -3,13 +3,19 @@ name: Buffett Engine Fund
 # Weekly: fill orders, apply sell rules and mark the $100k paper fund to market (Fridays after the close).
 # The monthly Partnership run (about $25 of API credit) was stopped on 19 Dec 2026 at Jonathan's choice, after the
 # blinded backtest found no edge (results/blind_partnership.md). It can still be run by hand ("partnership" input).
+# Shadow sleeves (run_shadows.py, paper only, free data): new cohorts on the 1st of each month, marked every Friday.
 on:
   schedule:
     - cron: "30 22 * * 5"
+    - cron: "17 12 1 * *"
   workflow_dispatch:
     inputs:
       partnership:
         description: "Also run the Partnership engine first (about $25 of API credit)"
+        type: boolean
+        default: false
+      shadows_form:
+        description: "Form this month's shadow-sleeve cohorts (free; skipped if they exist)"
         type: boolean
         default: false
 
@@ -48,9 +54,22 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add paper/picks_partnership_*.json results/ || true
           git commit -m "Partnership run $(date +%F)" || echo "nothing to commit"
+      - name: Shadow sleeves, monthly cohorts (free)
+        if: ${{ github.event.schedule == '17 12 1 * *' || inputs.shadows_form }}
+        continue-on-error: true
+        run: |
+          python run_shadows.py --form
+          git config user.name "buffett-engine bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add paper/shadows/
+          git commit -m "Shadow cohorts $(date +%F)" || echo "nothing to commit"
       - name: Mark the fund to market
         id: mark
+        if: ${{ github.event.schedule != '17 12 1 * *' }}
         run: python run_fund.py --filings
+      - name: Mark the shadow sleeves
+        continue-on-error: true
+        run: python run_shadows.py
       - name: Forecast scorecard
         continue-on-error: true
         run: python run_scorecard.py
