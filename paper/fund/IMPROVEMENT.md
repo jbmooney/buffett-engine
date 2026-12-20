@@ -112,6 +112,8 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 
 New observations are added here by each weekly review, newest first.
 
+- 20 Dec (Jonathan approved ~$5): Redline Stage 3 (results/redline_stage3.md). Haiku read all 6,691 blinded 10-K diffs (2017-20, 2022-25) for $4.48. The AI features add nothing: on the sealed years the free least-changed-10-K rule made +12.6%/yr, its AI-filtered versions +12.5% and +11.4%, and AI-only rules trailed the base in training. Spot-check 12 of 20 right. AI reading of redlines stops here; the free lazy_10k shadow continues.
+
 - 20 Dec (Jonathan approved the ~$1 pilot): Redline Stage 2 pilot (results/redline_pilot.md, redline_pilot_spotcheck.md, redline_pilot_audit.md). Haiku read 200 blinded 10-K diffs from 2017-2020 for $0.14: 99% of quotes verbatim, 15 of 20 hand-checked answers right; existential-risk count over-counted, pricing sometimes confused with mix. Definitions to tighten before Stage 3. Stage 3 (all 6,780 train+test 10-K pairs) would cost about $5; it waits for Jonathan's OK.
 
 - 20 Dec (nightly): announcement-day merger arbitrage (results/deals_announcement.md). Entering at the close after the target's 8-K item 1.01 gains 42 days over the old entry but no spread: the market has priced the deal by then (median spread +0.9% vs +0.6% later). Best train rule, cash deals with a 0-25% spread, lost 1.6 points to T-bills per deal in the sealed 2021-25 test. Wider spreads mean more breaks. Not shadowed. Merger arb on filings is closed as an edge for this engine.
