@@ -48,6 +48,8 @@ SLEEVES = {
     "cash_biotech": {"hold": 12, "bench": "XBI", "max": 30},
     "cash_biotech_small": {"hold": 12, "bench": "XBI", "max": 30},
     "momentum_large": {"hold": 12, "bench": "SPY", "max": 30},
+    # 70% momentum top 30 (cap-weighted, bottom fifth by quality dropped), 20% biotechs below cash, 10% SPY
+    "spy_barbell": {"hold": 12, "bench": "SPY", "max": 30, "start": "2027-01"},
 }
 
 
@@ -151,6 +153,9 @@ def facts_asof(cik: int, d: pd.Timestamp) -> dict:
         "ocf": last("us-gaap", ["NetCashProvidedByUsedInOperatingActivities"], annual=True)[0],
         "buybacks": last("us-gaap", ["PaymentsForRepurchaseOfCommonStock"], annual=True)[0],
         "issuance": last("us-gaap", ["ProceedsFromIssuanceOfCommonStock"], annual=True)[0],
+        "assets": last("us-gaap", ["Assets"])[0],
+        "gross_profit": last("us-gaap", ["GrossProfit"], annual=True)[0],
+        "net_income": last("us-gaap", ["NetIncomeLoss"], annual=True)[0],
     }
     if np.isnan(out["shares"]):
         out["shares"], out["shares_end"] = last("us-gaap", ["CommonStockSharesOutstanding"], "shares")
@@ -257,7 +262,10 @@ def form_biotech(d: pd.Timestamp, floor: float) -> list[dict]:
     return rows[:SLEEVES["cash_biotech"]["max"]]
 
 
-def form_momentum(d: pd.Timestamp) -> list[dict]:
+def large_caps(d: pd.Timestamp) -> list[dict]:
+    """Large and mega caps worth at least $10B with a 12-1 month momentum figure."""
+    if d in _large:
+        return _large[d]
     u = universe()
     u = u[u["scalemarketcap"].isin(["5 - Large", "6 - Mega"])]
     rows = []
@@ -266,19 +274,56 @@ def form_momentum(d: pd.Timestamp) -> list[dict]:
         if not t or not np.isfinite(t["momentum"]):
             continue
         f = facts_asof(int(r.cik), d)
-        if not (t["close"] * shares_now(f, r.ticker, d)[0] >= 1e10):
+        mcap = t["close"] * shares_now(f, r.ticker, d)[0]
+        if not (mcap >= 1e10):
             continue
-        rows.append({"ticker": r.ticker, "cik": int(r.cik), "dv": t["dv"], "momentum": t["momentum"],
-                     "why": f"12-1 month return {t['momentum']:+.0%}"})
+        a = f.get("assets", np.nan)
+        rows.append({"ticker": r.ticker, "cik": int(r.cik), "dv": t["dv"], "momentum": t["momentum"], "mcap": mcap,
+                     "gpa": f.get("gross_profit", np.nan) / a if a and a > 0 else np.nan,
+                     "roa": f.get("net_income", np.nan) / a if a and a > 0 else np.nan})
+    _large[d] = rows
+    return rows
+
+
+_large: dict = {}
+
+
+def form_momentum(d: pd.Timestamp) -> list[dict]:
+    rows = [dict(r, why=f"12-1 month return {r['momentum']:+.0%}") for r in large_caps(d)]
     rows.sort(key=lambda x: -x["momentum"])
-    return rows[:SLEEVES["momentum_large"]["max"]]
+    return [{k: r[k] for k in ("ticker", "cik", "dv", "momentum", "why")} for r in rows[:SLEEVES["momentum_large"]["max"]]]
+
+
+def form_barbell(d: pd.Timestamp) -> list[dict]:
+    """Rule fixed before the first cohort (2026-12-20), same as run_barbell.py: quality = mean percentile of
+    gross profit/assets and net income/assets (missing = middle); drop the bottom 20%; top 30 by momentum,
+    weighted by market cap, 70% of the cohort. The cash_biotech picks share 20% equally. SPY holds 10%."""
+    L = pd.DataFrame(large_caps(d))
+    picks = []
+    if not L.empty:
+        L["quality"] = (L["gpa"].rank(pct=True).fillna(0.5) + L["roa"].rank(pct=True).fillna(0.5)) / 2
+        L = L[L["quality"] > L["quality"].quantile(0.2)].nlargest(SLEEVES["spy_barbell"]["max"], "momentum")
+        for r in L.itertuples():
+            picks.append({"ticker": r.ticker, "cik": r.cik, "dv": r.dv, "part": "momentum",
+                          "weight": 0.7 * r.mcap / L["mcap"].sum(),
+                          "why": f"12-1 month return {r.momentum:+.0%}, quality pct {r.quality:.0%}"})
+    bio = form_biotech(d, CFG["min_dollar_volume"])
+    for r in bio:
+        picks.append({"ticker": r["ticker"], "cik": r["cik"], "dv": r["dv"], "part": "biotech",
+                      "weight": 0.2 / len(bio), "why": r["why"]})
+    spy_w = 0.1 + (0.0 if bio else 0.2) + (0.0 if len(L) else 0.7)   # an empty part parks in SPY
+    picks.append({"ticker": "SPY", "cik": 0, "dv": 1e10, "part": "spy", "weight": spy_w, "why": "index ballast"})
+    return picks
 
 
 def form(d: pd.Timestamp) -> None:
     for name, fn in [("lazy_10k", lambda: form_lazy(d)),
                      ("cash_biotech", lambda: form_biotech(d, CFG["min_dollar_volume"])),
                      ("cash_biotech_small", lambda: form_biotech(d, 5e4)),
-                     ("momentum_large", lambda: form_momentum(d))]:
+                     ("momentum_large", lambda: form_momentum(d)),
+                     ("spy_barbell", lambda: form_barbell(d))]:
+        if f"{d:%Y-%m}" < SLEEVES[name].get("start", ""):
+            continue
         out = SH / name / f"{d:%Y-%m}.json"
         if out.exists():          # cohorts are add-only: never rewrite one
             print(name, "exists")
@@ -299,7 +344,7 @@ def mark_cohort(c: dict) -> dict | None:
     if bp is None or bp.index[-1] <= d0:
         return None
     upto = min(end, bp.index[-1])
-    rets = []
+    rets, wts = [], []
     for p in c["picks"]:
         s = px(p["ticker"])
         if s is None:
@@ -310,15 +355,16 @@ def mark_cohort(c: dict) -> dict | None:
         held = a.loc[:upto]
         r = float(held.iloc[-1] / a.iloc[0] - 1) - 2 * side_cost(p.get("dv", 1e9))
         rets.append(r)
+        wts.append(p.get("weight", 1.0))
     b = bp.loc[bp.index > d0, "adjclose"]
     bench = float(b.loc[:upto].iloc[-1] / b.iloc[0] - 1)
-    return {"formed": c["formed"], "n": len(rets), "ret": float(np.mean(rets)) if rets else 0.0,
+    return {"formed": c["formed"], "n": len(rets), "ret": float(np.average(rets, weights=wts)) if rets else 0.0,
             "median": float(np.median(rets)) if rets else np.nan, "bench": bench, "done": upto >= end}
 
 
 def mark() -> None:
     L = ["# Shadow sleeves (paper only, no money)", "",
-         "Each monthly cohort: equal weight, bought at the first close after formation, after round-trip costs; "
+         "Each monthly cohort: equal weight (spy_barbell: its stated weights), bought at the first close after formation, after round-trip costs; "
          "an empty cohort holds cash at 0%. Benchmark over the same days.", ""]
     for name, cfg in SLEEVES.items():
         files = sorted((SH / name).glob("*.json"))
