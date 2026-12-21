@@ -98,6 +98,7 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 | 37 | Less picked-over ponds: OTC and "dark" SEC-reporting companies with no coverage, as an unfunded shadow source | Outside review: the listed small-cap screens found no edge 2011-2025. Liquidity floor still applies to any real buy | Open (shadow) |
 | 38 | Odd-lot priority in issuer tenders (SC TO-I): <100-share holders are taken in full | Outside review; tiny in dollars (a few $k), so a side pocket at most | Folded into 31 |
 | 39 | (Tested 20 Dec, no change) Announcement-day merger arbitrage: buy cash-deal targets at the close after their own 8-K item 1.01, hold to payout | Nightly queue item (a). results/deals_announcement.md: 2,067 deals; the next close after the 8-K already prices most of the deal (median spread +0.9%). Chosen rule (cash, spread 0-25%) sealed 2021-25: -0.4% mean per deal, -1.6% vs T-bills, 3% lost >20%. No edge after costs; not shadowed | Closed |
+| 40 | (Tested 21 Dec, no change) Forced selling: dividend cut to zero, fall below $5, Russell-style deletion | Nightly queue item (a), from Jonathan's "modern Security Analysis" message. results/forced_selling.md: all trail IWM on the sealed 2021-25 years | Closed |
 | 11 | Read the 10-Ks of the main competitors | A moat is relative; the company's own report always says its position is strong | Open |
 
 ## Version history
@@ -112,6 +113,8 @@ lumpy, so the tests look at the whole period and at breadth, not at quarter-by-q
 ## Weekly log
 
 New observations are added here by each weekly review, newest first.
+
+- 21 Dec (nightly, $0): forced/mechanical selling (results/forced_selling.md, run_forced_selling.py). Dividend cut to zero, first fall below $5, and Russell-style rank moves (out of the top 3000; top 1000 down to 1001-3000), bought 1 or 3 months later and held 12 months. Training years looked strong only because of the 2020 rebound; on the sealed 2021-25 years every event trailed IWM (-3 to -20 points; sub-$5 buys lost >30% half the time). The better half by trap score roughly matched IWM for the 1000-to-2000 movers, nothing more. No edge; not shadowed.
 
 - 20 Dec ($0, Jonathan asked to test "buy steady businesses at the low end of a value range"): results/value_watchlist.md (run_value_watchlist.py). ~440 steady non-tech, non-financial businesses a month; value = median owner earnings at 10%/8% + net cash. 155 buys 2020-26: +14.4 points vs SPY overall, but all from the 2020 crash (+58.6); 2021-26 buys trailed SPY by 12.8 points (52% beat it, 19% lost >30%). Value watchlist alone is not an edge; it works as part of the panic rule. Not shadowed separately (the panic shadows cover it).
 
