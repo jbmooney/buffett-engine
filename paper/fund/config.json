@@ -4,6 +4,7 @@
  "start": "2026-12-18",
  "end": "2029-12-20",
  "cash_proxy": "SPY",
+ "cash_proxy_cost": 0.0005,
  "benchmarks": [
   "SPY",
   "IWM",
