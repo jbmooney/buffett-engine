@@ -18,7 +18,9 @@ Mechanics
     source, so each part of the engine still gets its own record.
   * Every order fills at the close of the first trading day after it is created, and no order is dated
     before the git commit that brought its picks file or exit line in (no hindsight).
-  * Uninvested money sits in SPY (cash_proxy, total return; v1.3, 20 Dec 2026). The report also shows the same
+  * Uninvested money sits in SPY (cash_proxy, total return; v1.3, 20 Dec 2026). Every move into or out of it
+    (the opening purchase, and the money each trade takes out or puts back) pays cash_proxy_cost per side
+    (0.05%: spread plus a commission allowance; v1.3.1, 21 Dec 2026, before the first trade). The report also shows the same
     fund with that money in T-bills (tbill_proxy, BIL). Dividends are reinvested (adjusted close).
   * Trading cost per fill by liquidity (config "liquidity"): 0.5% for stocks trading $5M+ a day, 1% for
     $1-5M, 2% below that; no buy below $250k a day or above 10% of a day's trading.
@@ -232,11 +234,12 @@ class Book:
         """The pool's idle money in dollars on d, held in the cash proxy (SPY from v1.3), or in `proxy` for the
         comparison line (the same trades with idle money in T-bills)."""
         cfg, bil = self.cfg, proxy or self.cfg["cash_proxy"]
-        units = cfg["capital"] / (self.px.at(bil, self.inception)[1] if proxy else self.bil0)
+        c = cfg.get("cash_proxy_cost", 0.0)     # per side, on every move into or out of the parking fund
+        units = cfg["capital"] * (1 - c) / (self.px.at(bil, self.inception)[1] if proxy else self.bil0)
         t = self.trades[self.trades["date"] <= d]
         for _, r in t.iterrows():
             flow = (-r["dollars"] if r["side"] == "buy" else r["dollars"]) - r["cost"]
-            units += flow / self.px.at(bil, r["date"])[1]
+            units += (flow - abs(flow) * c) / self.px.at(bil, r["date"])[1]
         return units * self.px.at(bil, d)[1]
 
     def positions(self, sleeve: str | None, d: pd.Timestamp) -> float:
@@ -568,7 +571,11 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
     if filing_lines is not None:
         L += ["", "## New SEC filings by holdings (last 8 days)", ""] + (
             [f"- {x}" for x in filing_lines] or ["- None."])
-    L += ["", f"Costs paid so far: ${book.trades['cost'].sum():,.0f}. Paper money; not advice.", ""]
+    c = cfg.get("cash_proxy_cost", 0.0)
+    tr = book.trades
+    flows = ((tr["dollars"] + tr["cost"]).abs() * c).sum() + cfg["capital"] * c
+    L += ["", f"Costs paid so far: ${tr['cost'].sum():,.0f} on stock trades, ${flows:,.0f} moving money in and out of "
+          f"{cfg['cash_proxy']}. Paper money; not advice.", ""]
     return "\n".join(L)
 
 
