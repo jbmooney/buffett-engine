@@ -1,0 +1,85 @@
+{
+ "sleeve": "cash_biotech",
+ "formed": "2026-12-20",
+ "hold_months": 12,
+ "benchmark": "XBI",
+ "picks": [
+  {
+   "ticker": "LENZ",
+   "cik": 1815776,
+   "dv": 2478280.61015288,
+   "p_cash": 0.4325520628785777,
+   "why": "price 0.43x net cash, runway 33 months"
+  },
+  {
+   "ticker": "TENX",
+   "cik": 34956,
+   "dv": 1624826.718357404,
+   "p_cash": 0.46251840854793064,
+   "why": "price 0.46x net cash, runway 35 months"
+  },
+  {
+   "ticker": "OKUR",
+   "cik": 1637715,
+   "dv": 1044098.8237404823,
+   "p_cash": 0.635414999130421,
+   "why": "price 0.64x net cash, runway 37 months"
+  },
+  {
+   "ticker": "ENGN",
+   "cik": 1980845,
+   "dv": 2782186.751938661,
+   "p_cash": 0.6434966584728837,
+   "why": "price 0.64x net cash, runway 25 months"
+  },
+  {
+   "ticker": "IKT",
+   "cik": 1750149,
+   "dv": 1014899.3657954534,
+   "p_cash": 0.6843244158369786,
+   "why": "price 0.68x net cash, runway 133 months"
+  },
+  {
+   "ticker": "JANX",
+   "cik": 1817713,
+   "dv": 11512471.466315588,
+   "p_cash": 0.7115051007402663,
+   "why": "price 0.71x net cash, runway 127 months"
+  },
+  {
+   "ticker": "ARTV",
+   "cik": 1817241,
+   "dv": 5832733.952466647,
+   "p_cash": 0.7527042183287834,
+   "why": "price 0.75x net cash, runway 46 months"
+  },
+  {
+   "ticker": "RNA",
+   "cik": 2093101,
+   "dv": 2118981.1534659066,
+   "p_cash": 0.8436348731048204,
+   "why": "price 0.84x net cash, runway 999 months"
+  },
+  {
+   "ticker": "BDTX",
+   "cik": 1701541,
+   "dv": 1314127.359520197,
+   "p_cash": 0.8942435494626214,
+   "why": "price 0.89x net cash, runway 999 months"
+  },
+  {
+   "ticker": "CTNM",
+   "cik": 1855175,
+   "dv": 3066363.6322720847,
+   "p_cash": 0.9669531962441072,
+   "why": "price 0.97x net cash, runway 51 months"
+  },
+  {
+   "ticker": "KROS",
+   "cik": 1664710,
+   "dv": 3425128.8875325522,
+   "p_cash": 0.9931406155816953,
+   "why": "price 0.99x net cash, runway 999 months"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "sleeve": "lazy_10k",
+ "formed": "2026-12-20",
+ "hold_months": 6,
+ "benchmark": "IWM",
+ "picks": [
+  {
+   "ticker": "BV",
+   "cik": 1734713,
+   "why": "10-K filed 2026-11-10, word overlap with last year's 0.964, trap score 2.00",
+   "dv": 16162599.37511762
+  },
+  {
+   "ticker": "AMTM",
+   "cik": 2011286,
+   "why": "10-K filed 2026-11-24, word overlap with last year's 0.948, trap score 1.63",
+   "dv": 68022279.23346837
+  },
+  {
+   "ticker": "ENR",
+   "cik": 1632790,
+   "why": "10-K filed 2026-11-17, word overlap with last year's 0.943, trap score 1.78",
+   "dv": 33510728.994293213
+  },
+  {
+   "ticker": "RICK",
+   "cik": 935419,
+   "why": "10-K filed 2026-12-14, word overlap with last year's 0.940, trap score 2.01",
+   "dv": 1425371.2615203857
+  },
+  {
+   "ticker": "HEI",
+   "cik": 46619,
+   "why": "10-K filed 2026-12-17, word overlap with last year's 0.934, trap score 1.80",
+   "dv": 167308776.6105143
+  },
+  {
+   "ticker": "PLXS",
+   "cik": 785786,
+   "why": "10-K filed 2026-11-19, word overlap with last year's 0.934, trap score 2.09",
+   "dv": 53948331.05290731
+  },
+  {
+   "ticker": "JJSF",
+   "cik": 785956,
+   "why": "10-K filed 2026-11-25, word overlap with last year's 0.932, trap score 2.11",
+   "dv": 21945070.374883015
+  },
+  {
+   "ticker": "TTC",
+   "cik": 737758,
+   "why": "10-K filed 2026-12-16, word overlap with last year's 0.926, trap score 2.68",
+   "dv": 85575836.87543233
+  }
+ ]
+}

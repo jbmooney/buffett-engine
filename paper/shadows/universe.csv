@@ -1,0 +1,4302 @@
+ticker,cik,siccode,sector,scalemarketcap
+A,1090872,3826.0,Healthcare,5 - Large
+AA,1675149,3334.0,Basic Materials,5 - Large
+AAC,2128115,6770.0,Financial Services,3 - Small
+AACI,2092897,6770.0,Financial Services,3 - Small
+AACO,2099906,6770.0,Financial Services,3 - Small
+AACP,2102123,6770.0,Financial Services,2 - Micro
+AADX,2118195,3728.0,Industrials,4 - Mid
+AAL,6201,4512.0,Industrials,5 - Large
+AAME,8177,6311.0,Financial Services,2 - Micro
+AAMI,1748824,6282.0,Financial Services,4 - Mid
+AAOI,1158114,3674.0,Technology,5 - Large
+AAON,824142,3585.0,Industrials,5 - Large
+AAP,1158449,5531.0,Consumer Cyclical,5 - Large
+AAPL,320193,3571.0,Technology,6 - Mega
+AARD,1774857,2834.0,Healthcare,2 - Micro
+AASE,930245,5900.0,Consumer Cyclical,2 - Micro
+AAT,1500217,6798.0,Real Estate,4 - Mid
+AB,825313,6282.0,Financial Services,4 - Mid
+ABAT,1576873,1400.0,Industrials,3 - Small
+ABBV,1551152,2834.0,Healthcare,6 - Mega
+ABCB,351569,6022.0,Financial Services,4 - Mid
+ABCL,1703057,2834.0,Healthcare,5 - Large
+ABEO,318306,2834.0,Healthcare,3 - Small
+ABG,1144980,5500.0,Consumer Cyclical,4 - Mid
+ABM,771497,7340.0,Industrials,4 - Mid
+ABNB,1559720,7340.0,Consumer Cyclical,5 - Large
+ABOS,1576885,2836.0,Healthcare,3 - Small
+ABR,1253986,6798.0,Financial Services,4 - Mid
+ABSI,1672688,8731.0,Healthcare,3 - Small
+ABT,1800,2834.0,Healthcare,6 - Mega
+ABTC,1755953,6199.0,Financial Services,4 - Mid
+ABUS,1447028,2834.0,Healthcare,3 - Small
+ABVC,1173313,2834.0,Healthcare,2 - Micro
+ABX,1814287,6282.0,Financial Services,3 - Small
+ACAA,2096900,6770.0,Financial Services,3 - Small
+ACAD,1070494,2834.0,Healthcare,4 - Mid
+ACCO,712034,2780.0,Industrials,3 - Small
+ACCS,843006,8742.0,Communication Services,2 - Micro
+ACCV,2141406,3620.0,Industrials,4 - Mid
+ACDC,1881487,1389.0,Energy,4 - Mid
+ACEL,1698991,7900.0,Consumer Cyclical,3 - Small
+ACET,1720580,2834.0,Healthcare,3 - Small
+ACFN,880984,8711.0,Technology,2 - Micro
+ACGC,2111542,6770.0,Financial Services,2 - Micro
+ACGL,947484,6331.0,Financial Services,5 - Large
+ACHC,1520697,8093.0,Healthcare,4 - Mid
+ACHR,1824502,3721.0,Industrials,4 - Mid
+ACI,1646972,5411.0,Consumer Defensive,5 - Large
+ACIC,1401521,6331.0,Financial Services,3 - Small
+ACIW,935036,7372.0,Technology,4 - Mid
+ACLS,1113232,3559.0,Technology,4 - Mid
+ACM,868857,8711.0,Industrials,5 - Large
+ACMR,1680062,3559.0,Technology,4 - Mid
+ACN,1467373,7389.0,Technology,6 - Mega
+ACNB,715579,6022.0,Financial Services,3 - Small
+ACNT,95953,2800.0,Basic Materials,2 - Micro
+ACOG,1655923,2836.0,Healthcare,2 - Micro
+ACON,1635077,8071.0,Healthcare,1 - Nano
+ACR,1332551,6798.0,Financial Services,3 - Small
+ACRE,1529377,6798.0,Financial Services,3 - Small
+ACRS,1557746,2834.0,Healthcare,3 - Small
+ACRV,1781174,2834.0,Healthcare,2 - Micro
+ACT,1823529,6411.0,Financial Services,4 - Mid
+ACTG,934549,6794.0,Industrials,4 - Mid
+ACTU,1652935,2834.0,Healthcare,2 - Micro
+ACU,2098,3420.0,Consumer Defensive,2 - Micro
+ACXP,1736243,2834.0,Healthcare,2 - Micro
+AD,821130,4812.0,Communication Services,4 - Mid
+ADAC,2083002,6770.0,Financial Services,2 - Micro
+ADAM,1273685,6798.0,Financial Services,4 - Mid
+ADBE,796343,7372.0,Technology,6 - Mega
+ADBT,2084227,7372.0,Technology,2 - Micro
+ADC,917251,6798.0,Real Estate,4 - Mid
+ADCT,1771910,2834.0,Healthcare,4 - Mid
+ADEA,1803696,4841.0,Technology,4 - Mid
+ADGM,2006986,3841.0,Healthcare,2 - Micro
+ADI,6281,3674.0,Technology,6 - Mega
+ADIG,2105139,5072.0,Technology,3 - Small
+ADM,7084,2070.0,Consumer Defensive,5 - Large
+ADMA,1368514,2836.0,Healthcare,4 - Mid
+ADNT,1670541,3714.0,Consumer Cyclical,4 - Mid
+ADP,8670,7374.0,Industrials,5 - Large
+ADPT,1478320,2836.0,Healthcare,4 - Mid
+ADRX,1802369,2834.0,Healthcare,4 - Mid
+ADSK,769397,7372.0,Technology,5 - Large
+ADT,1703056,7381.0,Industrials,4 - Mid
+ADTN,926282,3661.0,Technology,4 - Mid
+ADUS,1468328,8082.0,Healthcare,4 - Mid
+ADV,1776661,7389.0,Communication Services,4 - Mid
+ADVB,1941029,8071.0,Healthcare,2 - Micro
+AEAQ,2083689,6770.0,Financial Services,3 - Small
+AEBI,2048519,3531.0,Industrials,3 - Small
+AEE,1002910,4931.0,Utilities,5 - Large
+AEHR,1040470,3825.0,Technology,4 - Mid
+AEI,1750106,6500.0,Real Estate,2 - Micro
+AEIS,927003,3679.0,Industrials,5 - Large
+AEMD,882291,2834.0,Healthcare,2 - Micro
+AENT,1823584,5099.0,Communication Services,3 - Small
+AEO,919012,5651.0,Consumer Cyclical,4 - Mid
+AEON,1837607,2834.0,Healthcare,3 - Small
+AEP,4904,4911.0,Utilities,5 - Large
+AERT,1853044,8742.0,Industrials,2 - Micro
+AESI,1984060,1311.0,Energy,4 - Mid
+AESP,2082526,6770.0,Financial Services,2 - Micro
+AEVA,1789029,3714.0,Consumer Cyclical,4 - Mid
+AEXA,2079173,6770.0,Financial Services,3 - Small
+AEYE,1362190,7372.0,Technology,3 - Small
+AFCG,1822523,6500.0,Real Estate,3 - Small
+AFG,1042046,6331.0,Financial Services,5 - Large
+AFL,4977,6321.0,Financial Services,5 - Large
+AFRM,1820953,6141.0,Financial Services,5 - Large
+AGCO,880266,3523.0,Industrials,5 - Large
+AGEN,1098972,2836.0,Healthcare,3 - Small
+AGIG,1156041,1311.0,Energy,3 - Small
+AGIO,1439222,2834.0,Healthcare,4 - Mid
+AGL,1831097,8090.0,Healthcare,5 - Large
+AGLT,2074973,3569.0,Technology,4 - Mid
+AGM,845877,6111.0,Financial Services,4 - Mid
+AGNC,1423689,6798.0,Financial Services,5 - Large
+AGNT,1495932,6531.0,Real Estate,4 - Mid
+AGO,1273813,6351.0,Financial Services,4 - Mid
+AGPU,1446159,6199.0,Technology,2 - Micro
+AGX,100591,1700.0,Industrials,4 - Mid
+AGXI,1882198,4955.0,Industrials,
+AGYS,78749,7373.0,Technology,4 - Mid
+AHCO,1725255,8082.0,Healthcare,4 - Mid
+AHR,1632970,6798.0,Real Estate,5 - Large
+AHRT,1569187,6500.0,Real Estate,3 - Small
+AI,1577526,7372.0,Technology,5 - Large
+AIAI,2096362,7374.0,Industrials,3 - Small
+AIB,2070542,6221.0,Technology,2 - Micro
+AIDX,1139685,8734.0,Healthcare,1 - Nano
+AIFA,1708341,7900.0,Communication Services,2 - Micro
+AIFC,862861,6221.0,Technology,3 - Small
+AIFF,803578,7372.0,Technology,2 - Micro
+AIG,5272,6331.0,Financial Services,6 - Mega
+AII,2007587,6331.0,Financial Services,3 - Small
+AIIA,2073553,6770.0,Financial Services,2 - Micro
+AIM,946644,2836.0,Healthcare,3 - Small
+AIMD,1014763,3577.0,Technology,1 - Nano
+AIN,819793,2221.0,Consumer Cyclical,4 - Mid
+AIOT,1774170,3669.0,Technology,3 - Small
+AIP,1667011,3674.0,Technology,4 - Mid
+AIR,1750,3720.0,Industrials,4 - Mid
+AIRE,1859199,6500.0,Real Estate,2 - Micro
+AIRG,1272842,3663.0,Technology,2 - Micro
+AIRI,1009891,3728.0,Industrials,2 - Micro
+AIRJ,1855474,3585.0,Industrials,3 - Small
+AIRO,1927958,3721.0,Industrials,3 - Small
+AIRS,1870940,8011.0,Healthcare,3 - Small
+AIRT,353184,4513.0,Industrials,2 - Micro
+AISP,1842566,7372.0,Technology,3 - Small
+AIT,109563,5080.0,Industrials,5 - Large
+AIV,922864,6798.0,Real Estate,4 - Mid
+AIZ,1267238,6399.0,Financial Services,5 - Large
+AJG,354190,6411.0,Financial Services,5 - Large
+AKA,1865107,5961.0,Consumer Cyclical,3 - Small
+AKAM,1086222,7389.0,Technology,5 - Large
+AKBA,1517022,2834.0,Healthcare,3 - Small
+AKR,899629,6798.0,Real Estate,4 - Mid
+AKTS,2035832,2834.0,Healthcare,3 - Small
+ALAB,1736297,3674.0,Technology,5 - Large
+ALB,915913,2821.0,Basic Materials,5 - Large
+ALCO,3545,6519.0,Consumer Defensive,3 - Small
+ALDX,1341235,2834.0,Healthcare,3 - Small
+ALEC,1653087,2836.0,Healthcare,4 - Mid
+ALF,2010930,6770.0,Financial Services,3 - Small
+ALG,897077,3523.0,Industrials,4 - Mid
+ALGM,866291,3674.0,Technology,5 - Large
+ALGN,1097149,3842.0,Healthcare,5 - Large
+ALGS,1799448,2836.0,Healthcare,3 - Small
+ALGT,1362468,4512.0,Industrials,4 - Mid
+ALH,1317685,3580.0,Consumer Cyclical,4 - Mid
+ALHC,1832466,6324.0,Healthcare,4 - Mid
+ALIS,2026767,7374.0,Financial Services,2 - Micro
+ALIT,1809104,7389.0,Technology,4 - Mid
+ALK,766421,4512.0,Industrials,5 - Large
+ALKS,1520262,2834.0,Healthcare,5 - Large
+ALKT,1529274,7372.0,Technology,4 - Mid
+ALL,899051,6331.0,Financial Services,5 - Large
+ALLE,1579241,7381.0,Industrials,5 - Large
+ALLO,1737287,2836.0,Healthcare,4 - Mid
+ALLR,1860657,2834.0,Healthcare,2 - Micro
+ALLY,40729,6022.0,Financial Services,5 - Large
+ALMR,2104204,3826.0,Healthcare,4 - Mid
+ALMS,1847367,2834.0,Healthcare,4 - Mid
+ALMU,1828805,3674.0,Technology,3 - Small
+ALNT,46129,3825.0,Technology,3 - Small
+ALNY,1178670,2834.0,Healthcare,5 - Large
+ALOV,2083989,6770.0,Financial Services,3 - Small
+ALOY,1567900,1000.0,Basic Materials,3 - Small
+ALPX,2125551,6770.0,Financial Services,2 - Micro
+ALRM,1459200,7372.0,Technology,4 - Mid
+ALRS,903419,6021.0,Financial Services,3 - Small
+ALSN,1411207,3714.0,Consumer Cyclical,5 - Large
+ALT,1326190,2834.0,Healthcare,3 - Small
+ALTG,1759824,5084.0,Industrials,3 - Small
+ALTI,1838615,6282.0,Financial Services,3 - Small
+ALTO,778164,2860.0,Basic Materials,3 - Small
+ALUB,2041493,6770.0,Financial Services,3 - Small
+ALV,1034670,3714.0,Consumer Cyclical,5 - Large
+ALX,3499,6798.0,Real Estate,4 - Mid
+ALXO,1810182,2834.0,Healthcare,4 - Mid
+ALZN,1677077,2834.0,Healthcare,3 - Small
+AM,1623925,4922.0,Energy,5 - Large
+AMAC,2110119,6770.0,Financial Services,3 - Small
+AMAL,1823608,6022.0,Financial Services,3 - Small
+AMAN,2112457,6770.0,Financial Services,2 - Micro
+AMAT,6951,3674.0,Technology,6 - Mega
+AMBA,1280263,3674.0,Technology,4 - Mid
+AMBO,1494558,8200.0,Consumer Defensive,3 - Small
+AMBQ,1500412,3674.0,Technology,3 - Small
+AMC,1411579,7830.0,Communication Services,5 - Large
+AMCI,1937891,5700.0,Technology,3 - Small
+AMCR,1748790,3990.0,Consumer Cyclical,5 - Large
+AMCX,1514991,4841.0,Communication Services,4 - Mid
+AMD,2488,3674.0,Technology,6 - Mega
+AME,1037868,3823.0,Industrials,5 - Large
+AMG,1004434,6282.0,Financial Services,5 - Large
+AMGN,318154,2836.0,Healthcare,6 - Mega
+AMH,1562401,6798.0,Real Estate,5 - Large
+AMIX,1617867,3841.0,Healthcare,2 - Micro
+AMKR,1047127,3674.0,Technology,5 - Large
+AMLX,1658551,2834.0,Healthcare,4 - Mid
+AMN,1142750,7363.0,Healthcare,4 - Mid
+AMOD,1862463,6794.0,Technology,3 - Small
+AMP,820027,6282.0,Financial Services,5 - Large
+AMPG,1518461,3669.0,Technology,2 - Micro
+AMPH,1297184,2834.0,Healthcare,4 - Mid
+AMPL,1866692,7372.0,Technology,4 - Mid
+AMPX,1899287,3690.0,Industrials,4 - Mid
+AMPY,1533924,1311.0,Energy,3 - Small
+AMR,1704715,1221.0,Basic Materials,4 - Mid
+AMRC,1488139,1700.0,Industrials,4 - Mid
+AMRO,2141616,3390.0,Basic Materials,2 - Micro
+AMRX,1723128,2834.0,Healthcare,4 - Mid
+AMRZ,2035989,3241.0,Basic Materials,5 - Large
+AMS,744825,8071.0,Healthcare,1 - Nano
+AMSC,880807,3621.0,Industrials,4 - Mid
+AMSF,1018979,6331.0,Financial Services,3 - Small
+AMSS,1851491,2080.0,Consumer Defensive,1 - Nano
+AMST,1807166,7372.0,Technology,2 - Micro
+AMT,1053507,6798.0,Real Estate,5 - Large
+AMTB,1734342,6021.0,Financial Services,3 - Small
+AMTM,2011286,7389.0,Industrials,4 - Mid
+AMTX,738214,2860.0,Energy,3 - Small
+AMWL,1393584,7389.0,Healthcare,4 - Mid
+AMZN,1018724,5961.0,Consumer Cyclical,6 - Mega
+AN,350698,5500.0,Consumer Cyclical,5 - Large
+ANAB,1370053,2834.0,Healthcare,4 - Mid
+ANDE,821026,5150.0,Consumer Defensive,4 - Mid
+ANDG,2065708,7389.0,Consumer Cyclical,4 - Mid
+ANET,1596532,3576.0,Technology,6 - Mega
+ANF,1018840,5651.0,Consumer Cyclical,4 - Mid
+ANGH,1871983,4899.0,Communication Services,3 - Small
+ANGI,1705110,7310.0,Communication Services,5 - Large
+ANGO,1275187,3841.0,Healthcare,3 - Small
+ANGX,1671941,7812.0,Communication Services,3 - Small
+ANIK,898437,3841.0,Healthcare,3 - Small
+ANIP,1023024,2834.0,Healthcare,4 - Mid
+ANIX,715446,2834.0,Healthcare,3 - Small
+ANNA,1845123,1311.0,Energy,3 - Small
+ANNX,1528115,2834.0,Healthcare,3 - Small
+ANRO,1999480,2834.0,Healthcare,3 - Small
+ANT,2130357,7372.0,Technology,
+ANTX,1880438,2834.0,Healthcare,3 - Small
+ANVS,1477845,2834.0,Healthcare,3 - Small
+AOMC,798528,4400.0,Basic Materials,2 - Micro
+AOMR,1766478,6500.0,Financial Services,3 - Small
+AON,315293,6411.0,Financial Services,5 - Large
+AORT,784199,3841.0,Healthcare,4 - Mid
+AOS,91142,3630.0,Industrials,5 - Large
+AOSL,1387467,3674.0,Technology,3 - Small
+AOUT,1808997,3949.0,Consumer Cyclical,3 - Small
+AP,6176,3561.0,Industrials,3 - Small
+APA,1841666,1311.0,Energy,5 - Large
+APAC,2043630,6770.0,Financial Services,2 - Micro
+APAM,1517302,6282.0,Financial Services,4 - Mid
+APC,2080921,5172.0,Energy,3 - Small
+APD,2969,2810.0,Basic Materials,5 - Large
+APEI,1201792,8200.0,Consumer Defensive,3 - Small
+APG,1796209,7340.0,Industrials,5 - Large
+APH,820313,3678.0,Technology,6 - Mega
+APLD,1144879,7374.0,Financial Services,5 - Large
+APLE,1418121,6798.0,Real Estate,4 - Mid
+APMC,2101393,6770.0,Financial Services,2 - Micro
+APMD,1745648,,Healthcare,3 - Small
+APO,1858681,6282.0,Financial Services,5 - Large
+APOG,6845,3231.0,Industrials,3 - Small
+APP,1751008,7370.0,Technology,6 - Mega
+APPF,1433195,7372.0,Technology,4 - Mid
+APPN,1441683,7372.0,Technology,5 - Large
+APPS,317788,6794.0,Technology,4 - Mid
+APRE,1781983,2834.0,Healthcare,3 - Small
+APT,884269,3842.0,Industrials,2 - Micro
+APUR,2093524,6199.0,Financial Services,2 - Micro
+APUS,1894525,2834.0,Healthcare,1 - Nano
+APVO,1671584,2834.0,Healthcare,2 - Micro
+APXT,2079253,6770.0,Financial Services,3 - Small
+APYX,719135,3841.0,Healthcare,3 - Small
+AQB,1603978,900.0,Consumer Defensive,3 - Small
+AQMS,1621832,3341.0,Industrials,3 - Small
+AQST,1398733,2834.0,Healthcare,3 - Small
+AR,1433270,1311.0,Energy,5 - Large
+ARAI,1818274,7340.0,Technology,3 - Small
+ARAY,1138723,3841.0,Healthcare,3 - Small
+ARCB,894405,4213.0,Industrials,4 - Mid
+ARCC,1287750,6799.0,Financial Services,5 - Large
+ARCI,2083910,6770.0,Financial Services,3 - Small
+ARCL,2073515,6770.0,Financial Services,2 - Micro
+ARCT,1768224,2834.0,Healthcare,3 - Small
+ARDT,1756655,8062.0,Healthcare,4 - Mid
+ARDX,1437402,2834.0,Healthcare,4 - Mid
+ARE,1035443,6798.0,Real Estate,5 - Large
+AREC,1590715,1220.0,Industrials,3 - Small
+ARES,1176948,6282.0,Financial Services,5 - Large
+ARHS,1875444,5712.0,Consumer Cyclical,4 - Mid
+ARKO,1823794,5412.0,Consumer Cyclical,3 - Small
+ARKR,779544,5812.0,Consumer Cyclical,2 - Micro
+ARL,1102238,6510.0,Real Estate,3 - Small
+ARLO,1736946,7381.0,Industrials,3 - Small
+ARLP,1086600,1221.0,Energy,4 - Mid
+ARMK,1584509,5812.0,Industrials,5 - Large
+ARMP,921114,2836.0,Healthcare,3 - Small
+AROC,1389050,4922.0,Energy,4 - Mid
+AROW,717538,6021.0,Financial Services,3 - Small
+ARQ,1515156,2890.0,Industrials,3 - Small
+ARQT,1787306,2834.0,Healthcare,4 - Mid
+ARR,1428205,6798.0,Financial Services,4 - Mid
+ARRY,1820721,3674.0,Technology,4 - Mid
+ARTC,2086545,6770.0,Financial Services,3 - Small
+ARTL,1621221,2834.0,Healthcare,1 - Nano
+ARTNA,863110,4941.0,Utilities,3 - Small
+ARTV,1817241,2836.0,Healthcare,3 - Small
+ARTW,7623,3523.0,Industrials,2 - Micro
+ARVN,1655759,2834.0,Healthcare,4 - Mid
+ARW,7536,5065.0,Technology,5 - Large
+ARWR,879407,2834.0,Healthcare,5 - Large
+ARX,1997350,6411.0,Financial Services,4 - Mid
+ARXS,2093536,3728.0,Industrials,5 - Large
+ASAN,1477720,7372.0,Technology,5 - Large
+ASB,7789,6022.0,Financial Services,4 - Mid
+ASBP,1847345,2834.0,Healthcare,3 - Small
+ASH,1674862,5160.0,Basic Materials,4 - Mid
+ASIC,2040491,6331.0,Financial Services,3 - Small
+ASIX,1673985,2821.0,Basic Materials,3 - Small
+ASLE,1754170,5080.0,Industrials,3 - Small
+ASMB,1426800,2834.0,Healthcare,3 - Small
+ASO,1817358,5940.0,Consumer Cyclical,4 - Mid
+ASPE,2124080,2834.0,Healthcare,3 - Small
+ASPI,1921865,2890.0,Basic Materials,3 - Small
+ASPN,1145986,5030.0,Industrials,4 - Mid
+ASPS,1462418,7380.0,Real Estate,4 - Mid
+ASRV,707605,6021.0,Financial Services,2 - Micro
+ASST,1920406,6199.0,Financial Services,4 - Mid
+ASTC,1001907,3826.0,Industrials,2 - Micro
+ASTE,792987,3531.0,Industrials,3 - Small
+ASTH,1083446,8742.0,Healthcare,4 - Mid
+ASTI,1350102,3674.0,Technology,3 - Small
+ASTS,1780312,4899.0,Technology,5 - Large
+ASUR,884144,7373.0,Technology,2 - Micro
+ASYS,720500,3559.0,Technology,3 - Small
+ATEC,1350653,3841.0,Healthcare,4 - Mid
+ATEN,1580808,3576.0,Technology,4 - Mid
+ATER,1757715,3634.0,Consumer Cyclical,3 - Small
+ATEX,1304492,4813.0,Communication Services,4 - Mid
+ATHR,2026353,7372.0,Technology,2 - Micro
+ATI,1018963,3317.0,Industrials,5 - Large
+ATLC,1464343,6141.0,Financial Services,4 - Mid
+ATLO,1132651,6021.0,Financial Services,3 - Small
+ATLQ,2128739,6770.0,Financial Services,2 - Micro
+ATLX,1540684,1400.0,Basic Materials,3 - Small
+ATMU,1921963,3714.0,Industrials,4 - Mid
+ATNI,879585,4813.0,Communication Services,3 - Small
+ATNM,1388320,2834.0,Healthcare,3 - Small
+ATO,731802,4924.0,Utilities,5 - Large
+ATOM,1420520,3674.0,Technology,3 - Small
+ATOS,1488039,2834.0,Healthcare,3 - Small
+ATPC,1713210,8000.0,Consumer Defensive,2 - Micro
+ATR,896622,3089.0,Healthcare,5 - Large
+ATRA,1604464,2836.0,Healthcare,3 - Small
+ATRC,1323885,3841.0,Healthcare,4 - Mid
+ATRO,8063,3728.0,Industrials,4 - Mid
+ATTO,2058707,2836.0,Healthcare,3 - Small
+ATXG,1650101,7330.0,Industrials,2 - Micro
+ATYR,1339970,2836.0,Healthcare,3 - Small
+AUB,883948,6022.0,Financial Services,4 - Mid
+AUBN,750574,6022.0,Financial Services,2 - Micro
+AUC,1755058,8742.0,Financial Services,2 - Micro
+AUID,1534154,7372.0,Technology,3 - Small
+AUPH,1600620,2834.0,Healthcare,4 - Mid
+AUR,1828108,7373.0,Technology,5 - Large
+AURA,1501796,2836.0,Healthcare,3 - Small
+AUTL,1730463,2836.0,Healthcare,3 - Small
+AUUD,1554818,7374.0,Technology,2 - Micro
+AVA,104918,4931.0,Utilities,4 - Mid
+AVAH,1832332,8082.0,Healthcare,4 - Mid
+AVAT,2092446,6199.0,Financial Services,3 - Small
+AVAV,1368622,3721.0,Industrials,5 - Large
+AVBC,2058758,6036.0,Financial Services,3 - Small
+AVBH,1443575,6022.0,Financial Services,3 - Small
+AVBP,1868279,2834.0,Healthcare,3 - Small
+AVD,5981,2870.0,Basic Materials,3 - Small
+AVEX,2096300,3721.0,Industrials,4 - Mid
+AVGO,1730168,3674.0,Technology,6 - Mega
+AVIR,1593899,2834.0,Healthcare,4 - Mid
+AVLN,1540171,2834.0,Healthcare,3 - Small
+AVNT,1122976,2821.0,Basic Materials,4 - Mid
+AVNW,1377789,3663.0,Technology,3 - Small
+AVO,1802974,700.0,Consumer Defensive,3 - Small
+AVPT,1777921,7372.0,Technology,4 - Mid
+AVR,2011514,3842.0,Healthcare,3 - Small
+AVRX,1661059,2834.0,Healthcare,3 - Small
+AVT,8858,5065.0,Technology,4 - Mid
+AVTR,1722482,3826.0,Basic Materials,5 - Large
+AVTX,1534120,2834.0,Healthcare,3 - Small
+AVX,1826397,6199.0,Technology,2 - Micro
+AVXL,1314052,2836.0,Healthcare,3 - Small
+AVY,8818,2670.0,Consumer Cyclical,5 - Large
+AVZO,1739410,2834.0,Healthcare,3 - Small
+AWI,7431,3089.0,Industrials,4 - Mid
+AWK,1410636,4941.0,Utilities,5 - Large
+AWR,1056903,4941.0,Utilities,4 - Mid
+AWRE,1015739,7372.0,Technology,3 - Small
+AWX,1061069,4953.0,Industrials,1 - Nano
+AX,1299709,6035.0,Financial Services,4 - Mid
+AXGN,805928,3845.0,Healthcare,4 - Mid
+AXIL,1718500,2844.0,Technology,2 - Micro
+AXIN,2057030,6770.0,Financial Services,2 - Micro
+AXON,1069183,3480.0,Industrials,5 - Large
+AXP,4962,6199.0,Financial Services,6 - Mega
+AXR,6207,6552.0,Real Estate,3 - Small
+AXS,1214816,6331.0,Financial Services,4 - Mid
+AXSM,1579428,2834.0,Healthcare,5 - Large
+AXTA,1616862,2851.0,Basic Materials,4 - Mid
+AXTI,1051627,3674.0,Technology,4 - Mid
+AYI,1144215,3640.0,Industrials,5 - Large
+AZIO,1563568,3714.0,Technology,3 - Small
+AZO,866787,5531.0,Consumer Cyclical,5 - Large
+AZR,1513525,2834.0,Healthcare,2 - Micro
+AZTA,933974,3559.0,Healthcare,4 - Mid
+AZTR,1701478,2834.0,Healthcare,1 - Nano
+AZZ,8947,3470.0,Industrials,4 - Mid
+BA,12927,3721.0,Industrials,6 - Mega
+BAC,70858,6021.0,Financial Services,6 - Mega
+BACC,2059654,6770.0,Financial Services,2 - Micro
+BAER,1941536,7389.0,Industrials,3 - Small
+BAFN,1649739,6022.0,Financial Services,2 - Micro
+BAH,1443646,8742.0,Industrials,5 - Large
+BALL,9389,3411.0,Consumer Cyclical,5 - Large
+BALY,1747079,7011.0,Consumer Cyclical,4 - Mid
+BANC,1169770,6021.0,Financial Services,4 - Mid
+BAND,1514416,7372.0,Technology,4 - Mid
+BANF,760498,6021.0,Financial Services,4 - Mid
+BANR,946673,6022.0,Financial Services,4 - Mid
+BARK,1819574,5990.0,Consumer Cyclical,3 - Small
+BATL,1282648,1311.0,Energy,3 - Small
+BATRA,1958140,7900.0,Communication Services,4 - Mid
+BAX,10456,3841.0,Healthcare,5 - Large
+BBAI,1836981,7372.0,Technology,4 - Mid
+BBCP,1703956,1700.0,Industrials,3 - Small
+BBDC,1379785,6199.0,Financial Services,3 - Small
+BBGI,1099160,4832.0,Communication Services,3 - Small
+BBIO,1743881,2834.0,Healthcare,5 - Large
+BBLG,1419554,3842.0,Healthcare,1 - Nano
+BBNX,1674632,3841.0,Healthcare,3 - Small
+BBOT,1869105,2834.0,Healthcare,3 - Small
+BBSI,902791,7363.0,Industrials,3 - Small
+BBT,1108134,6036.0,Financial Services,4 - Mid
+BBTX,2044950,2836.0,Healthcare,3 - Small
+BBW,1113809,5945.0,Consumer Cyclical,3 - Small
+BBWI,701985,5990.0,Consumer Cyclical,5 - Large
+BBY,764478,5731.0,Consumer Cyclical,5 - Large
+BC,14930,3510.0,Consumer Cyclical,4 - Mid
+BCAL,1795815,6021.0,Financial Services,3 - Small
+BCAX,2023658,2834.0,Healthcare,3 - Small
+BCBP,1228454,6035.0,Financial Services,3 - Small
+BCC,1328581,5030.0,Basic Materials,4 - Mid
+BCCQ,2128045,6770.0,Financial Services,3 - Small
+BCDA,925741,2836.0,Healthcare,3 - Small
+BCG,1953984,6199.0,Financial Services,2 - Micro
+BCHT,728385,3829.0,Industrials,2 - Micro
+BCIC,1372807,6200.0,Financial Services,3 - Small
+BCML,1730984,6022.0,Financial Services,3 - Small
+BCO,78890,4731.0,Industrials,4 - Mid
+BCPC,9326,2800.0,Basic Materials,4 - Mid
+BCRX,882796,2836.0,Healthcare,4 - Mid
+BCSF,1655050,6799.0,Financial Services,3 - Small
+BCSS,2064355,6770.0,Financial Services,3 - Small
+BCTX,1610820,2834.0,Healthcare,2 - Micro
+BCYC,1761612,2834.0,Healthcare,3 - Small
+BDC,913142,3357.0,Technology,4 - Mid
+BDCI,2042292,6770.0,Financial Services,3 - Small
+BDL,12040,5812.0,Consumer Cyclical,2 - Micro
+BDN,790816,6798.0,Real Estate,4 - Mid
+BDSX,1439725,8071.0,Healthcare,3 - Small
+BDTX,1701541,2836.0,Healthcare,3 - Small
+BDX,10795,3841.0,Healthcare,5 - Large
+BE,1664703,3620.0,Industrials,5 - Large
+BEAG,1852207,6770.0,Financial Services,3 - Small
+BEAM,1745999,2836.0,Healthcare,4 - Mid
+BEAT,1779372,3841.0,Healthcare,2 - Micro
+BEBE,2079933,6770.0,Financial Services,2 - Micro
+BEEM,1398805,3690.0,Technology,3 - Small
+BEEP,1847874,6500.0,Industrials,3 - Small
+BELFA,729580,3677.0,Technology,4 - Mid
+BEN,38777,6282.0,Financial Services,5 - Large
+BENF,1775734,6199.0,Financial Services,4 - Mid
+BESS,1066764,4911.0,Utilities,1 - Nano
+BETA,1784570,3721.0,Industrials,4 - Mid
+BETR,1835856,6163.0,Financial Services,4 - Mid
+BFAM,1437578,8351.0,Consumer Cyclical,5 - Large
+BF.B,14693,2080.0,Consumer Defensive,5 - Large
+BFC,1746109,6021.0,Financial Services,3 - Small
+BFH,1101215,6141.0,Financial Services,5 - Large
+BFLY,1804176,3844.0,Healthcare,4 - Mid
+BFRG,1829247,2834.0,Healthcare,1 - Nano
+BFRI,1858685,2834.0,Healthcare,2 - Micro
+BFS,907254,6798.0,Real Estate,3 - Small
+BFST,1624322,6022.0,Financial Services,3 - Small
+BG,1996862,2070.0,Consumer Defensive,5 - Large
+BGC,1094831,6200.0,Financial Services,4 - Mid
+BGDE,1218683,6199.0,Financial Services,3 - Small
+BGLC,1737523,8071.0,Basic Materials,1 - Nano
+BGMS,1130166,5099.0,Industrials,2 - Micro
+BGS,1278027,2000.0,Consumer Defensive,4 - Mid
+BGSF,1474903,7363.0,Industrials,2 - Micro
+BH,1726173,5812.0,Consumer Cyclical,3 - Small
+BHAI,2142627,6770.0,Financial Services,2 - Micro
+BHAV,2097288,6770.0,Financial Services,2 - Micro
+BHB,743367,6022.0,Financial Services,3 - Small
+BHC,885590,2834.0,Healthcare,5 - Large
+BHE,863436,3672.0,Technology,4 - Mid
+BHF,1685040,6311.0,Financial Services,4 - Mid
+BHM,1903382,6798.0,Real Estate,2 - Micro
+BHR,1574085,6798.0,Real Estate,3 - Small
+BHRB,1964333,6021.0,Financial Services,3 - Small
+BHVN,1935979,2834.0,Healthcare,4 - Mid
+BIAF,1712762,8731.0,Healthcare,1 - Nano
+BID,2094919,6770.0,Financial Services,2 - Micro
+BIIB,875045,2836.0,Healthcare,5 - Large
+BIII,2087087,6770.0,Financial Services,2 - Micro
+BILL,1786352,7372.0,Technology,5 - Large
+BIO,12208,3826.0,Healthcare,5 - Large
+BIOA,1709941,2834.0,Healthcare,3 - Small
+BIRD,1653909,7374.0,Consumer Cyclical,4 - Mid
+BIVI,1580149,2834.0,Healthcare,3 - Small
+BIXI,2082542,6770.0,Financial Services,3 - Small
+BJ,1531152,5331.0,Consumer Defensive,5 - Large
+BJDX,1704287,3841.0,Healthcare,2 - Micro
+BJRI,1013488,5812.0,Consumer Cyclical,3 - Small
+BKD,1332349,8050.0,Healthcare,4 - Mid
+BKE,885245,5651.0,Consumer Cyclical,4 - Mid
+BKKT,1820302,6199.0,Technology,4 - Mid
+BKNG,1075531,4700.0,Consumer Cyclical,5 - Large
+BKR,1701605,3533.0,Energy,5 - Large
+BKSY,1753539,3663.0,Technology,3 - Small
+BKTI,2186,3663.0,Technology,3 - Small
+BKU,1504008,6035.0,Financial Services,4 - Mid
+BKV,1838406,1311.0,Energy,4 - Mid
+BKYI,1019034,7372.0,Industrials,2 - Micro
+BL,1666134,7372.0,Technology,4 - Mid
+BLBD,1589526,3713.0,Consumer Cyclical,4 - Mid
+BLCO,1860742,3851.0,Healthcare,4 - Mid
+BLDR,1316835,5211.0,Industrials,5 - Large
+BLIN,1378590,7372.0,Technology,1 - Nano
+BLK,2012383,6211.0,Financial Services,5 - Large
+BLKB,1280058,7372.0,Technology,4 - Mid
+BLLN,2070849,8071.0,Healthcare,4 - Mid
+BLMN,1546417,5812.0,Consumer Cyclical,4 - Mid
+BLND,1855747,7370.0,Technology,4 - Mid
+BLNE,1534708,6162.0,Financial Services,2 - Micro
+BLNK,1429764,3690.0,Industrials,3 - Small
+BLRK,2081532,6770.0,Financial Services,2 - Micro
+BLSM,1839970,2834.0,Healthcare,3 - Small
+BLUW,2050501,6770.0,Financial Services,3 - Small
+BLZE,1462056,7372.0,Technology,3 - Small
+BLZR,2075310,6770.0,Financial Services,3 - Small
+BMBL,1830043,7370.0,Technology,5 - Large
+BMEA,1840439,2834.0,Healthcare,3 - Small
+BMI,9092,3824.0,Technology,4 - Mid
+BMNR,1829311,6199.0,Financial Services,5 - Large
+BMRA,73290,2835.0,Healthcare,2 - Micro
+BMRC,1403475,6022.0,Financial Services,3 - Small
+BMRN,1048477,2834.0,Healthcare,5 - Large
+BMY,14272,2834.0,Healthcare,5 - Large
+BNAI,1838163,7373.0,Technology,3 - Small
+BNC,1482541,700.0,Industrials,3 - Small
+BNED,1634117,5940.0,Consumer Cyclical,3 - Small
+BNGO,1411690,3826.0,Healthcare,4 - Mid
+BNKK,1760903,6199.0,Consumer Defensive,2 - Micro
+BNL,1424182,6798.0,Real Estate,4 - Mid
+BNTC,1808898,2834.0,Healthcare,3 - Small
+BNY,1390777,6022.0,Financial Services,5 - Large
+BOBS,2085187,5712.0,Consumer Cyclical,4 - Mid
+BOC,1494582,6510.0,Communication Services,3 - Small
+BODI,1826889,5960.0,Communication Services,4 - Mid
+BOF,1962481,2000.0,Consumer Defensive,2 - Micro
+BOH,46195,6022.0,Financial Services,4 - Mid
+BOKF,875357,6021.0,Financial Services,4 - Mid
+BOLD,1782303,2834.0,Healthcare,3 - Small
+BOLT,1641281,2834.0,Healthcare,3 - Small
+BOOM,34067,3390.0,Energy,3 - Small
+BOOT,1610250,5661.0,Consumer Cyclical,4 - Mid
+BOTJ,1275101,6022.0,Financial Services,2 - Micro
+BOX,1372612,7372.0,Technology,4 - Mid
+BOXL,1624512,8200.0,Technology,2 - Micro
+BPAC,2064177,6770.0,Financial Services,2 - Micro
+BPOP,763901,6022.0,Financial Services,5 - Large
+BPRN,1913971,6022.0,Financial Services,3 - Small
+BR,1383312,7389.0,Technology,5 - Large
+BRBR,1772016,2000.0,Consumer Defensive,4 - Mid
+BRBS,842717,6022.0,Financial Services,3 - Small
+BRC,746598,3990.0,Industrials,4 - Mid
+BRCB,2068577,5810.0,Consumer Cyclical,3 - Small
+BRCC,1891101,2080.0,Consumer Defensive,4 - Mid
+BREZ,2095443,6770.0,Financial Services,2 - Micro
+BRFH,1487197,2030.0,Consumer Defensive,2 - Micro
+BRID,14177,2013.0,Consumer Defensive,3 - Small
+BRK.B,1067983,6331.0,Financial Services,6 - Mega
+BRKH,2098707,6770.0,Financial Services,2 - Micro
+BRKR,1109354,3826.0,Healthcare,5 - Large
+BRLS,1852973,2000.0,Consumer Defensive,2 - Micro
+BRLT,1866757,3910.0,Consumer Cyclical,3 - Small
+BRN,10048,1311.0,Energy,2 - Micro
+BRO,79282,6411.0,Financial Services,5 - Large
+BROS,1866581,5810.0,Consumer Cyclical,5 - Large
+BRRK,2098410,6770.0,Financial Services,2 - Micro
+BRSP,1717547,6798.0,Real Estate,4 - Mid
+BRT,14846,6798.0,Real Estate,3 - Small
+BRTM,2131350,6770.0,Financial Services,3 - Small
+BRTX,1505497,8090.0,Healthcare,1 - Nano
+BRUN,2090646,7374.0,Technology,4 - Mid
+BRVE,2131524,2834.0,Healthcare,4 - Mid
+BRX,1581068,6798.0,Real Estate,4 - Mid
+BRZE,1676238,7372.0,Technology,4 - Mid
+BSAA,2051587,8200.0,Financial Services,2 - Micro
+BSBK,1787414,6036.0,Financial Services,2 - Micro
+BSEM,1658678,2836.0,Healthcare,2 - Micro
+BSET,10329,2511.0,Consumer Cyclical,3 - Small
+BSIN,101594,1311.0,Energy,2 - Micro
+BSM,1621434,1311.0,Energy,4 - Mid
+BSRR,1130144,6022.0,Financial Services,3 - Small
+BSVN,1746129,6022.0,Financial Services,3 - Small
+BSX,885725,3841.0,Healthcare,5 - Large
+BSY,1031308,7372.0,Technology,5 - Large
+BTBD,1718224,5812.0,Consumer Cyclical,1 - Nano
+BTBT,1710350,6199.0,Financial Services,3 - Small
+BTCS,1436229,6199.0,Financial Services,2 - Micro
+BTGO,1740604,6199.0,Financial Services,3 - Small
+BTLN,1854445,7371.0,Technology,2 - Micro
+BTMD,1819253,2833.0,Healthcare,3 - Small
+BTOC,1972529,4220.0,Industrials,2 - Micro
+BTSG,1865782,8082.0,Healthcare,5 - Large
+BTU,1064728,1221.0,Energy,4 - Mid
+BUDA,2079720,,,2 - Micro
+BURL,1579298,5311.0,Consumer Cyclical,5 - Large
+BUSE,314489,6022.0,Financial Services,4 - Mid
+BV,1734713,700.0,Industrials,4 - Mid
+BVFL,1302387,6035.0,Financial Services,2 - Micro
+BVS,1665988,3841.0,Healthcare,3 - Small
+BW,1630805,3433.0,Industrials,4 - Mid
+BWA,908255,3714.0,Consumer Cyclical,5 - Large
+BWB,1341317,6022.0,Financial Services,3 - Small
+BWEN,1120370,3360.0,Industrials,3 - Small
+BWFG,1505732,6022.0,Financial Services,3 - Small
+BWIN,1781755,6411.0,Financial Services,4 - Mid
+BWIV,2082847,6770.0,Financial Services,2 - Micro
+BWXT,1486957,3510.0,Industrials,5 - Large
+BX,1393818,6282.0,Financial Services,5 - Large
+BXBL,1906364,1520.0,Consumer Cyclical,3 - Small
+BXC,1301787,5031.0,Industrials,3 - Small
+BXDC,2100161,6500.0,Real Estate,4 - Mid
+BXMT,1061630,6798.0,Financial Services,4 - Mid
+BXP,1037540,6798.0,Real Estate,5 - Large
+BXSL,1736035,6199.0,Financial Services,4 - Mid
+BY,1702750,6022.0,Financial Services,3 - Small
+BYD,906553,7011.0,Consumer Cyclical,4 - Mid
+BYFC,1001171,6035.0,Financial Services,2 - Micro
+BYND,1655210,2000.0,Consumer Defensive,5 - Large
+BYRN,1354866,3690.0,Industrials,3 - Small
+BYSI,1677940,2834.0,Healthcare,3 - Small
+BZAI,1871638,3674.0,Technology,3 - Small
+BZFD,1828972,4899.0,Communication Services,3 - Small
+C,831001,6021.0,Financial Services,6 - Mega
+CABA,1759138,2836.0,Healthcare,3 - Small
+CABO,1632127,4841.0,Communication Services,5 - Large
+CABR,2020737,2844.0,Healthcare,1 - Nano
+CAC,750686,6021.0,Financial Services,3 - Small
+CACC,885550,6141.0,Financial Services,4 - Mid
+CACI,16058,7373.0,Technology,5 - Large
+CADL,1841387,2836.0,Healthcare,3 - Small
+CAES,2087965,6770.0,Financial Services,3 - Small
+CAG,23217,2000.0,Consumer Defensive,5 - Large
+CAH,721371,5122.0,Healthcare,5 - Large
+CAI,2019410,8071.0,Healthcare,4 - Mid
+CAII,2115404,6770.0,Financial Services,3 - Small
+CAKE,887596,5812.0,Consumer Cyclical,4 - Mid
+CAL,14707,3140.0,Consumer Cyclical,3 - Small
+CALC,1534133,2834.0,Healthcare,3 - Small
+CALM,16160,200.0,Consumer Defensive,4 - Mid
+CALX,1406666,4899.0,Technology,4 - Mid
+CALY,837465,3949.0,Consumer Cyclical,4 - Mid
+CAMP,1736730,2834.0,Healthcare,2 - Micro
+CAPL,1538849,5172.0,Energy,3 - Small
+CAPN,2024203,6770.0,Financial Services,2 - Micro
+CAPR,1133869,2834.0,Healthcare,3 - Small
+CAPS,887151,5030.0,Basic Materials,1 - Nano
+CAQ,2100125,6770.0,Financial Services,3 - Small
+CAR,723612,7510.0,Industrials,5 - Large
+CARE,1829576,,Financial Services,3 - Small
+CARG,1494259,7374.0,Consumer Cyclical,4 - Mid
+CARL,1794546,3841.0,Healthcare,3 - Small
+CARR,1783180,3585.0,Industrials,5 - Large
+CARS,1683606,7374.0,Consumer Cyclical,4 - Mid
+CART,1579091,7389.0,Consumer Cyclical,5 - Large
+CASH,907471,6021.0,Financial Services,4 - Mid
+CASK,835011,5180.0,Consumer Defensive,4 - Mid
+CASS,708781,7389.0,Industrials,3 - Small
+CAST,1633369,7374.0,Communication Services,2 - Micro
+CASY,726958,5500.0,Consumer Cyclical,5 - Large
+CAT,18230,3531.0,Industrials,6 - Mega
+CATL,2104391,6770.0,Financial Services,2 - Micro
+CATO,18255,5621.0,Consumer Cyclical,3 - Small
+CATX,728387,2834.0,Healthcare,3 - Small
+CATY,861842,6022.0,Financial Services,4 - Mid
+CAVA,1639438,5812.0,Consumer Cyclical,5 - Large
+CB,896159,6331.0,Financial Services,5 - Large
+CBAN,711669,6022.0,Financial Services,3 - Small
+CBAT,1117171,3690.0,Industrials,3 - Small
+CBC,2065601,6022.0,Financial Services,4 - Mid
+CBFV,1605301,6022.0,Financial Services,2 - Micro
+CBIO,1253689,2834.0,Healthcare,3 - Small
+CBK,1981546,6022.0,Financial Services,3 - Small
+CBL,910612,6798.0,Real Estate,3 - Small
+CBLL,1861107,3845.0,Healthcare,3 - Small
+CBNA,1392272,6021.0,Financial Services,3 - Small
+CBNK,1419536,6021.0,Financial Services,3 - Small
+CBOE,1374310,6200.0,Financial Services,5 - Large
+CBRE,1138118,6500.0,Real Estate,5 - Large
+CBRL,1067294,5812.0,Consumer Cyclical,4 - Mid
+CBRS,2021728,3674.0,Technology,5 - Large
+CBSH,22356,6022.0,Financial Services,4 - Mid
+CBT,16040,2890.0,Basic Materials,4 - Mid
+CBU,723188,6021.0,Financial Services,4 - Mid
+CBUS,1705843,2870.0,Healthcare,3 - Small
+CC,1627223,2800.0,Basic Materials,4 - Mid
+CCAP,1633336,6799.0,Financial Services,3 - Small
+CCAQ,2041047,6770.0,Financial Services,2 - Micro
+CCB,1437958,6022.0,Financial Services,3 - Small
+CCBG,726601,6022.0,Financial Services,3 - Small
+CCC,1818201,7372.0,Technology,4 - Mid
+CCCC,1662579,2836.0,Healthcare,4 - Mid
+CCCT,2123471,6770.0,Financial Services,3 - Small
+CCEL,862692,8090.0,Healthcare,2 - Micro
+CCI,1051470,6798.0,Real Estate,5 - Large
+CCII,2064683,6770.0,Financial Services,3 - Small
+CCK,1219601,3411.0,Consumer Cyclical,5 - Large
+CCL,815097,4400.0,Consumer Cyclical,5 - Large
+CCLD,1582982,7372.0,Healthcare,2 - Micro
+CCNE,736772,6022.0,Financial Services,3 - Small
+CCOI,1158324,4899.0,Communication Services,4 - Mid
+CCS,1576940,1531.0,Consumer Cyclical,4 - Mid
+CCSI,1866633,7372.0,Technology,3 - Small
+CD,1527762,6199.0,Financial Services,3 - Small
+CDE,215466,1040.0,Basic Materials,5 - Large
+CDIO,1870144,2835.0,Healthcare,2 - Micro
+CDLX,1666071,7370.0,Communication Services,4 - Mid
+CDNA,1217234,8071.0,Healthcare,4 - Mid
+CDNL,2079999,1600.0,Industrials,4 - Mid
+CDNS,813672,7372.0,Technology,5 - Large
+CDP,860546,6798.0,Real Estate,4 - Mid
+CDRE,1860543,3842.0,Industrials,3 - Small
+CDT,1896212,2834.0,Healthcare,3 - Small
+CDW,1402057,5961.0,Technology,5 - Large
+CDXS,1200375,2860.0,Healthcare,4 - Mid
+CDZI,727273,4941.0,Utilities,3 - Small
+CE,1306830,2820.0,Basic Materials,5 - Large
+CECO,3197,3564.0,Industrials,4 - Mid
+CEG,1868275,4911.0,Utilities,5 - Large
+CELC,1603454,8071.0,Healthcare,4 - Mid
+CELH,1341766,2086.0,Consumer Defensive,5 - Large
+CELU,1752828,2834.0,Healthcare,3 - Small
+CELZ,1187953,2836.0,Healthcare,1 - Nano
+CENN,1707919,3711.0,Consumer Cyclical,3 - Small
+CENT,887733,5190.0,Consumer Defensive,4 - Mid
+CENX,949157,3334.0,Basic Materials,4 - Mid
+CEPF,2034267,6770.0,Financial Services,3 - Small
+CEPL,1009759,3510.0,Industrials,2 - Micro
+CEPO,2027708,6770.0,Financial Services,3 - Small
+CEPS,2089536,6770.0,Financial Services,2 - Micro
+CEPV,2034266,6770.0,Financial Services,3 - Small
+CERS,1020214,3841.0,Healthcare,3 - Small
+CERT,1827090,7372.0,Healthcare,4 - Mid
+CETX,1435064,1700.0,Technology,2 - Micro
+CETY,1329606,4924.0,Industrials,2 - Micro
+CEVA,1173489,7370.0,Technology,3 - Small
+CF,1324404,2870.0,Basic Materials,5 - Large
+CFBK,1070680,6021.0,Financial Services,2 - Micro
+CFFI,913341,6022.0,Financial Services,3 - Small
+CFFN,1490906,6035.0,Financial Services,4 - Mid
+CFG,759944,6022.0,Financial Services,5 - Large
+CFR,39263,6021.0,Financial Services,5 - Large
+CG,1527166,6282.0,Financial Services,5 - Large
+CGBD,1544206,6799.0,Financial Services,3 - Small
+CGC,1737927,2833.0,Healthcare,5 - Large
+CGCF,2126043,6770.0,Financial Services,3 - Small
+CGEM,1789972,2836.0,Healthcare,3 - Small
+CGNX,851205,3823.0,Technology,5 - Large
+CGON,1991792,2836.0,Healthcare,4 - Mid
+CGTX,1455365,2836.0,Healthcare,2 - Micro
+CHAR,2024459,6770.0,Financial Services,2 - Micro
+CHCI,1299969,6500.0,Real Estate,3 - Small
+CHCO,726854,6021.0,Financial Services,4 - Mid
+CHCT,1631569,6798.0,Real Estate,3 - Small
+CHD,313927,2840.0,Consumer Defensive,5 - Large
+CHDN,20212,7948.0,Consumer Cyclical,5 - Large
+CHE,19584,8082.0,Healthcare,4 - Mid
+CHEC,2047177,6770.0,Financial Services,2 - Micro
+CHEF,1517175,5141.0,Consumer Defensive,4 - Mid
+CHGA,1630212,7371.0,Technology,3 - Small
+CHGG,1364954,8200.0,Consumer Defensive,5 - Large
+CHH,1046311,7011.0,Consumer Cyclical,4 - Mid
+CHMG,763563,6022.0,Financial Services,3 - Small
+CHMI,1571776,6798.0,Financial Services,3 - Small
+CHPG,2024460,6770.0,Financial Services,2 - Micro
+CHPT,1777393,3690.0,Consumer Cyclical,4 - Mid
+CHRD,1486159,1311.0,Energy,4 - Mid
+CHRN,1549084,3569.0,Technology,4 - Mid
+CHRS,1512762,2836.0,Healthcare,3 - Small
+CHRW,1043277,4731.0,Industrials,5 - Large
+CHTR,1091667,4841.0,Communication Services,5 - Large
+CHWY,1766502,5961.0,Consumer Cyclical,5 - Large
+CHYM,1795586,6199.0,Technology,5 - Large
+CI,1739940,6324.0,Healthcare,5 - Large
+CIA,24090,6311.0,Financial Services,3 - Small
+CIEN,936395,3661.0,Technology,5 - Large
+CIFR,1819989,6199.0,Technology,5 - Large
+CIIT,1557798,3576.0,Technology,1 - Nano
+CIM,1409493,6798.0,Financial Services,4 - Mid
+CINF,20286,6331.0,Financial Services,5 - Large
+CING,1862150,2834.0,Healthcare,2 - Micro
+CION,1534254,6799.0,Financial Services,3 - Small
+CIRC,1605888,7363.0,Industrials,2 - Micro
+CISO,1777319,8742.0,Technology,4 - Mid
+CITR,894556,2800.0,Basic Materials,2 - Micro
+CIVB,944745,6022.0,Financial Services,3 - Small
+CIX,1049606,3420.0,Industrials,3 - Small
+CJMB,2032545,7389.0,Industrials,1 - Nano
+CKX,352955,1311.0,Energy,1 - Nano
+CL,21665,2844.0,Consumer Defensive,5 - Large
+CLAR,913277,3949.0,Consumer Cyclical,3 - Small
+CLB,1958086,1389.0,Energy,4 - Mid
+CLBK,2115119,6035.0,Financial Services,4 - Mid
+CLBR,2091024,6770.0,Financial Services,3 - Small
+CLBT,1854587,7372.0,Technology,4 - Mid
+CLDI,1855485,2836.0,Healthcare,3 - Small
+CLDT,1476045,6798.0,Real Estate,3 - Small
+CLDX,744218,2835.0,Healthcare,4 - Mid
+CLF,764065,1000.0,Basic Materials,5 - Large
+CLFD,796505,3661.0,Technology,3 - Small
+CLH,822818,4955.0,Industrials,5 - Large
+CLIR,1434524,3823.0,Industrials,2 - Micro
+CLMB,945983,5045.0,Technology,3 - Small
+CLMT,2013745,2911.0,Energy,4 - Mid
+CLNE,1368265,4932.0,Energy,4 - Mid
+CLNN,1822791,2834.0,Healthcare,3 - Small
+CLOV,1801170,6324.0,Healthcare,4 - Mid
+CLPR,1649096,6798.0,Real Estate,2 - Micro
+CLPT,1285550,3841.0,Healthcare,3 - Small
+CLRB,1279704,2834.0,Healthcare,2 - Micro
+CLRO,840715,3661.0,Technology,2 - Micro
+CLSK,827876,6199.0,Financial Services,4 - Mid
+CLST,1849867,6035.0,Financial Services,2 - Micro
+CLW,1441236,2631.0,Basic Materials,3 - Small
+CLX,21076,2842.0,Consumer Defensive,5 - Large
+CLYD,2094256,2834.0,Healthcare,
+CLYM,1768446,2834.0,Healthcare,3 - Small
+CMC,22444,3312.0,Basic Materials,4 - Mid
+CMCO,1005229,3531.0,Industrials,3 - Small
+CMCSA,1166691,4841.0,Communication Services,6 - Mega
+CMCT,908311,6798.0,Real Estate,4 - Mid
+CME,1156375,6200.0,Financial Services,5 - Large
+CMG,1058090,5812.0,Consumer Cyclical,5 - Large
+CMI,26172,3510.0,Industrials,5 - Large
+CMP,1227654,1400.0,Basic Materials,4 - Mid
+CMPR,1262976,2750.0,Communication Services,4 - Mid
+CMPS,1816590,2834.0,Healthcare,3 - Small
+CMPX,1738021,2836.0,Healthcare,3 - Small
+CMRC,1626450,7372.0,Technology,4 - Mid
+CMS,811156,4931.0,Utilities,5 - Large
+CMT,1026655,3089.0,Basic Materials,2 - Micro
+CMTG,1666291,6500.0,Financial Services,4 - Mid
+CMTL,23197,3663.0,Technology,3 - Small
+CMTV,718413,6021.0,Financial Services,2 - Micro
+CNA,21175,6331.0,Financial Services,5 - Large
+CNC,1071739,6324.0,Healthcare,5 - Large
+CNDT,1677703,7389.0,Technology,4 - Mid
+CNET,1376321,7370.0,Communication Services,2 - Micro
+CNH,1567094,3531.0,Industrials,5 - Large
+CNK,1385280,7830.0,Communication Services,4 - Mid
+CNM,1856525,5099.0,Industrials,5 - Large
+CNMD,816956,3845.0,Healthcare,4 - Mid
+CNNE,1704720,5810.0,Consumer Cyclical,4 - Mid
+CNO,1224608,6321.0,Financial Services,4 - Mid
+CNOB,712771,6022.0,Financial Services,3 - Small
+CNP,1130310,4911.0,Utilities,5 - Large
+CNR,1710366,1220.0,Energy,4 - Mid
+CNS,1284812,6282.0,Financial Services,4 - Mid
+CNSP,1729427,2834.0,Healthcare,2 - Micro
+CNSY,1095981,2834.0,Healthcare,3 - Small
+CNTB,1835268,2834.0,Healthcare,3 - Small
+CNTN,1861657,6199.0,Healthcare,2 - Micro
+CNTX,1842952,2834.0,Healthcare,2 - Micro
+CNTY,911147,7011.0,Consumer Cyclical,3 - Small
+CNVS,1173204,7841.0,Communication Services,3 - Small
+CNX,1070412,1311.0,Energy,5 - Large
+CNXC,1803599,7389.0,Technology,5 - Large
+CNXN,1050377,5045.0,Technology,4 - Mid
+CNXU,2066836,3842.0,Healthcare,2 - Micro
+COAG,2114044,2836.0,Healthcare,4 - Mid
+COCH,1840877,3842.0,Healthcare,3 - Small
+COCO,1482981,2080.0,Consumer Defensive,4 - Mid
+COCP,1412486,2834.0,Healthcare,2 - Micro
+CODA,1334325,3812.0,Industrials,2 - Micro
+CODI,1345126,2510.0,Industrials,4 - Mid
+CODX,1692415,3841.0,Healthcare,3 - Small
+COF,927628,6021.0,Financial Services,5 - Large
+COFS,803164,6022.0,Financial Services,3 - Small
+COGT,1622229,2834.0,Healthcare,4 - Mid
+COHN,1270436,6211.0,Financial Services,3 - Small
+COHR,820318,3827.0,Technology,5 - Large
+COHU,21535,3825.0,Technology,4 - Mid
+COIN,1679788,6199.0,Financial Services,5 - Large
+COKE,317540,2086.0,Consumer Defensive,5 - Large
+COLB,887343,6022.0,Financial Services,4 - Mid
+COLD,1455863,6798.0,Real Estate,4 - Mid
+COLL,1267565,2834.0,Healthcare,3 - Small
+COLM,1050797,2300.0,Consumer Cyclical,4 - Mid
+COMP,1563190,6531.0,Real Estate,4 - Mid
+CON,2014596,8093.0,Healthcare,4 - Mid
+COO,711404,3851.0,Healthcare,5 - Large
+COOK,1857853,3630.0,Consumer Cyclical,4 - Mid
+COP,1163165,2911.0,Energy,5 - Large
+COPL,2045473,6770.0,Financial Services,2 - Micro
+COPR,1263364,1000.0,Basic Materials,2 - Micro
+COR,1140859,5122.0,Healthcare,5 - Large
+CORT,1088856,2834.0,Healthcare,5 - Large
+CORZ,1839341,6199.0,Technology,4 - Mid
+COSM,1474167,5122.0,Healthcare,2 - Micro
+COSO,1297107,6022.0,Financial Services,3 - Small
+COST,909832,5331.0,Consumer Defensive,6 - Mega
+COTY,1024305,2844.0,Consumer Defensive,5 - Large
+COUR,1651562,7372.0,Consumer Defensive,4 - Mid
+COYA,1835022,2834.0,Healthcare,2 - Micro
+CPAY,1175454,7389.0,Technology,5 - Large
+CPB,16732,2000.0,Consumer Defensive,5 - Large
+CPBI,1979332,6035.0,Financial Services,2 - Micro
+CPF,701347,6022.0,Financial Services,3 - Small
+CPHC,1672909,7948.0,Consumer Cyclical,2 - Micro
+CPHI,1106644,2834.0,Healthcare,2 - Micro
+CPIX,1087294,2834.0,Healthcare,3 - Small
+CPK,19745,4923.0,Utilities,4 - Mid
+CPNG,1834584,5961.0,Consumer Cyclical,5 - Large
+CPRI,1530721,3100.0,Consumer Cyclical,5 - Large
+CPRT,900075,5500.0,Industrials,5 - Large
+CPS,1320461,3714.0,Consumer Cyclical,4 - Mid
+CPSH,814676,3260.0,Technology,2 - Micro
+CPSS,889609,6199.0,Financial Services,2 - Micro
+CPT,906345,6798.0,Real Estate,5 - Large
+CQP,1383650,4924.0,Energy,5 - Large
+CR,1944013,3490.0,Industrials,5 - Large
+CRAC,2070887,6770.0,Financial Services,2 - Micro
+CRAI,1053706,8111.0,Industrials,3 - Small
+CRAN,2081358,6770.0,Financial Services,3 - Small
+CRAQ,2058359,6770.0,Financial Services,3 - Small
+CRBG,1889539,6311.0,Financial Services,5 - Large
+CRBP,1595097,2834.0,Healthcare,3 - Small
+CRBU,1619856,2836.0,Healthcare,3 - Small
+CRC,1609253,1311.0,Energy,4 - Mid
+CRCL,1876042,6199.0,Financial Services,5 - Large
+CRCT,1828962,3559.0,Technology,4 - Mid
+CRD.A,25475,6411.0,Financial Services,3 - Small
+CRDF,1213037,2836.0,Healthcare,3 - Small
+CRDO,1807794,3674.0,Technology,5 - Large
+CREX,1356093,7373.0,Technology,2 - Micro
+CRGY,1866175,1311.0,Energy,4 - Mid
+CRI,1060822,2300.0,Consumer Cyclical,4 - Mid
+CRIS,1108205,2836.0,Healthcare,3 - Small
+CRK,23194,1311.0,Energy,4 - Mid
+CRL,1100682,8731.0,Healthcare,5 - Large
+CRM,1108524,7372.0,Technology,6 - Mega
+CRMD,1410098,2834.0,Healthcare,3 - Small
+CRNC,1768267,7372.0,Technology,4 - Mid
+CRON,1656472,2833.0,Healthcare,4 - Mid
+CROX,1334036,3021.0,Consumer Cyclical,4 - Mid
+CRS,17843,3312.0,Industrials,5 - Large
+CRSP,1674416,2836.0,Healthcare,5 - Large
+CRSR,1743759,3577.0,Technology,4 - Mid
+CRTO,1576427,7311.0,Communication Services,4 - Mid
+CRUS,772406,3674.0,Technology,4 - Mid
+CRVL,874866,6411.0,Financial Services,4 - Mid
+CRVO,1053691,2834.0,Healthcare,2 - Micro
+CRVS,1626971,2834.0,Healthcare,3 - Small
+CRWD,1535527,7372.0,Technology,6 - Mega
+CRWS,25895,2211.0,Consumer Cyclical,2 - Micro
+CRWV,1769628,7372.0,Technology,5 - Large
+CSAI,1709628,7370.0,Technology,2 - Micro
+CSBR,771856,2836.0,Healthcare,2 - Micro
+CSCO,858877,3576.0,Technology,6 - Mega
+CSGP,1057352,7389.0,Real Estate,5 - Large
+CSL,790051,3060.0,Industrials,5 - Large
+CSPI,356037,7373.0,Technology,2 - Micro
+CSQR,2105398,7370.0,Technology,4 - Mid
+CSR,798359,6798.0,Real Estate,3 - Small
+CSTL,1447362,8071.0,Healthcare,3 - Small
+CSV,1016281,7200.0,Consumer Cyclical,3 - Small
+CSW,1624794,2891.0,Industrials,4 - Mid
+CSWC,17313,6153.0,Financial Services,3 - Small
+CSX,277948,4011.0,Industrials,5 - Large
+CTAA,2094073,6770.0,Financial Services,2 - Micro
+CTAS,723254,2320.0,Industrials,5 - Large
+CTBI,350852,6022.0,Financial Services,3 - Small
+CTEV,1793229,7389.0,Healthcare,4 - Mid
+CTGO,1502377,1040.0,Basic Materials,3 - Small
+CTKB,1831915,3826.0,Healthcare,4 - Mid
+CTM,1877939,8742.0,Technology,2 - Micro
+CTMX,1501989,2834.0,Healthcare,3 - Small
+CTNM,1855175,2834.0,Healthcare,3 - Small
+CTNT,1951667,5010.0,Consumer Cyclical,2 - Micro
+CTO,23795,6798.0,Real Estate,3 - Small
+CTOR,1851484,2834.0,Healthcare,4 - Mid
+CTOS,1709682,7359.0,Industrials,4 - Mid
+CTRE,1590717,6798.0,Real Estate,4 - Mid
+CTRI,1981599,4923.0,Utilities,4 - Mid
+CTRN,1318484,5600.0,Consumer Cyclical,3 - Small
+CTS,26058,3672.0,Technology,4 - Mid
+CTSH,1058290,7371.0,Technology,5 - Large
+CTSO,1175151,3841.0,Healthcare,3 - Small
+CTVA,1755672,100.0,Basic Materials,5 - Large
+CTXR,1506251,2834.0,Healthcare,3 - Small
+CTY,2143850,2834.0,Healthcare,3 - Small
+CUB,2015955,6770.0,Financial Services,3 - Small
+CUBE,1298675,6798.0,Real Estate,5 - Large
+CUBI,1488813,6022.0,Financial Services,4 - Mid
+CUE,1645460,2834.0,Healthcare,3 - Small
+CULP,723603,2211.0,Consumer Cyclical,3 - Small
+CURB,2027317,6500.0,Real Estate,4 - Mid
+CURI,1776909,7812.0,Communication Services,3 - Small
+CURV,1792781,5600.0,Consumer Cyclical,4 - Mid
+CURX,2025942,2834.0,Healthcare,2 - Micro
+CUZ,25232,6798.0,Real Estate,4 - Mid
+CV,1378325,3845.0,Healthcare,3 - Small
+CVBF,354647,6022.0,Financial Services,4 - Mid
+CVCO,278166,2451.0,Consumer Cyclical,4 - Mid
+CVEO,1590584,7000.0,Industrials,4 - Mid
+CVGI,1290900,3714.0,Consumer Cyclical,3 - Small
+CVI,1376139,2911.0,Energy,4 - Mid
+CVKD,1937993,2834.0,Healthcare,1 - Nano
+CVLG,928658,4213.0,Industrials,3 - Small
+CVLT,1169561,7372.0,Technology,4 - Mid
+CVM,725363,2836.0,Healthcare,3 - Small
+CVNA,1690820,5500.0,Consumer Cyclical,5 - Large
+CVR,19871,3540.0,Industrials,2 - Micro
+CVRX,1235912,3841.0,Healthcare,3 - Small
+CVS,64803,5912.0,Healthcare,5 - Large
+CVSA,730464,8200.0,Consumer Defensive,4 - Mid
+CVU,889348,3728.0,Industrials,2 - Micro
+CVV,766792,3559.0,Industrials,2 - Micro
+CVX,93410,2911.0,Energy,6 - Mega
+CW,26324,3590.0,Industrials,5 - Large
+CWBC,1127371,6022.0,Financial Services,3 - Small
+CWCO,928340,4941.0,Utilities,3 - Small
+CWD,1627282,6500.0,Financial Services,1 - Nano
+CWEN,1567683,4911.0,Utilities,4 - Mid
+CWH,1669779,5500.0,Consumer Cyclical,4 - Mid
+CWK,1628369,6500.0,Real Estate,4 - Mid
+CWST,911177,4953.0,Industrials,4 - Mid
+CWT,1035201,4941.0,Utilities,4 - Mid
+CXAI,1820875,7372.0,Technology,3 - Small
+CXDO,1075736,4813.0,Communication Services,3 - Small
+CXII,2114227,6770.0,Financial Services,3 - Small
+CXM,1569345,7372.0,Technology,4 - Mid
+CXT,25445,3490.0,Industrials,4 - Mid
+CXW,1070985,6798.0,Industrials,4 - Mid
+CYAB,2032341,7372.0,Technology,2 - Micro
+CYCU,1868419,7371.0,Technology,2 - Micro
+CYH,1108109,8062.0,Healthcare,4 - Mid
+CYN,1874097,7371.0,Technology,2 - Micro
+CYPH,1509745,6199.0,Healthcare,3 - Small
+CYRX,1124524,2834.0,Industrials,4 - Mid
+CYTK,1061983,2834.0,Healthcare,5 - Large
+CZFS,739421,6022.0,Financial Services,3 - Small
+CZNC,810958,6022.0,Financial Services,3 - Small
+CZR,1590895,7011.0,Consumer Cyclical,5 - Large
+CZWI,1367859,6035.0,Financial Services,2 - Micro
+D,715957,4911.0,Utilities,5 - Large
+DAAQ,2052162,6022.0,Financial Services,2 - Micro
+DAIC,2033770,7373.0,Technology,2 - Micro
+DAIO,351998,3825.0,Technology,2 - Micro
+DAKT,915779,3990.0,Technology,3 - Small
+DAL,27904,4512.0,Industrials,5 - Large
+DAN,26780,3714.0,Consumer Cyclical,4 - Mid
+DAR,916540,2070.0,Consumer Defensive,5 - Large
+DARE,1401914,2834.0,Healthcare,2 - Micro
+DASH,1792789,7389.0,Communication Services,5 - Large
+DAVE,1841408,6199.0,Technology,4 - Mid
+DBCA,2095161,6770.0,Financial Services,3 - Small
+DBD,28823,3578.0,Technology,4 - Mid
+DBGI,1668010,5600.0,Consumer Cyclical,2 - Micro
+DBI,1319947,5661.0,Consumer Cyclical,4 - Mid
+DBX,1467623,7372.0,Technology,5 - Large
+DC,1852353,1000.0,Basic Materials,3 - Small
+DCGO,1822359,4700.0,Healthcare,3 - Small
+DCH,1062231,3714.0,Consumer Cyclical,4 - Mid
+DCI,29644,3564.0,Industrials,5 - Large
+DCM,102109,5065.0,Industrials,2 - Micro
+DCO,30305,3728.0,Industrials,4 - Mid
+DCOM,846617,6021.0,Financial Services,3 - Small
+DCOY,1615219,2834.0,Healthcare,3 - Small
+DCTH,872912,3841.0,Healthcare,3 - Small
+DD,1666700,2821.0,Basic Materials,5 - Large
+DDD,910638,7372.0,Technology,4 - Mid
+DDOG,1561550,7372.0,Technology,5 - Large
+DDS,28917,5311.0,Consumer Cyclical,5 - Large
+DE,315189,3523.0,Industrials,5 - Large
+DEA,1622194,6798.0,Real Estate,4 - Mid
+DEC,1922446,1311.0,Energy,3 - Small
+DECK,910521,3021.0,Consumer Cyclical,5 - Large
+DEI,1364250,6798.0,Real Estate,4 - Mid
+DELL,1571996,3571.0,Technology,6 - Mega
+DERM,1867066,2834.0,Healthcare,2 - Micro
+DFDV,1805526,6199.0,Financial Services,3 - Small
+DFH,1825088,1531.0,Consumer Cyclical,4 - Mid
+DFIN,1669811,7380.0,Financial Services,3 - Small
+DFLI,1847986,3690.0,Industrials,3 - Small
+DFNS,1787518,8742.0,Technology,2 - Micro
+DFTX,1813814,2833.0,Healthcare,4 - Mid
+DG,29534,5331.0,Consumer Defensive,5 - Large
+DGAC,2111038,6770.0,Financial Services,2 - Micro
+DGICA,800457,6331.0,Financial Services,3 - Small
+DGII,854775,3576.0,Technology,4 - Mid
+DGX,1022079,8071.0,Healthcare,5 - Large
+DH,1861795,7372.0,Healthcare,4 - Mid
+DHC,1075415,6798.0,Real Estate,4 - Mid
+DHI,882184,1531.0,Consumer Cyclical,5 - Large
+DHR,313616,3823.0,Healthcare,6 - Mega
+DHX,1393883,7389.0,Technology,3 - Small
+DIBS,1600641,5961.0,Consumer Cyclical,3 - Small
+DIN,49754,5812.0,Consumer Cyclical,4 - Mid
+DINO,1915657,4610.0,Energy,5 - Large
+DIOD,29002,3674.0,Technology,4 - Mid
+DIS,1744489,7990.0,Communication Services,6 - Mega
+DIT,928465,5141.0,Consumer Defensive,2 - Micro
+DJCO,783412,2711.0,Technology,3 - Small
+DJT,1849635,7370.0,Communication Services,4 - Mid
+DK,1694426,2911.0,Energy,4 - Mid
+DKL,1552797,4610.0,Energy,4 - Mid
+DKNG,1883685,7990.0,Consumer Cyclical,5 - Large
+DKS,1089063,5940.0,Consumer Cyclical,5 - Large
+DLB,1308547,6794.0,Industrials,5 - Large
+DLHC,785557,7363.0,Industrials,2 - Micro
+DLPN,1282224,7200.0,Communication Services,2 - Micro
+DLR,1297996,6798.0,Real Estate,5 - Large
+DLTH,1649744,5600.0,Consumer Cyclical,3 - Small
+DLTR,935703,5331.0,Consumer Defensive,5 - Large
+DLX,27996,2780.0,Communication Services,4 - Mid
+DMAA,2028614,6770.0,Financial Services,3 - Small
+DMAC,1401040,2834.0,Healthcare,3 - Small
+DMC,1047340,100.0,Consumer Defensive,4 - Mid
+DMII,2040475,6770.0,Financial Services,3 - Small
+DMLP,1172358,1311.0,Energy,3 - Small
+DMRA,1800315,2834.0,Healthcare,3 - Small
+DMRC,2119322,7373.0,Technology,3 - Small
+DNA,1830214,2836.0,Healthcare,5 - Large
+DNLI,1714899,2836.0,Healthcare,5 - Large
+DNMX,2081125,6770.0,Financial Services,2 - Micro
+DNOW,1599617,3533.0,Energy,4 - Mid
+DNTH,1690585,2834.0,Healthcare,4 - Mid
+DNUT,1857154,5400.0,Consumer Defensive,4 - Mid
+DOC,765880,6798.0,Real Estate,5 - Large
+DOCN,1582961,7370.0,Technology,5 - Large
+DOCS,1516513,7371.0,Healthcare,5 - Large
+DOCU,1261333,7372.0,Technology,5 - Large
+DOMH,12239,6211.0,Financial Services,2 - Micro
+DORM,868780,3714.0,Consumer Cyclical,4 - Mid
+DOUG,1878897,6531.0,Real Estate,3 - Small
+DOV,29905,3530.0,Industrials,5 - Large
+DOW,1751788,2821.0,Basic Materials,5 - Large
+DPZ,1286681,5140.0,Consumer Cyclical,5 - Large
+DRDB,2032528,6770.0,Financial Services,3 - Small
+DRH,1298946,6798.0,Real Estate,4 - Mid
+DRI,940944,5812.0,Consumer Cyclical,5 - Large
+DRIO,1533998,3841.0,Healthcare,3 - Small
+DRK,1591956,6199.0,Financial Services,3 - Small
+DRS,1833756,3812.0,Industrials,5 - Large
+DRTS,1871321,3841.0,Healthcare,3 - Small
+DRVN,1804745,7500.0,Consumer Cyclical,4 - Mid
+DSAC,2082149,6770.0,Financial Services,3 - Small
+DSGN,1807120,2834.0,Healthcare,3 - Small
+DSP,1828791,7370.0,Technology,4 - Mid
+DSS,771999,2650.0,Consumer Cyclical,2 - Micro
+DT,1773383,7372.0,Technology,5 - Large
+DTCX,1853825,7374.0,Communication Services,2 - Micro
+DTE,936340,4911.0,Utilities,5 - Large
+DTI,1884516,3533.0,Energy,3 - Small
+DTIL,1357874,2836.0,Healthcare,3 - Small
+DTM,1842022,4922.0,Energy,5 - Large
+DTSQ,2017950,6770.0,Financial Services,2 - Micro
+DTST,1419951,7374.0,Technology,1 - Nano
+DUK,1326160,4931.0,Utilities,5 - Large
+DUKR,1638911,3721.0,Industrials,1 - Nano
+DUOL,1562088,7372.0,Technology,5 - Large
+DUOT,1396536,7372.0,Technology,3 - Small
+DVA,927066,8090.0,Healthcare,5 - Large
+DVN,1090012,1311.0,Energy,5 - Large
+DWSN,799165,1382.0,Energy,2 - Micro
+DWTX,1818844,2834.0,Healthcare,2 - Micro
+DX,826675,6798.0,Financial Services,4 - Mid
+DXC,1688568,7374.0,Technology,5 - Large
+DXCM,1093557,3841.0,Healthcare,5 - Large
+DXLG,813298,5651.0,Consumer Cyclical,3 - Small
+DXPE,1020710,5084.0,Industrials,4 - Mid
+DXR,27367,3841.0,Healthcare,2 - Micro
+DY,67215,1623.0,Industrials,5 - Large
+DYAI,1213809,2836.0,Healthcare,2 - Micro
+DYN,1818794,2834.0,Healthcare,4 - Mid
+DYOR,2079292,6770.0,Financial Services,2 - Micro
+EAF,931148,3620.0,Industrials,4 - Mid
+EARN,1560672,6798.0,Financial Services,2 - Micro
+EAT,703351,5812.0,Consumer Cyclical,4 - Mid
+EBAY,1065088,7389.0,Consumer Cyclical,5 - Large
+EBC,1810546,6035.0,Financial Services,4 - Mid
+EBF,33002,2761.0,Industrials,3 - Small
+EBS,1367644,2834.0,Healthcare,4 - Mid
+ECBK,1914605,6036.0,Financial Services,2 - Micro
+ECG,2015845,1531.0,Industrials,4 - Mid
+ECHO,1415404,4899.0,Communication Services,5 - Large
+ECL,31462,2840.0,Basic Materials,5 - Large
+ECOR,1560258,3845.0,Healthcare,3 - Small
+ECPG,1084961,6153.0,Financial Services,4 - Mid
+ECVT,1708035,2800.0,Basic Materials,4 - Mid
+ED,1047862,4931.0,Utilities,5 - Large
+EDBL,1809750,100.0,Consumer Defensive,1 - Nano
+EDIT,1650664,2836.0,Healthcare,4 - Mid
+EDSA,1540159,2834.0,Healthcare,2 - Micro
+EDUC,31667,5190.0,Communication Services,2 - Micro
+EDVA,1553788,2080.0,Consumer Defensive,2 - Micro
+EE,1888447,4924.0,Energy,4 - Mid
+EEFT,1029199,6099.0,Technology,4 - Mid
+EFC,1411342,6500.0,Financial Services,3 - Small
+EFOI,924168,3640.0,Consumer Cyclical,2 - Micro
+EFOR,890564,7363.0,Technology,4 - Mid
+EFSC,1025835,6022.0,Financial Services,4 - Mid
+EFSI,880641,6022.0,Financial Services,2 - Micro
+EFX,33185,7320.0,Industrials,5 - Large
+EG,1095073,6331.0,Financial Services,5 - Large
+EGAN,1066194,7372.0,Technology,3 - Small
+EGBN,1050441,6022.0,Financial Services,4 - Mid
+EGHA,2052547,6770.0,Financial Services,2 - Micro
+EGHT,1023731,7374.0,Technology,4 - Mid
+EGP,49600,6798.0,Real Estate,5 - Large
+EGY,894627,1311.0,Energy,3 - Small
+EHC,785161,8060.0,Healthcare,5 - Large
+EHTH,1333493,6411.0,Financial Services,4 - Mid
+EIG,1379041,6331.0,Financial Services,3 - Small
+EIKN,1861123,2836.0,Healthcare,3 - Small
+EIX,827052,4911.0,Utilities,5 - Large
+EL,1001250,2844.0,Consumer Defensive,5 - Large
+ELA,701719,5944.0,Consumer Cyclical,3 - Small
+ELAB,1840563,2834.0,Healthcare,1 - Nano
+ELAN,1739104,2834.0,Healthcare,5 - Large
+ELDN,1404281,2834.0,Healthcare,3 - Small
+ELF,1600033,2844.0,Consumer Defensive,5 - Large
+ELMD,1488917,3845.0,Healthcare,3 - Small
+ELMT,2101698,3490.0,Industrials,3 - Small
+ELOX,1035354,2836.0,Healthcare,3 - Small
+ELS,895417,6798.0,Real Estate,5 - Large
+ELTX,1601485,2834.0,Healthcare,3 - Small
+ELUT,1708527,2836.0,Healthcare,2 - Micro
+ELV,1156039,6324.0,Healthcare,5 - Large
+ELVN,1672619,2834.0,Healthcare,4 - Mid
+ELWT,2063863,4899.0,Communication Services,2 - Micro
+EMAT,1866226,3690.0,Basic Materials,5 - Large
+EMBC,1872789,3841.0,Healthcare,3 - Small
+EME,105634,1731.0,Industrials,5 - Large
+EMIS,2075816,6770.0,Financial Services,2 - Micro
+EML,31107,3420.0,Industrials,2 - Micro
+EMN,915389,2821.0,Basic Materials,5 - Large
+EMPD,1829794,6199.0,Consumer Cyclical,3 - Small
+EMR,32604,3600.0,Industrials,5 - Large
+ENGN,1980845,2836.0,Healthcare,3 - Small
+ENHA,1956439,7990.0,Consumer Defensive,3 - Small
+ENOV,1420800,3842.0,Healthcare,4 - Mid
+ENPH,1463101,3674.0,Technology,5 - Large
+ENR,1632790,3690.0,Industrials,4 - Mid
+ENS,1289308,3690.0,Industrials,4 - Mid
+ENSC,1716947,2834.0,Healthcare,3 - Small
+ENSG,1125376,8051.0,Healthcare,5 - Large
+ENTA,1177648,2834.0,Healthcare,4 - Mid
+ENTG,1101302,3089.0,Technology,5 - Large
+ENTX,1638097,2836.0,Healthcare,3 - Small
+ENVA,1529864,6141.0,Financial Services,4 - Mid
+ENVB,890821,2834.0,Healthcare,2 - Micro
+ENVX,1828318,3690.0,Industrials,4 - Mid
+EOG,821189,1311.0,Energy,5 - Large
+EOLS,1570562,2834.0,Healthcare,3 - Small
+EONR,1842556,1311.0,Energy,2 - Micro
+EOSE,1805077,3690.0,Industrials,4 - Mid
+EP,887396,1311.0,Energy,3 - Small
+EPAC,6955,3590.0,Industrials,4 - Mid
+EPAM,1352010,7371.0,Technology,5 - Large
+EPC,1096752,2844.0,Consumer Defensive,4 - Mid
+EPD,1061219,4922.0,Energy,5 - Large
+EPM,1006655,1311.0,Energy,3 - Small
+EPR,1045450,6798.0,Real Estate,4 - Mid
+EPRT,1728951,6798.0,Real Estate,4 - Mid
+EPSN,1726126,1311.0,Energy,2 - Micro
+EQ,1746466,2834.0,Healthcare,2 - Micro
+EQBK,1227500,6022.0,Financial Services,3 - Small
+EQH,1333986,6411.0,Financial Services,5 - Large
+EQIX,1101239,6798.0,Real Estate,5 - Large
+EQPT,1693736,7359.0,Industrials,4 - Mid
+EQS,878932,6799.0,Financial Services,2 - Micro
+EQT,33213,1311.0,Energy,5 - Large
+ERAS,1761918,2834.0,Healthcare,4 - Mid
+ERIE,922621,6411.0,Financial Services,5 - Large
+ERII,1421517,3559.0,Industrials,3 - Small
+ERNA,748592,2834.0,Healthcare,3 - Small
+EROC,2110029,3620.0,Industrials,3 - Small
+EROK,2104882,6792.0,Energy,3 - Small
+ES,72741,4911.0,Utilities,5 - Large
+ESAB,1877322,3569.0,Industrials,4 - Mid
+ESBA,1553079,6798.0,Real Estate,3 - Small
+ESCA,33488,3949.0,Consumer Cyclical,3 - Small
+ESE,866706,3669.0,Technology,4 - Mid
+ESI,1590714,2890.0,Basic Materials,5 - Large
+ESLA,1844417,2836.0,Healthcare,3 - Small
+ESNT,1448893,6351.0,Financial Services,4 - Mid
+ESOA,1357971,1623.0,Industrials,3 - Small
+ESP,33533,3679.0,Industrials,2 - Micro
+ESQ,1531031,6029.0,Financial Services,3 - Small
+ESRT,1541401,6798.0,Real Estate,4 - Mid
+ESS,920522,6798.0,Real Estate,5 - Large
+ESTA,1688757,3842.0,Healthcare,4 - Mid
+ESTC,1707753,7372.0,Technology,5 - Large
+ESYN,1897245,5122.0,Consumer Cyclical,2 - Micro
+ET,1276187,4922.0,Energy,5 - Large
+ETD,896156,2511.0,Consumer Cyclical,3 - Small
+ETN,1551182,3590.0,Industrials,5 - Large
+ETON,1710340,2834.0,Healthcare,3 - Small
+ETR,65984,4911.0,Utilities,5 - Large
+ETRA,2088082,2836.0,Healthcare,3 - Small
+ETS,2053641,4210.0,Industrials,2 - Micro
+ETSS,2085932,6770.0,Financial Services,2 - Micro
+ETSY,1370637,7389.0,Consumer Cyclical,5 - Large
+EU,1500881,1090.0,Energy,3 - Small
+EURK,2000410,6770.0,Financial Services,2 - Micro
+EVAC,2042902,6770.0,Financial Services,3 - Small
+EVC,1109116,4833.0,Communication Services,4 - Mid
+EVCM,1853145,7372.0,Technology,4 - Mid
+EVER,1640428,7370.0,Communication Services,3 - Small
+EVEX,1823652,3721.0,Industrials,4 - Mid
+EVGO,1821159,7500.0,Consumer Cyclical,4 - Mid
+EVH,1628908,8741.0,Healthcare,4 - Mid
+EVI,65312,7200.0,Industrials,3 - Small
+EVLV,1805385,3577.0,Industrials,3 - Small
+EVMN,2044725,2834.0,Healthcare,3 - Small
+EVOX,2077954,6770.0,Financial Services,3 - Small
+EVR,1360901,6282.0,Financial Services,5 - Large
+EVRG,1711269,4931.0,Utilities,5 - Large
+EVRL,2016221,7389.0,Consumer Cyclical,2 - Micro
+EVTC,1559865,7374.0,Technology,4 - Mid
+EW,1099800,3842.0,Healthcare,5 - Large
+EWAV,2100704,6770.0,Financial Services,2 - Micro
+EWBC,1069157,6022.0,Financial Services,5 - Large
+EWTX,1710072,2834.0,Healthcare,4 - Mid
+EXC,1109357,4931.0,Utilities,5 - Large
+EXE,895126,1311.0,Energy,5 - Large
+EXEL,939767,2836.0,Healthcare,5 - Large
+EXFY,1476840,7372.0,Technology,4 - Mid
+EXLS,1297989,7389.0,Technology,4 - Mid
+EXOD,1821534,6199.0,Technology,3 - Small
+EXOZ,2010788,2836.0,Healthcare,2 - Micro
+EXP,918646,3241.0,Basic Materials,4 - Mid
+EXPD,746515,4731.0,Industrials,5 - Large
+EXPE,1324424,4700.0,Consumer Cyclical,5 - Large
+EXPO,851520,8742.0,Industrials,4 - Mid
+EXR,1289490,6798.0,Real Estate,5 - Large
+EXTR,1078271,3576.0,Technology,5 - Large
+EXYN,1960355,7372.0,Technology,2 - Micro
+EYE,1710155,3851.0,Consumer Cyclical,4 - Mid
+EYPT,1314102,3826.0,Healthcare,3 - Small
+EZPW,876523,5900.0,Financial Services,4 - Mid
+F,37996,3711.0,Consumer Cyclical,5 - Large
+FA,1210677,7374.0,Industrials,4 - Mid
+FABC,1086745,4899.0,Consumer Cyclical,2 - Micro
+FAC,2049662,3690.0,Industrials,3 - Small
+FACT,2028935,3728.0,Industrials,2 - Micro
+FAF,1472787,6361.0,Financial Services,4 - Mid
+FANG,1539838,1311.0,Energy,5 - Large
+FAST,815556,5200.0,Industrials,5 - Large
+FATE,1434316,2836.0,Healthcare,4 - Mid
+FATN,1993400,7372.0,Technology,2 - Micro
+FBDT,1892704,3480.0,Industrials,2 - Micro
+FBIN,1519751,2430.0,Industrials,5 - Large
+FBIO,1429260,2834.0,Healthcare,3 - Small
+FBIZ,1521951,6022.0,Financial Services,3 - Small
+FBK,1649749,6022.0,Financial Services,4 - Mid
+FBLA,2013639,6036.0,Financial Services,2 - Micro
+FBLG,1958777,2834.0,Healthcare,3 - Small
+FBLL,2133939,6770.0,Financial Services,
+FBNC,811589,6022.0,Financial Services,4 - Mid
+FBP,1057706,6022.0,Financial Services,4 - Mid
+FBRT,1562528,6798.0,Financial Services,3 - Small
+FBYD,1937987,7990.0,Industrials,4 - Mid
+FC,886206,8741.0,Industrials,3 - Small
+FCAP,1070296,6035.0,Financial Services,2 - Micro
+FCBC,859070,6022.0,Financial Services,3 - Small
+FCBM,1531193,6022.0,Financial Services,3 - Small
+FCCO,932781,6022.0,Financial Services,3 - Small
+FCEL,886128,3620.0,Industrials,4 - Mid
+FCF,712537,6021.0,Financial Services,4 - Mid
+FCFS,840489,5900.0,Financial Services,4 - Mid
+FCN,887936,8742.0,Industrials,4 - Mid
+FCNCA,798941,6022.0,Financial Services,5 - Large
+FCPT,1650132,6798.0,Real Estate,4 - Mid
+FCRS,2074697,6770.0,Financial Services,3 - Small
+FCUV,1590418,3823.0,Technology,3 - Small
+FCX,831259,1000.0,Basic Materials,5 - Large
+FDBC,1098151,6021.0,Financial Services,3 - Small
+FDGX,2068454,6770.0,Financial Services,3 - Small
+FDMM,2129659,6770.0,Financial Services,3 - Small
+FDMT,1650648,2836.0,Healthcare,3 - Small
+FDS,1013237,7370.0,Financial Services,5 - Large
+FDSB,2012726,6035.0,Financial Services,2 - Micro
+FDUS,1513363,6799.0,Financial Services,3 - Small
+FDX,1048911,4513.0,Industrials,5 - Large
+FDXF,2082247,4513.0,Industrials,5 - Large
+FE,1031296,4911.0,Utilities,5 - Large
+FEAM,1888654,1400.0,Basic Materials,3 - Small
+FEIM,39020,3825.0,Technology,3 - Small
+FELE,38725,3621.0,Industrials,4 - Mid
+FEMY,1339005,3841.0,Healthcare,2 - Micro
+FENC,1211583,2836.0,Healthcare,3 - Small
+FERA,2025401,6770.0,Financial Services,3 - Small
+FERG,2011641,5070.0,Industrials,5 - Large
+FET,1401257,3533.0,Energy,4 - Mid
+FF,1337298,2860.0,Basic Materials,3 - Small
+FFAI,1805521,3711.0,Consumer Cyclical,4 - Mid
+FFBC,708955,6021.0,Financial Services,4 - Mid
+FFIN,36029,6022.0,Financial Services,4 - Mid
+FFIV,1048695,3576.0,Technology,5 - Large
+FFR,1460702,6199.0,Technology,2 - Micro
+FG,1934850,6311.0,Financial Services,4 - Mid
+FGBI,1408534,6035.0,Financial Services,3 - Small
+FGC,1591890,6199.0,Financial Services,2 - Micro
+FGI,1864943,3430.0,Consumer Cyclical,1 - Nano
+FGII,2090452,6770.0,Financial Services,2 - Micro
+FHB,36377,6022.0,Financial Services,4 - Mid
+FHI,1056288,6282.0,Financial Services,4 - Mid
+FHN,36966,6021.0,Financial Services,5 - Large
+FHTX,1822462,2834.0,Healthcare,3 - Small
+FIBK,860413,6022.0,Financial Services,4 - Mid
+FICO,814547,7389.0,Technology,5 - Large
+FIEE,1467761,7372.0,Technology,2 - Micro
+FIG,1579878,7372.0,Technology,5 - Large
+FIGR,2064124,6163.0,Financial Services,4 - Mid
+FIGS,1846576,2300.0,Consumer Cyclical,4 - Mid
+FIGX,2059033,6770.0,Financial Services,2 - Micro
+FINW,1856365,6022.0,Financial Services,2 - Micro
+FIP,1899883,4011.0,Industrials,3 - Small
+FIRY,1801661,7374.0,Communication Services,5 - Large
+FIS,1136893,7389.0,Technology,5 - Large
+FISI,862831,6021.0,Financial Services,3 - Small
+FISN,1918102,4911.0,Industrials,3 - Small
+FISV,798354,7389.0,Technology,5 - Large
+FITB,35527,6022.0,Financial Services,5 - Large
+FIVE,1177609,5331.0,Consumer Cyclical,5 - Large
+FIVN,1288847,7374.0,Technology,5 - Large
+FIX,1035983,1731.0,Industrials,5 - Large
+FIZZ,69891,2086.0,Consumer Defensive,4 - Mid
+FJDI,2094712,6770.0,Financial Services,2 - Micro
+FJET,1947016,4512.0,Industrials,3 - Small
+FKWL,722572,3661.0,Technology,2 - Micro
+FLD,1889123,6199.0,Financial Services,3 - Small
+FLEX,866374,3672.0,Technology,5 - Large
+FLG,910073,6036.0,Financial Services,4 - Mid
+FLGT,1674930,8071.0,Healthcare,4 - Mid
+FLL,891482,7011.0,Consumer Cyclical,3 - Small
+FLNA,1069530,2834.0,Healthcare,4 - Mid
+FLNC,1868941,3690.0,Utilities,4 - Mid
+FLNT,1460329,7310.0,Communication Services,3 - Small
+FLO,1128928,2000.0,Consumer Defensive,4 - Mid
+FLOC,2035149,3533.0,Energy,4 - Mid
+FLR,1124198,1600.0,Industrials,5 - Large
+FLS,30625,3561.0,Industrials,5 - Large
+FLSC,2153598,6770.0,Financial Services,2 - Micro
+FLUT,1635327,7370.0,Consumer Cyclical,5 - Large
+FLUX,1083743,3690.0,Industrials,2 - Micro
+FLWS,1084869,5990.0,Consumer Cyclical,4 - Mid
+FLXS,37472,2510.0,Consumer Cyclical,3 - Small
+FLY,1860160,3760.0,Industrials,4 - Mid
+FLYE,1975940,3711.0,Consumer Cyclical,2 - Micro
+FLYW,1580560,7389.0,Technology,4 - Mid
+FLYX,1843973,4522.0,Industrials,3 - Small
+FMAC,2099232,6770.0,Financial Services,2 - Micro
+FMAO,792966,6035.0,Financial Services,3 - Small
+FMBH,700565,6022.0,Financial Services,3 - Small
+FMBM,740806,6022.0,Financial Services,
+FMC,37785,2800.0,Basic Materials,5 - Large
+FMCC,1026214,6111.0,Financial Services,5 - Large
+FMNB,709337,6022.0,Financial Services,3 - Small
+FN,1408710,3661.0,Technology,5 - Large
+FNB,37808,6021.0,Financial Services,4 - Mid
+FND,1507079,5211.0,Consumer Cyclical,5 - Large
+FNF,1331875,6361.0,Financial Services,5 - Large
+FNKO,1704711,3944.0,Consumer Cyclical,3 - Small
+FNLC,765207,6021.0,Financial Services,3 - Small
+FNMA,310522,6111.0,Financial Services,5 - Large
+FNRN,1114927,6035.0,Financial Services,2 - Micro
+FNWB,1556727,6036.0,Financial Services,2 - Micro
+FNWD,919864,6035.0,Financial Services,2 - Micro
+FOA,1828937,6162.0,Financial Services,3 - Small
+FOR,1406587,6500.0,Real Estate,4 - Mid
+FORM,1039399,3674.0,Technology,5 - Large
+FORR,1023313,8700.0,Industrials,3 - Small
+FOSL,883569,3873.0,Consumer Cyclical,4 - Mid
+FOUR,1794669,7389.0,Technology,4 - Mid
+FOXA,1754301,4833.0,Communication Services,5 - Large
+FOXF,1424929,3751.0,Consumer Cyclical,4 - Mid
+FOXX,2013807,3576.0,Technology,2 - Micro
+FPH,1574197,6500.0,Real Estate,4 - Mid
+FPI,1591670,6798.0,Real Estate,3 - Small
+FPS,2080126,3620.0,Industrials,5 - Large
+FR,921825,6798.0,Real Estate,4 - Mid
+FRAF,723646,6022.0,Financial Services,3 - Small
+FRBT,1925062,6022.0,Financial Services,3 - Small
+FRD,39092,3310.0,Basic Materials,2 - Micro
+FRGT,1687542,4731.0,Technology,3 - Small
+FRHC,924805,6211.0,Financial Services,5 - Large
+FRME,712534,6021.0,Financial Services,4 - Mid
+FRMI,2071778,6798.0,Real Estate,5 - Large
+FRMM,1690080,6199.0,Healthcare,3 - Small
+FRNM,2017526,8071.0,Healthcare,3 - Small
+FROG,1800667,7372.0,Technology,5 - Large
+FRPH,844059,6500.0,Real Estate,3 - Small
+FRPT,1611647,2040.0,Consumer Defensive,4 - Mid
+FRSH,1544522,7372.0,Technology,5 - Large
+FRST,1325670,6022.0,Financial Services,3 - Small
+FRT,34903,6798.0,Real Estate,5 - Large
+FRVO,1853868,4911.0,Utilities,4 - Mid
+FSBC,1275168,6022.0,Financial Services,3 - Small
+FSBW,1530249,6036.0,Financial Services,3 - Small
+FSHP,1850059,6770.0,Financial Services,2 - Micro
+FSI,1069394,2890.0,Basic Materials,2 - Micro
+FSK,1422183,6282.0,Financial Services,4 - Mid
+FSLR,1274494,3674.0,Technology,5 - Large
+FSLY,1517413,7372.0,Technology,4 - Mid
+FSP,1031316,6798.0,Real Estate,3 - Small
+FSS,277509,3711.0,Industrials,4 - Mid
+FSTR,352825,5051.0,Industrials,3 - Small
+FSUN,1709442,6021.0,Financial Services,3 - Small
+FTAI,1590364,7350.0,Industrials,5 - Large
+FTCI,1828161,3674.0,Technology,3 - Small
+FTDR,1727263,7340.0,Consumer Cyclical,4 - Mid
+FTEK,846913,3564.0,Industrials,3 - Small
+FTFT,1066923,7389.0,Technology,2 - Micro
+FTH,1829802,2834.0,Healthcare,3 - Small
+FTHA,2097986,6770.0,Financial Services,2 - Micro
+FTI,1681459,3533.0,Energy,5 - Large
+FTK,928054,2890.0,Energy,3 - Small
+FTLF,1374328,2833.0,Consumer Defensive,2 - Micro
+FTNT,1262039,3577.0,Technology,5 - Large
+FTRA,2131853,6770.0,Financial Services,2 - Micro
+FTRE,1965040,8071.0,Healthcare,4 - Mid
+FTV,1659166,3823.0,Technology,5 - Large
+FTW,2083125,1311.0,Energy,3 - Small
+FUBO,1484769,7812.0,Communication Services,4 - Mid
+FUL,39368,2891.0,Basic Materials,4 - Mid
+FULT,700564,6021.0,Financial Services,4 - Mid
+FUN,1999001,7900.0,Consumer Cyclical,4 - Mid
+FUNC,763907,6021.0,Financial Services,2 - Micro
+FUSB,717806,6022.0,Financial Services,2 - Micro
+FUSE,2033383,7373.0,Technology,2 - Micro
+FVAV,1850733,6770.0,Financial Services,3 - Small
+FVCB,1675644,6022.0,Financial Services,3 - Small
+FVN,2010653,7373.0,Financial Services,2 - Micro
+FVR,1988494,6798.0,Real Estate,3 - Small
+FWAC,2116105,6770.0,Financial Services,2 - Micro
+FWDI,38264,6199.0,Financial Services,3 - Small
+FWONA,1560385,4833.0,Communication Services,5 - Large
+FWRD,912728,4731.0,Industrials,4 - Mid
+FWRG,1789940,5812.0,Consumer Cyclical,3 - Small
+FXAC,2121703,6770.0,Financial Services,2 - Micro
+FXNC,719402,6022.0,Financial Services,2 - Micro
+G,1398659,8742.0,Technology,4 - Mid
+GABC,714395,6022.0,Financial Services,3 - Small
+GAIA,1089872,7812.0,Communication Services,3 - Small
+GAIN,1321741,6200.0,Financial Services,3 - Small
+GALT,1133416,2834.0,Healthcare,3 - Small
+GAME,1714562,7900.0,Communication Services,2 - Micro
+GANX,1819411,2834.0,Healthcare,2 - Micro
+GAP,39911,5651.0,Consumer Cyclical,5 - Large
+GATX,40211,4700.0,Industrials,4 - Mid
+GBC,1070965,6022.0,Financial Services,3 - Small
+GBCI,868671,6022.0,Financial Services,4 - Mid
+GBDC,1476765,6799.0,Financial Services,4 - Mid
+GBFH,1791145,6022.0,Financial Services,3 - Small
+GBLI,1494904,6331.0,Financial Services,3 - Small
+GBR,105744,1311.0,Real Estate,2 - Micro
+GBX,923120,3743.0,Industrials,4 - Mid
+GCBC,1070524,6036.0,Financial Services,3 - Small
+GCGR,2108962,6770.0,Financial Services,3 - Small
+GCMG,1819796,6282.0,Financial Services,4 - Mid
+GCO,18498,5661.0,Consumer Cyclical,3 - Small
+GCT,1857816,5961.0,Technology,4 - Mid
+GCTS,1851961,3674.0,Technology,3 - Small
+GD,40533,3730.0,Industrials,5 - Large
+GDC,1641398,5050.0,Communication Services,2 - Micro
+GDDY,1609711,7373.0,Technology,5 - Large
+GDOT,1386278,6199.0,Financial Services,4 - Mid
+GDRX,1809519,7374.0,Healthcare,5 - Large
+GDYN,1743725,7372.0,Technology,4 - Mid
+GE,40545,3600.0,Industrials,6 - Mega
+GECC,1675033,7372.0,Financial Services,2 - Micro
+GEF,43920,3412.0,Consumer Cyclical,4 - Mid
+GEG,1831096,7372.0,Financial Services,5 - Large
+GEHC,1932393,3844.0,Healthcare,5 - Large
+GEL,1022321,4610.0,Energy,4 - Mid
+GEMI,2055592,6199.0,Financial Services,4 - Mid
+GEN,849399,7372.0,Technology,5 - Large
+GENB,2100782,2834.0,Healthcare,4 - Mid
+GENC,64472,3531.0,Industrials,3 - Small
+GENK,1891856,5812.0,Consumer Cyclical,3 - Small
+GEO,923796,1520.0,Industrials,4 - Mid
+GEOS,1001115,3829.0,Energy,3 - Small
+GERN,886744,2834.0,Healthcare,4 - Mid
+GEV,1996810,3600.0,Utilities,6 - Mega
+GEVO,1392380,2860.0,Basic Materials,3 - Small
+GFF,50725,3442.0,Industrials,4 - Mid
+GFUZ,2074850,4911.0,Industrials,3 - Small
+GGG,42888,3561.0,Industrials,5 - Large
+GH,1576280,8071.0,Healthcare,5 - Large
+GHC,104889,8200.0,Consumer Defensive,4 - Mid
+GHI,1059142,6199.0,Financial Services,3 - Small
+GHM,716314,3560.0,Industrials,3 - Small
+GHXI,2086438,6770.0,Financial Services,3 - Small
+GIC,945114,5084.0,Industrials,3 - Small
+GIFT,1760233,5961.0,Communication Services,2 - Micro
+GIII,821002,2300.0,Consumer Cyclical,4 - Mid
+GILD,882095,2836.0,Healthcare,6 - Mega
+GIPR,1651721,6798.0,Real Estate,1 - Nano
+GIS,40704,2040.0,Consumer Defensive,5 - Large
+GITS,1911545,7370.0,Communication Services,3 - Small
+GIW,2080019,6770.0,Financial Services,3 - Small
+GIX,2098712,6770.0,Financial Services,3 - Small
+GKOS,1192448,3841.0,Healthcare,5 - Large
+GL,320335,6311.0,Financial Services,5 - Large
+GLAD,1143513,6799.0,Financial Services,3 - Small
+GLED,2091484,6770.0,Financial Services,2 - Micro
+GLIBA,2057463,4841.0,Communication Services,3 - Small
+GLND,2093507,1381.0,Energy,3 - Small
+GLOO,2069785,7374.0,Technology,3 - Small
+GLP,1323468,5171.0,Energy,3 - Small
+GLPI,1575965,6798.0,Real Estate,5 - Large
+GLRE,1385613,6331.0,Financial Services,3 - Small
+GLSI,1799788,2834.0,Healthcare,3 - Small
+GLUE,1826457,2836.0,Healthcare,4 - Mid
+GLW,24741,3357.0,Technology,6 - Mega
+GLXY,1859392,6211.0,Financial Services,5 - Large
+GM,1467858,3711.0,Consumer Cyclical,5 - Large
+GME,1326380,5734.0,Consumer Cyclical,5 - Large
+GMED,1237831,3841.0,Healthcare,5 - Large
+GMRS,1898718,4700.0,Healthcare,3 - Small
+GNE,1528356,4931.0,Utilities,3 - Small
+GNK,1326200,4412.0,Industrials,3 - Small
+GNL,1526113,6798.0,Real Estate,4 - Mid
+GNLN,1743745,5099.0,Consumer Defensive,3 - Small
+GNLX,1231457,2834.0,Healthcare,3 - Small
+GNPX,1595248,2834.0,Healthcare,2 - Micro
+GNRC,1474735,3621.0,Industrials,5 - Large
+GNSS,924383,3651.0,Technology,2 - Micro
+GNTX,355811,3714.0,Consumer Cyclical,4 - Mid
+GNW,1276520,6311.0,Financial Services,5 - Large
+GO,1771515,5411.0,Consumer Defensive,4 - Mid
+GOAI,1983736,7370.0,Technology,2 - Micro
+GOGO,1537054,4899.0,Communication Services,4 - Mid
+GOLD,1591588,5094.0,Financial Services,3 - Small
+GOLF,1672013,3949.0,Consumer Cyclical,4 - Mid
+GOOD,1234006,6519.0,Real Estate,3 - Small
+GOOGL,1652044,7370.0,Communication Services,6 - Mega
+GORO,1160791,1040.0,Basic Materials,3 - Small
+GOSS,1728117,2834.0,Healthcare,3 - Small
+GOVX,832489,2834.0,Healthcare,2 - Micro
+GPAC,2085408,6770.0,Financial Services,3 - Small
+GPAT,1834526,6770.0,Financial Services,3 - Small
+GPC,40987,5013.0,Consumer Cyclical,5 - Large
+GPCR,1888886,2834.0,Healthcare,4 - Mid
+GPGI,1823144,6199.0,Industrials,4 - Mid
+GPI,1031203,5500.0,Consumer Cyclical,4 - Mid
+GPK,1408075,2650.0,Consumer Cyclical,4 - Mid
+GPN,1123360,7389.0,Industrials,5 - Large
+GPOR,874499,1311.0,Energy,4 - Mid
+GPRE,1309402,2860.0,Basic Materials,4 - Mid
+GPRO,1500435,3861.0,Technology,5 - Large
+GPUS,896493,3533.0,Industrials,2 - Micro
+GRAL,1699031,8071.0,Healthcare,4 - Mid
+GRBK,1373670,1531.0,Consumer Cyclical,4 - Mid
+GRC,42682,3561.0,Industrials,4 - Mid
+GRCE,1444192,2834.0,Healthcare,2 - Micro
+GRDN,1802255,5912.0,Healthcare,4 - Mid
+GRDX,1604191,4931.0,Utilities,2 - Micro
+GRI,1824293,2834.0,Healthcare,1 - Nano
+GRML,1907223,2836.0,Basic Materials,2 - Micro
+GRMN,1121788,3812.0,Technology,5 - Large
+GRND,1820144,7370.0,Technology,4 - Mid
+GRNQ,1597846,8742.0,Industrials,3 - Small
+GRNT,1928446,1311.0,Energy,3 - Small
+GROV,1841761,5961.0,Consumer Defensive,3 - Small
+GROW,754811,6282.0,Financial Services,3 - Small
+GRPN,1490281,7311.0,Communication Services,5 - Large
+GRWG,1604868,5200.0,Consumer Cyclical,4 - Mid
+GS,886982,6211.0,Financial Services,6 - Mega
+GSAT,1366868,4899.0,Communication Services,5 - Large
+GSBC,854560,6022.0,Financial Services,3 - Small
+GSBD,1572694,6211.0,Financial Services,4 - Mid
+GSHD,1726978,6411.0,Financial Services,4 - Mid
+GSHR,2044635,6770.0,Financial Services,2 - Micro
+GSIT,1126741,3674.0,Technology,3 - Small
+GSRF,2072404,6770.0,Financial Services,3 - Small
+GSRV,2111762,6770.0,Financial Services,3 - Small
+GT,42582,3011.0,Consumer Cyclical,5 - Large
+GTBP,109657,2834.0,Healthcare,3 - Small
+GTE,1273441,1311.0,Energy,4 - Mid
+GTEC,1735041,3560.0,Industrials,2 - Micro
+GTEN,1986817,6770.0,Financial Services,3 - Small
+GTERA,2043766,6770.0,Financial Services,2 - Micro
+GTES,1718512,3560.0,Industrials,4 - Mid
+GTIM,825324,5812.0,Consumer Cyclical,2 - Micro
+GTLB,1653482,7372.0,Technology,5 - Large
+GTM,1794515,7372.0,Technology,5 - Large
+GTN,43196,4833.0,Communication Services,4 - Mid
+GTX,1735707,3714.0,Consumer Cyclical,4 - Mid
+GTY,1052752,6500.0,Real Estate,4 - Mid
+GUAC,2081515,6770.0,Financial Services,3 - Small
+GUER,1832487,3674.0,Technology,
+GURE,885462,2800.0,Basic Materials,3 - Small
+GUTS,1572616,3841.0,Healthcare,3 - Small
+GVA,861459,1600.0,Industrials,4 - Mid
+GWAV,1589149,5051.0,Industrials,2 - Micro
+GWRE,1528396,7372.0,Technology,5 - Large
+GWRS,1434728,4941.0,Utilities,3 - Small
+GWW,277135,5000.0,Industrials,5 - Large
+GXAI,1895618,7372.0,Communication Services,1 - Nano
+GXO,1852244,4700.0,Industrials,5 - Large
+GYGY,2111846,7372.0,Technology,1 - Nano
+GYRE,1124105,2834.0,Healthcare,3 - Small
+H,1468174,7011.0,Consumer Cyclical,5 - Large
+HACQ,2089982,6770.0,Financial Services,3 - Small
+HAE,313143,3841.0,Healthcare,4 - Mid
+HAFC,1109242,6021.0,Financial Services,3 - Small
+HAIN,910406,2000.0,Consumer Defensive,4 - Mid
+HAL,45012,1389.0,Energy,5 - Large
+HALO,1159036,2836.0,Healthcare,5 - Large
+HAPN,1409970,6141.0,Financial Services,4 - Mid
+HAS,46080,3944.0,Consumer Cyclical,5 - Large
+HASI,1561894,6799.0,Financial Services,4 - Mid
+HAVA,2042460,6770.0,Financial Services,2 - Micro
+HAWK,1750704,7374.0,Industrials,4 - Mid
+HAYW,1834622,3580.0,Industrials,4 - Mid
+HBAN,49196,6021.0,Financial Services,5 - Large
+HBB,1709164,3634.0,Consumer Cyclical,3 - Small
+HBCP,1436425,6036.0,Financial Services,3 - Small
+HBIO,1123494,3826.0,Healthcare,3 - Small
+HBNC,706129,6022.0,Financial Services,3 - Small
+HBT,775215,6022.0,Financial Services,3 - Small
+HCA,860730,8062.0,Healthcare,5 - Large
+HCAC,2079013,6770.0,Financial Services,2 - Micro
+HCAT,1636422,7370.0,Healthcare,4 - Mid
+HCC,1691303,1220.0,Basic Materials,4 - Mid
+HCI,1400810,6331.0,Financial Services,4 - Mid
+HCIC,2099093,6770.0,Financial Services,3 - Small
+HCKT,1057379,8742.0,Technology,3 - Small
+HCMA,2069856,6770.0,Financial Services,3 - Small
+HCSG,731012,8050.0,Healthcare,4 - Mid
+HCWB,1828673,2834.0,Healthcare,2 - Micro
+HD,354950,5211.0,Consumer Cyclical,6 - Mega
+HDRN,2023730,4911.0,Industrials,3 - Small
+HDSN,925528,5080.0,Basic Materials,3 - Small
+HE,354707,4911.0,Utilities,4 - Mid
+HEI,46619,3724.0,Industrials,5 - Large
+HELE,916789,3634.0,Consumer Defensive,4 - Mid
+HESM,1789832,1311.0,Energy,4 - Mid
+HFBL,1500375,6035.0,Financial Services,2 - Micro
+HFFG,1680873,5140.0,Consumer Defensive,3 - Small
+HFWA,1046025,6036.0,Financial Services,3 - Small
+HG,1593275,6331.0,Financial Services,4 - Mid
+HGBL,849145,7389.0,Financial Services,2 - Micro
+HGTY,1840776,6411.0,Financial Services,4 - Mid
+HGV,1674168,7000.0,Consumer Cyclical,4 - Mid
+HHH,1981792,6798.0,Real Estate,4 - Mid
+HHS,45919,7331.0,Industrials,4 - Mid
+HIG,874766,6331.0,Financial Services,5 - Large
+HII,1501585,3730.0,Industrials,5 - Large
+HIMS,1773751,8011.0,Consumer Defensive,5 - Large
+HIND,1427570,2834.0,Healthcare,2 - Micro
+HIPO,1828105,6331.0,Financial Services,4 - Mid
+HIT,2019505,6411.0,Technology,2 - Micro
+HIW,921082,6798.0,Real Estate,4 - Mid
+HL,719413,1400.0,Basic Materials,5 - Large
+HLF,1180262,5122.0,Consumer Defensive,4 - Mid
+HLI,1302215,6282.0,Financial Services,5 - Large
+HLIO,1024795,3490.0,Industrials,4 - Mid
+HLIT,851310,3663.0,Technology,4 - Mid
+HLLY,1822928,3714.0,Consumer Cyclical,3 - Small
+HLMN,1822492,3420.0,Industrials,4 - Mid
+HLNE,1433642,6282.0,Financial Services,5 - Large
+HLT,1585689,7011.0,Consumer Cyclical,5 - Large
+HLXC,2099656,6770.0,Financial Services,2 - Micro
+HMH,2021880,3533.0,Energy,3 - Small
+HMN,850141,6331.0,Financial Services,4 - Mid
+HNGE,1673743,7374.0,Healthcare,4 - Mid
+HNI,48287,2522.0,Industrials,4 - Mid
+HNNA,1145255,6282.0,Financial Services,2 - Micro
+HNRG,788965,4911.0,Utilities,3 - Small
+HNST,1530979,5961.0,Consumer Defensive,3 - Small
+HNVR,1828588,6022.0,Financial Services,2 - Micro
+HOFT,1077688,2510.0,Consumer Cyclical,3 - Small
+HOG,793952,3751.0,Consumer Cyclical,5 - Large
+HOMB,1331520,6022.0,Financial Services,4 - Mid
+HON,773840,3724.0,Industrials,5 - Large
+HONA,2089271,3724.0,Industrials,5 - Large
+HOOD,1783879,6211.0,Financial Services,5 - Large
+HOPE,1128361,6021.0,Financial Services,4 - Mid
+HOS,866829,1389.0,Energy,4 - Mid
+HOST,1948864,5411.0,Consumer Defensive,2 - Micro
+HOUR,1874875,5961.0,Consumer Cyclical,2 - Micro
+HOV,357294,1531.0,Consumer Cyclical,4 - Mid
+HOVR,1930021,3721.0,Industrials,2 - Micro
+HOWL,1785530,2834.0,Healthcare,3 - Small
+HP,46765,1381.0,Energy,5 - Large
+HPE,1645590,3570.0,Technology,5 - Large
+HPK,1792849,1381.0,Energy,4 - Mid
+HPP,1482512,6500.0,Real Estate,4 - Mid
+HPQ,47217,3570.0,Technology,5 - Large
+HQI,1140102,7363.0,Industrials,3 - Small
+HQY,1428336,7389.0,Healthcare,4 - Mid
+HR,1360604,6798.0,Real Estate,4 - Mid
+HRB,12659,7200.0,Consumer Cyclical,5 - Large
+HRI,1364479,7350.0,Industrials,4 - Mid
+HRL,48465,2011.0,Consumer Defensive,5 - Large
+HRMY,1802665,2834.0,Healthcare,4 - Mid
+HROW,1360214,2834.0,Healthcare,3 - Small
+HRTG,1598665,6331.0,Financial Services,3 - Small
+HRTX,818033,2834.0,Healthcare,4 - Mid
+HRZN,1487428,6799.0,Financial Services,3 - Small
+HSCS,1468492,6199.0,Healthcare,1 - Nano
+HSDT,1610853,6199.0,Financial Services,2 - Micro
+HSIC,1000228,5047.0,Healthcare,5 - Large
+HST,1070750,6798.0,Real Estate,5 - Large
+HSTM,1095565,7370.0,Healthcare,3 - Small
+HSY,47111,2060.0,Consumer Defensive,5 - Large
+HTB,1538263,6035.0,Financial Services,3 - Small
+HTCR,1892322,7374.0,Technology,2 - Micro
+HTFL,1464521,3841.0,Healthcare,4 - Mid
+HTGC,1280784,6799.0,Financial Services,4 - Mid
+HTH,1265131,6022.0,Financial Services,4 - Mid
+HTLD,799233,4213.0,Industrials,4 - Mid
+HTO,766829,4941.0,Utilities,4 - Mid
+HTZ,1657853,7510.0,Industrials,5 - Large
+HUBB,48898,3670.0,Industrials,5 - Large
+HUBG,940942,4731.0,Industrials,4 - Mid
+HUBS,1404655,7372.0,Technology,5 - Large
+HUCK,1505952,7372.0,Technology,4 - Mid
+HUM,49071,6324.0,Healthcare,5 - Large
+HUMA,1818382,2836.0,Healthcare,3 - Small
+HUN,1307954,2800.0,Basic Materials,4 - Mid
+HURA,1498382,2834.0,Healthcare,2 - Micro
+HURC,315374,3823.0,Industrials,3 - Small
+HURN,1289848,8742.0,Industrials,4 - Mid
+HUT,1964789,6199.0,Financial Services,5 - Large
+HVMC,2070602,6770.0,Financial Services,3 - Small
+HVT,216085,5712.0,Consumer Cyclical,3 - Small
+HWBK,893847,6021.0,Financial Services,2 - Micro
+HWC,750577,6022.0,Financial Services,4 - Mid
+HWKN,46250,5160.0,Basic Materials,4 - Mid
+HWM,4281,3350.0,Industrials,5 - Large
+HXL,717605,2821.0,Industrials,4 - Mid
+HY,1173514,3537.0,Industrials,3 - Small
+HYAC,2111838,6770.0,Financial Services,3 - Small
+HYFM,1695295,5190.0,Industrials,4 - Mid
+HYLN,1759631,3713.0,Consumer Cyclical,4 - Mid
+HYMC,1718405,1040.0,Basic Materials,4 - Mid
+HYNE,2073153,6036.0,Financial Services,2 - Micro
+HYPD,1682639,6199.0,Healthcare,2 - Micro
+HYPR,1833769,3845.0,Healthcare,3 - Small
+HZN,1130464,4911.0,Utilities,4 - Mid
+IA,836690,7371.0,Industrials,3 - Small
+IACO,2091176,6770.0,Financial Services,3 - Small
+IACQ,2122505,6770.0,Financial Services,3 - Small
+IAM,1997038,2836.0,Healthcare,3 - Small
+IART,917520,3841.0,Healthcare,4 - Mid
+IAUX,1853962,1040.0,Basic Materials,3 - Small
+IBAC,1998781,6770.0,Financial Services,2 - Micro
+IBCP,39311,6022.0,Financial Services,3 - Small
+IBEX,1720420,7374.0,Technology,3 - Small
+IBIO,1420720,2834.0,Healthcare,3 - Small
+IBKR,1381197,6211.0,Financial Services,5 - Large
+IBM,51143,3570.0,Technology,6 - Mega
+IBOC,315709,6022.0,Financial Services,4 - Mid
+IBP,1580905,1520.0,Consumer Cyclical,4 - Mid
+IBRX,1326110,2836.0,Healthcare,5 - Large
+IBTA,1538379,7310.0,Technology,4 - Mid
+ICCC,811641,2835.0,Healthcare,2 - Micro
+ICE,1571949,6200.0,Financial Services,5 - Large
+ICFI,1362004,8742.0,Industrials,4 - Mid
+ICHR,1652535,3674.0,Technology,4 - Mid
+ICMB,1578348,6022.0,Financial Services,2 - Micro
+ICU,1831868,3841.0,Healthcare,2 - Micro
+ICUI,883984,3841.0,Healthcare,4 - Mid
+IDA,1057877,4911.0,Utilities,4 - Mid
+IDAC,2090441,6770.0,Financial Services,2 - Micro
+IDAI,1718939,7372.0,Technology,2 - Micro
+IDCC,1405495,6794.0,Communication Services,5 - Large
+IDN,1040896,7372.0,Technology,2 - Micro
+IDR,1030192,1040.0,Basic Materials,3 - Small
+IDT,1005731,4813.0,Communication Services,4 - Mid
+IDXX,874716,2835.0,Healthcare,5 - Large
+IDYA,1676725,2834.0,Healthcare,4 - Mid
+IE,1879016,1000.0,Basic Materials,4 - Mid
+IEAG,2084396,6770.0,Financial Services,3 - Small
+IEP,813762,2911.0,Energy,5 - Large
+IESC,1048268,1731.0,Industrials,5 - Large
+IEX,832101,3561.0,Industrials,5 - Large
+IFF,51253,2860.0,Basic Materials,5 - Large
+IGAC,2075068,6770.0,Financial Services,2 - Micro
+IGC,1326205,2834.0,Healthcare,2 - Micro
+IHRT,1400891,4832.0,Communication Services,4 - Mid
+IHT,82473,6798.0,Real Estate,2 - Micro
+III,1371489,8742.0,Technology,3 - Small
+IIIN,764401,3310.0,Industrials,3 - Small
+IIIV,1728688,7372.0,Technology,3 - Small
+IIPR,1677576,6500.0,Real Estate,4 - Mid
+IKT,1750149,2836.0,Healthcare,3 - Small
+ILLU,2101135,6770.0,Financial Services,3 - Small
+ILMN,1110803,3826.0,Healthcare,5 - Large
+ILPT,1717307,6798.0,Real Estate,3 - Small
+IMA,1835579,2836.0,Healthcare,3 - Small
+IMAX,921582,3861.0,Communication Services,4 - Mid
+IMCR,1671927,2836.0,Healthcare,4 - Mid
+IMDX,1642380,2835.0,Healthcare,3 - Small
+IMKTA,50493,5411.0,Consumer Defensive,3 - Small
+IMMR,1058811,3577.0,Technology,3 - Small
+IMMX,1873835,2834.0,Healthcare,3 - Small
+IMNM,1472012,2834.0,Healthcare,4 - Mid
+IMNN,749647,2834.0,Healthcare,2 - Micro
+IMRX,1790340,2834.0,Healthcare,3 - Small
+IMSR,2019804,3443.0,Utilities,3 - Small
+IMUX,1280776,2834.0,Healthcare,3 - Small
+IMVT,1764013,2836.0,Healthcare,4 - Mid
+IMXI,1683695,7389.0,Technology,3 - Small
+INAB,1740279,2836.0,Healthcare,2 - Micro
+INAC,2063816,6770.0,Financial Services,2 - Micro
+INBK,1562463,6022.0,Financial Services,3 - Small
+INBS,1725430,3841.0,Healthcare,2 - Micro
+INBX,2007919,2836.0,Healthcare,3 - Small
+INCY,879169,8731.0,Healthcare,5 - Large
+INDB,776901,6022.0,Financial Services,4 - Mid
+INDI,1841925,3674.0,Technology,3 - Small
+INDP,1857044,2834.0,Healthcare,3 - Small
+INFQ,2007825,7374.0,Technology,4 - Mid
+INFU,1337013,3841.0,Healthcare,3 - Small
+INGM,1897762,5045.0,Technology,4 - Mid
+INGN,1294133,3842.0,Healthcare,4 - Mid
+INGR,1046257,2040.0,Consumer Defensive,5 - Large
+INHD,1961847,5990.0,Basic Materials,2 - Micro
+INKT,1840229,2836.0,Healthcare,3 - Small
+INLX,1081745,7372.0,Technology,2 - Micro
+INMB,1711754,2836.0,Healthcare,3 - Small
+INN,1497645,6798.0,Real Estate,3 - Small
+INNV,1834376,8000.0,Healthcare,4 - Mid
+INO,1055726,2834.0,Healthcare,4 - Mid
+INOD,903651,7374.0,Technology,4 - Mid
+INR,2029118,1311.0,Energy,3 - Small
+INSE,1615063,7372.0,Consumer Cyclical,3 - Small
+INSG,1022652,3669.0,Technology,3 - Small
+INSM,1104506,2834.0,Healthcare,5 - Large
+INSP,1609550,3841.0,Healthcare,4 - Mid
+INSW,1679049,4400.0,Energy,4 - Mid
+INTA,1565687,7372.0,Technology,4 - Mid
+INTC,50863,3674.0,Technology,6 - Mega
+INTG,69422,6513.0,Consumer Cyclical,2 - Micro
+INTS,1567264,2836.0,Healthcare,2 - Micro
+INTT,1036262,3825.0,Technology,2 - Micro
+INTU,896878,7372.0,Technology,6 - Mega
+INTZ,736012,3576.0,Technology,3 - Small
+INUV,829323,7310.0,Communication Services,2 - Micro
+INVA,1080014,2834.0,Healthcare,4 - Mid
+INVE,1036044,3577.0,Technology,3 - Small
+INVH,1687229,6510.0,Real Estate,5 - Large
+INVX,1042893,3533.0,Energy,4 - Mid
+VCTR,1570827,6282.0,Financial Services,4 - Mid
+VCYT,1384101,8071.0,Healthcare,4 - Mid
+VECA,2081690,6770.0,Financial Services,2 - Micro
+VECO,103145,3559.0,Technology,4 - Mid
+VEEA,1840317,7373.0,Technology,3 - Small
+VEEE,1855509,3730.0,Consumer Cyclical,1 - Nano
+VEEV,1393052,7372.0,Healthcare,5 - Large
+VEL,1692376,6199.0,Financial Services,3 - Small
+VELO,1825079,3559.0,Technology,4 - Mid
+VENU,1770501,7900.0,Consumer Cyclical,3 - Small
+VERA,1831828,2834.0,Healthcare,4 - Mid
+VERI,1615165,7374.0,Technology,3 - Small
+VERU,863894,2834.0,Healthcare,3 - Small
+VERX,1806837,7372.0,Technology,4 - Mid
+VESI,2000775,2836.0,Healthcare,2 - Micro
+VFC,103379,2320.0,Consumer Cyclical,5 - Large
+VFF,1584549,100.0,Consumer Defensive,3 - Small
+VG,2007855,4924.0,Energy,5 - Large
+VGAS,1841425,2860.0,Utilities,2 - Micro
+VGZ,783324,1040.0,Basic Materials,3 - Small
+VHC,1082324,6794.0,Technology,3 - Small
+VHCP,2086264,6770.0,Financial Services,3 - Small
+VHI,59255,2810.0,Basic Materials,4 - Mid
+VHUB,1972234,3590.0,Industrials,2 - Micro
+VIA,1603015,7372.0,Technology,4 - Mid
+VIAV,912093,3674.0,Technology,5 - Large
+VICI,1705696,6798.0,Real Estate,5 - Large
+VICR,751978,3679.0,Technology,5 - Large
+VIDA,1973062,7372.0,Technology,1 - Nano
+VII,2139246,6770.0,Financial Services,3 - Small
+VIP,1844971,6199.0,Financial Services,3 - Small
+VIR,1706431,2836.0,Healthcare,4 - Mid
+VIRC,751365,2531.0,Consumer Cyclical,2 - Micro
+VIRT,1592386,6211.0,Financial Services,4 - Mid
+VISN,1517228,3663.0,Technology,4 - Mid
+VITL,1579733,2000.0,Consumer Defensive,3 - Small
+VIVK,1450704,4953.0,Energy,2 - Micro
+VIVS,1497253,2836.0,Healthcare,3 - Small
+VJET,1716621,3841.0,Healthcare,2 - Micro
+VKTX,1607678,2834.0,Healthcare,4 - Mid
+VLGEA,103595,5411.0,Consumer Defensive,3 - Small
+VLO,1035002,2911.0,Energy,5 - Large
+VLOS,2016072,6770.0,Financial Services,3 - Small
+VLTO,1967680,3825.0,Industrials,5 - Large
+VLY,714310,6021.0,Financial Services,4 - Mid
+VMC,1396009,1400.0,Basic Materials,5 - Large
+VMD,1729149,8090.0,Healthcare,3 - Small
+VMI,102729,3440.0,Industrials,5 - Large
+VMRK,906107,6798.0,Real Estate,5 - Large
+VNCE,1579157,5600.0,Consumer Cyclical,3 - Small
+VNDA,1347178,2834.0,Healthcare,3 - Small
+VNME,2055879,6770.0,Financial Services,2 - Micro
+VNO,899689,6798.0,Real Estate,5 - Large
+VNOM,2074176,1311.0,Energy,5 - Large
+VNRX,93314,2835.0,Healthcare,2 - Micro
+VNT,1786842,3824.0,Technology,4 - Mid
+VOGX,1903784,2834.0,Healthcare,3 - Small
+VOR,1817229,2836.0,Healthcare,3 - Small
+VOYA,1535929,6311.0,Financial Services,5 - Large
+VOYG,1788060,3760.0,Industrials,4 - Mid
+VPG,1487952,3670.0,Technology,3 - Small
+VRA,1495320,3100.0,Consumer Cyclical,3 - Small
+VRCA,1660334,2834.0,Healthcare,3 - Small
+VRDN,1590750,2834.0,Healthcare,4 - Mid
+VREX,1681622,3679.0,Healthcare,3 - Small
+VRM,1580864,5500.0,Consumer Cyclical,4 - Mid
+VRNS,1361113,7372.0,Technology,4 - Mid
+VRRM,1682745,4700.0,Industrials,4 - Mid
+VRSK,1442145,7374.0,Industrials,5 - Large
+VRSN,1014473,7371.0,Technology,5 - Large
+VRT,1674101,3679.0,Industrials,5 - Large
+VRTS,883237,6282.0,Financial Services,4 - Mid
+VRTX,875320,2834.0,Healthcare,5 - Large
+VS,1701963,7374.0,Technology,2 - Micro
+VSAT,797721,4899.0,Technology,5 - Large
+VSEC,102752,8711.0,Industrials,4 - Mid
+VSH,103730,3670.0,Technology,4 - Mid
+VSNT,2067876,4833.0,Communication Services,4 - Mid
+VST,1692819,4911.0,Utilities,5 - Large
+VSTM,1526119,2834.0,Healthcare,3 - Small
+VSTS,1967649,5190.0,Industrials,4 - Mid
+VSXY,1856437,5621.0,Consumer Cyclical,4 - Mid
+VTGN,1411685,2834.0,Healthcare,3 - Small
+VTIX,1606242,3577.0,Technology,2 - Micro
+VTOL,1525221,4522.0,Energy,3 - Small
+VTR,740260,6798.0,Real Estate,5 - Large
+VTRS,1792044,2834.0,Healthcare,5 - Large
+VTS,1944558,1311.0,Energy,3 - Small
+VTSI,1085243,3990.0,Technology,2 - Micro
+VTVT,1641489,2834.0,Healthcare,2 - Micro
+VUZI,1463972,3663.0,Technology,3 - Small
+VVV,1674910,2990.0,Energy,4 - Mid
+VVX,1601548,8744.0,Industrials,4 - Mid
+VWAV,2038439,7372.0,Industrials,2 - Micro
+VYGR,1640266,2836.0,Healthcare,3 - Small
+VYLR,2128626,100.0,Consumer Defensive,5 - Large
+VYX,70866,3578.0,Technology,4 - Mid
+VZ,732712,4813.0,Communication Services,6 - Mega
+W,1616707,5961.0,Consumer Cyclical,5 - Large
+WAB,943452,3743.0,Industrials,5 - Large
+WABC,311094,6021.0,Financial Services,3 - Small
+WAFD,936528,6021.0,Financial Services,4 - Mid
+WAL,1212545,6022.0,Financial Services,5 - Large
+WASH,737468,6022.0,Financial Services,3 - Small
+WAT,1000697,3826.0,Healthcare,5 - Large
+WATT,1575793,3663.0,Technology,3 - Small
+WAY,1990354,7373.0,Healthcare,4 - Mid
+WBI,2064947,1389.0,Energy,4 - Mid
+WBTN,1997859,2741.0,Technology,4 - Mid
+WCC,929008,5063.0,Industrials,5 - Large
+WCCB,2105965,6022.0,Financial Services,3 - Small
+WCN,1318220,4953.0,Industrials,5 - Large
+WD,1497770,6199.0,Financial Services,4 - Mid
+WDAY,1327811,7374.0,Technology,5 - Large
+WDC,106040,3572.0,Technology,5 - Large
+WDFC,105132,2890.0,Basic Materials,4 - Mid
+WEC,783325,4931.0,Utilities,5 - Large
+WELL,766704,6798.0,Real Estate,5 - Large
+WEN,30697,5810.0,Consumer Cyclical,4 - Mid
+WENC,2104260,6770.0,Financial Services,2 - Micro
+WENN,2057043,6770.0,Financial Services,3 - Small
+WERN,793074,4213.0,Industrials,4 - Mid
+WES,1423902,4922.0,Energy,5 - Large
+WEST,1806347,2080.0,Consumer Defensive,3 - Small
+WETH,1826660,3577.0,Real Estate,1 - Nano
+WEX,1309108,7389.0,Technology,4 - Mid
+WEYS,106532,5130.0,Consumer Cyclical,3 - Small
+WFC,72971,6021.0,Financial Services,6 - Mega
+WFCF,1360565,7372.0,Technology,2 - Micro
+WFRD,1603923,3533.0,Energy,4 - Mid
+WGO,107687,3716.0,Consumer Cyclical,4 - Mid
+WGS,1818331,8000.0,Healthcare,4 - Mid
+WH,1722684,7011.0,Consumer Cyclical,4 - Mid
+WHD,1699136,3533.0,Energy,4 - Mid
+WHF,1552198,6799.0,Financial Services,3 - Small
+WHG,1165002,6282.0,Financial Services,3 - Small
+WHK,1921603,1311.0,Energy,3 - Small
+WHLR,1527541,6798.0,Real Estate,2 - Micro
+WHR,106640,3630.0,Consumer Cyclical,5 - Large
+WHWK,1422142,2834.0,Healthcare,3 - Small
+WINA,908315,5900.0,Consumer Cyclical,3 - Small
+WING,1636222,5812.0,Consumer Cyclical,5 - Large
+WK,1445305,7372.0,Technology,4 - Mid
+WKC,789460,5172.0,Energy,4 - Mid
+WKHS,1425287,3711.0,Consumer Cyclical,4 - Mid
+WKSP,1096275,3714.0,Consumer Cyclical,2 - Micro
+WLCO,2101470,6770.0,Financial Services,2 - Micro
+WLDN,1370450,8711.0,Industrials,3 - Small
+WLFC,1018164,5080.0,Industrials,3 - Small
+WLII,2083946,6770.0,Financial Services,2 - Micro
+WLK,1262823,2860.0,Basic Materials,5 - Large
+WLKP,1604665,2860.0,Basic Materials,3 - Small
+WLTH,1524566,6199.0,Technology,3 - Small
+WLY,107140,2731.0,Communication Services,4 - Mid
+WM,823768,4953.0,Industrials,5 - Large
+WMB,107263,4922.0,Energy,5 - Large
+WMG,1319161,7900.0,Communication Services,5 - Large
+WMK,105418,5411.0,Consumer Defensive,4 - Mid
+WMS,1604028,3086.0,Industrials,5 - Large
+WMT,104169,5331.0,Consumer Defensive,6 - Mega
+WNC,879526,3715.0,Industrials,3 - Small
+WNEB,1157647,6035.0,Financial Services,3 - Small
+WOLF,895419,3674.0,Technology,4 - Mid
+WOOF,1826470,5990.0,Consumer Cyclical,4 - Mid
+WOR,108516,3310.0,Industrials,4 - Mid
+WORX,1674227,7374.0,Healthcare,2 - Micro
+WPAC,2081536,6770.0,Financial Services,2 - Micro
+WPC,1025378,6798.0,Real Estate,5 - Large
+WRAP,1702924,3480.0,Technology,3 - Small
+WRB,11544,6331.0,Financial Services,5 - Large
+WRBY,1504776,3851.0,Healthcare,4 - Mid
+WRLD,108385,6141.0,Financial Services,3 - Small
+WS,1968487,3310.0,Basic Materials,4 - Mid
+WSBC,203596,6021.0,Financial Services,4 - Mid
+WSBF,1569994,6035.0,Financial Services,3 - Small
+WSBK,2047235,6036.0,Financial Services,2 - Micro
+WSC,1647088,7350.0,Industrials,5 - Large
+WSFS,828944,6021.0,Financial Services,4 - Mid
+WSM,719955,5700.0,Consumer Cyclical,5 - Large
+WSO,105016,5070.0,Industrials,5 - Large
+WST,105770,3841.0,Healthcare,5 - Large
+WSTN,2076192,6770.0,Financial Services,2 - Micro
+WT,880631,6211.0,Financial Services,4 - Mid
+WTBA,1166928,6022.0,Financial Services,3 - Small
+WTFC,1015328,6022.0,Financial Services,5 - Large
+WTG,2053927,7370.0,Financial Services,2 - Micro
+WTI,1288403,1311.0,Energy,4 - Mid
+WTM,776867,6331.0,Financial Services,4 - Mid
+WTRG,78128,4941.0,Utilities,5 - Large
+WTS,795403,3490.0,Industrials,5 - Large
+WTTR,1693256,1389.0,Basic Materials,4 - Mid
+WTW,1140536,6411.0,Financial Services,5 - Large
+WU,1365135,7389.0,Financial Services,5 - Large
+WULF,1083301,6199.0,Financial Services,5 - Large
+WVE,1631574,2834.0,Healthcare,4 - Mid
+WVVI,838875,2080.0,Consumer Defensive,2 - Micro
+WW,105319,7200.0,Consumer Cyclical,3 - Small
+WWD,108312,3620.0,Industrials,5 - Large
+WWR,839470,1000.0,Basic Materials,3 - Small
+WWW,110471,3140.0,Consumer Cyclical,4 - Mid
+WY,106535,6798.0,Real Estate,5 - Large
+WYFI,2042022,6199.0,Technology,3 - Small
+WYNN,1174922,7011.0,Consumer Cyclical,5 - Large
+WYY,1034760,7373.0,Technology,2 - Micro
+XAIR,1641631,3841.0,Healthcare,3 - Small
+XBIO,1534525,2834.0,Healthcare,1 - Nano
+XBIT,1626878,2834.0,Healthcare,3 - Small
+XBP,1839530,7389.0,Technology,3 - Small
+XCBE,2083493,6770.0,Financial Services,2 - Micro
+XCUR,1698530,2834.0,Healthcare,2 - Micro
+XE,2088896,3443.0,Industrials,4 - Mid
+XEL,72903,4931.0,Utilities,5 - Large
+XELB,1083220,6794.0,Consumer Cyclical,2 - Micro
+XENE,1582313,2834.0,Healthcare,4 - Mid
+XERS,1867096,2834.0,Healthcare,4 - Mid
+XFLH,2088103,6770.0,Financial Services,2 - Micro
+XFOR,1501697,2836.0,Healthcare,3 - Small
+XGN,1274737,8071.0,Healthcare,3 - Small
+XGPU,1812727,6411.0,Financial Services,2 - Micro
+XHLD,2030954,7389.0,Communication Services,1 - Nano
+XHR,1616000,7011.0,Real Estate,4 - Mid
+XIFR,1603145,4911.0,Utilities,4 - Mid
+XIII,2114229,6770.0,Financial Services,3 - Small
+XLAB,2109869,7372.0,Technology,3 - Small
+XLO,1840233,2834.0,Healthcare,3 - Small
+XMAX,1473334,2510.0,Consumer Cyclical,3 - Small
+XMTR,1657573,7389.0,Industrials,4 - Mid
+XNCR,1326732,2834.0,Healthcare,4 - Mid
+XNDU,2097163,3571.0,Technology,4 - Mid
+XOM,2115436,2911.0,Energy,6 - Mega
+XOS,1819493,3714.0,Consumer Cyclical,3 - Small
+XPEL,1767258,3470.0,Consumer Cyclical,4 - Mid
+XPER,1788999,7372.0,Technology,3 - Small
+XPL,917225,1040.0,Basic Materials,2 - Micro
+XPO,1166003,4700.0,Industrials,5 - Large
+XPOF,1802156,7990.0,Consumer Cyclical,3 - Small
+XPON,1894954,3690.0,Industrials,1 - Nano
+XPRO,1575828,1389.0,Energy,4 - Mid
+XRAY,818479,3843.0,Healthcare,5 - Large
+XRN,1533615,6798.0,Real Estate,3 - Small
+XRPN,2044009,6770.0,Financial Services,3 - Small
+XRX,1770450,3577.0,Technology,5 - Large
+XSLL,2088807,6770.0,Financial Services,2 - Micro
+XTER,2134856,6770.0,Financial Services,2 - Micro
+XTIA,1529113,7371.0,Technology,2 - Micro
+XTND,2111860,3760.0,Technology,3 - Small
+XTNT,1453593,3841.0,Healthcare,2 - Micro
+XWEL,1410428,7200.0,Healthcare,3 - Small
+XXI,2070457,6199.0,Consumer Defensive,4 - Mid
+XXII,1347858,2111.0,Consumer Defensive,3 - Small
+XYL,1524472,3561.0,Industrials,5 - Large
+XYZ,1512673,7372.0,Technology,5 - Large
+XZO,1873951,7372.0,Financial Services,4 - Mid
+YARW,1566044,2834.0,Healthcare,3 - Small
+YCBD,1644903,2844.0,Healthcare,3 - Small
+YCY,2075336,6770.0,Financial Services,2 - Micro
+YELP,1345016,7200.0,Communication Services,4 - Mid
+YETI,1670592,3949.0,Consumer Cyclical,4 - Mid
+YEXT,1614178,7374.0,Technology,4 - Mid
+YHC,1843165,2080.0,Consumer Defensive,1 - Nano
+YHGJ,1042187,3060.0,Consumer Cyclical,2 - Micro
+YICC,2130386,6770.0,Financial Services,3 - Small
+YORW,108985,4941.0,Utilities,3 - Small
+YOU,1856314,7372.0,Technology,4 - Mid
+YSS,2086587,3760.0,Industrials,4 - Mid
+YSWY,1859836,5411.0,Consumer Defensive,3 - Small
+YUM,1041061,5812.0,Consumer Cyclical,5 - Large
+YUMC,1673358,5812.0,Consumer Cyclical,5 - Large
+YYAI,1674440,7370.0,Technology,2 - Micro
+ZBH,1136869,3842.0,Healthcare,5 - Large
+ZBIO,1953926,2834.0,Healthcare,3 - Small
+ZBRA,877212,3560.0,Technology,5 - Large
+ZD,1084048,4822.0,Communication Services,4 - Mid
+ZDGE,1667313,7372.0,Communication Services,2 - Micro
+ZEO,1865506,1700.0,Technology,3 - Small
+ZETA,1851003,7372.0,Technology,4 - Mid
+ZG,1617640,7389.0,Communication Services,5 - Large
+ZION,109380,6021.0,Financial Services,5 - Large
+ZIP,1617553,7370.0,Industrials,4 - Mid
+ZKP,2087447,6770.0,Financial Services,3 - Small
+ZM,1585521,7370.0,Technology,5 - Large
+ZNTL,1725160,2834.0,Healthcare,4 - Mid
+ZONE,1956741,2842.0,Industrials,2 - Micro
+ZS,1713683,7371.0,Technology,5 - Large
+ZSQR,1759186,6199.0,Technology,3 - Small
+ZSTK,1790169,6199.0,Financial Services,2 - Micro
+ZTS,1555280,2834.0,Healthcare,5 - Large
+ZUMZ,1318008,5600.0,Consumer Cyclical,3 - Small
+ZURA,1855644,2836.0,Healthcare,3 - Small
+ZVIA,1854139,2086.0,Consumer Defensive,3 - Small
+ZVRA,1434647,2834.0,Healthcare,3 - Small
+ZWS,1439288,3560.0,Industrials,4 - Mid
+ZYME,1937653,2834.0,Healthcare,4 - Mid
+IOND,2007691,6199.0,Financial Services,4 - Mid
+IONQ,1824920,7373.0,Technology,5 - Large
+IONS,874015,2834.0,Healthcare,5 - Large
+IOR,949961,6798.0,Financial Services,2 - Micro
+IOSP,1054905,2800.0,Basic Materials,4 - Mid
+IOT,1642896,7373.0,Technology,5 - Large
+IOVA,1425205,2836.0,Healthcare,4 - Mid
+IP,51434,2621.0,Consumer Cyclical,5 - Large
+IPAR,822663,2844.0,Consumer Defensive,4 - Mid
+IPDN,1546296,7370.0,Industrials,2 - Micro
+IPGP,1111928,3674.0,Technology,5 - Large
+IPHX,2146310,6770.0,Financial Services,3 - Small
+IPI,1421461,1400.0,Basic Materials,4 - Mid
+IPM,1355839,7370.0,Technology,2 - Micro
+IPSC,1850119,2836.0,Healthcare,3 - Small
+IPST,1788230,2080.0,Consumer Defensive,2 - Micro
+IPVV,2105274,6770.0,Financial Services,2 - Micro
+IPW,1830072,5200.0,Consumer Cyclical,2 - Micro
+IPWR,1507957,3674.0,Technology,2 - Micro
+IPXG,2088805,6770.0,Financial Services,3 - Small
+IQST,1527702,4813.0,Communication Services,1 - Nano
+IQV,1478242,8731.0,Healthcare,5 - Large
+IR,1699150,3560.0,Industrials,5 - Large
+IRAB,2077785,6770.0,Financial Services,2 - Micro
+IRD,1228627,2834.0,Healthcare,3 - Small
+IRHO,2051985,7389.0,Financial Services,2 - Micro
+IRIX,1006045,3845.0,Healthcare,2 - Micro
+IRLA,1662774,2836.0,Healthcare,4 - Mid
+IRM,1020569,6798.0,Real Estate,5 - Large
+IRMD,1325618,3841.0,Healthcare,3 - Small
+IRON,1816736,2834.0,Healthcare,4 - Mid
+IRT,1466085,6798.0,Real Estate,4 - Mid
+IRTC,1388658,3841.0,Healthcare,4 - Mid
+IRWD,1446847,2834.0,Healthcare,4 - Mid
+ISBA,842517,6022.0,Financial Services,3 - Small
+ISNR,2123475,6770.0,Financial Services,2 - Micro
+ISPC,1558569,8731.0,Healthcare,2 - Micro
+ISPR,1948455,2111.0,Consumer Defensive,3 - Small
+ISRG,1035267,3842.0,Healthcare,6 - Mega
+ISTR,1602658,6022.0,Financial Services,3 - Small
+IT,749251,8741.0,Technology,5 - Large
+ITG,2110117,1623.0,Industrials,3 - Small
+ITHA,2080985,6770.0,Financial Services,3 - Small
+ITIC,720858,6361.0,Financial Services,3 - Small
+ITP,1358190,2670.0,Basic Materials,2 - Micro
+ITRI,780571,3825.0,Technology,4 - Mid
+ITT,216228,3561.0,Industrials,5 - Large
+ITW,49826,3560.0,Industrials,5 - Large
+IVDA,1397183,7372.0,Industrials,1 - Nano
+IVF,1417926,3841.0,Healthcare,2 - Micro
+IVR,1437071,6798.0,Financial Services,4 - Mid
+IVT,1307748,6798.0,Real Estate,4 - Mid
+IVVD,1832038,2836.0,Healthcare,4 - Mid
+IVZ,914208,6282.0,Financial Services,5 - Large
+IXHL,1873875,2834.0,Healthcare,3 - Small
+IZEA,1495231,7310.0,Communication Services,2 - Micro
+J,52988,1600.0,Industrials,5 - Large
+JACK,807882,5812.0,Consumer Cyclical,4 - Mid
+JAGU,2039273,1000.0,Energy,2 - Micro
+JAGX,1585608,2834.0,Healthcare,2 - Micro
+JAKK,1009829,3944.0,Consumer Cyclical,3 - Small
+JAN,2100805,6798.0,Real Estate,4 - Mid
+JANX,1817713,2834.0,Healthcare,4 - Mid
+JATT,2112446,6770.0,Financial Services,2 - Micro
+JAZZ,1232524,2834.0,Healthcare,5 - Large
+JBGS,1689796,6798.0,Real Estate,4 - Mid
+JBHT,728535,4213.0,Industrials,5 - Large
+JBI,1839839,3442.0,Industrials,4 - Mid
+JBIO,1798749,2834.0,Healthcare,3 - Small
+JBL,898293,3672.0,Technology,5 - Large
+JBLU,1158463,4512.0,Industrials,4 - Mid
+JBSS,880117,2060.0,Consumer Defensive,3 - Small
+JBTM,1433660,3550.0,Industrials,4 - Mid
+JCAP,2046042,6153.0,Financial Services,3 - Small
+JCI,833444,3585.0,Industrials,5 - Large
+JCTC,885307,5211.0,Basic Materials,1 - Nano
+JEF,96223,6211.0,Financial Services,5 - Large
+JELD,1674335,2430.0,Industrials,4 - Mid
+JENA,2060337,6770.0,Financial Services,3 - Small
+JILL,1687932,2330.0,Consumer Cyclical,3 - Small
+JJSF,785956,2052.0,Consumer Defensive,4 - Mid
+JKHY,779152,7373.0,Technology,5 - Large
+JLL,1037976,6531.0,Real Estate,5 - Large
+JMKE,2127043,5812.0,Consumer Cyclical,4 - Mid
+JMSB,1710482,6022.0,Financial Services,3 - Small
+JNJ,200406,2834.0,Healthcare,6 - Mega
+JOB,40570,7361.0,Industrials,2 - Micro
+JOBY,1819848,3721.0,Industrials,5 - Large
+JOE,745308,6552.0,Real Estate,4 - Mid
+JONE,2129056,6770.0,Financial Services,2 - Micro
+JOUT,788329,3949.0,Consumer Cyclical,3 - Small
+JPM,19617,6021.0,Financial Services,6 - Mega
+JRSH,1696558,2300.0,Consumer Cyclical,2 - Micro
+JRVR,1620459,6331.0,Financial Services,3 - Small
+JSPR,1788028,2836.0,Healthcare,3 - Small
+JTAI,1861622,4522.0,Technology,2 - Micro
+JTTT,2145659,6770.0,Financial Services,2 - Micro
+JUNS,1679628,2834.0,Healthcare,3 - Small
+JVA,1007019,2090.0,Consumer Defensive,2 - Micro
+JXN,1822993,6311.0,Financial Services,4 - Mid
+JYNT,1612630,6794.0,Healthcare,3 - Small
+KAI,886346,3550.0,Industrials,4 - Mid
+KALA,1479419,2834.0,Healthcare,3 - Small
+KALU,811596,3350.0,Basic Materials,4 - Mid
+KAPA,1962011,2834.0,Healthcare,1 - Nano
+KARD,2123613,2834.0,Healthcare,4 - Mid
+KBH,795266,1531.0,Consumer Cyclical,4 - Mid
+KBON,2088749,6770.0,Financial Services,3 - Small
+KBR,1357615,1600.0,Industrials,4 - Mid
+KCAC.U,2102713,6770.0,Financial Services,3 - Small
+KCHV,2053799,6770.0,Financial Services,3 - Small
+KD,1867072,7373.0,Technology,4 - Mid
+KDK,1853138,7373.0,Industrials,4 - Mid
+KDP,1418135,2080.0,Consumer Defensive,5 - Large
+KE,1606757,3672.0,Industrials,3 - Small
+KEEL,1812477,6199.0,Technology,4 - Mid
+KELYA,55135,7363.0,Industrials,3 - Small
+KEQU,55529,3821.0,Consumer Cyclical,2 - Micro
+KEX,56047,4400.0,Industrials,4 - Mid
+KEY,91576,6021.0,Financial Services,5 - Large
+KEYS,1601046,3823.0,Technology,5 - Large
+KEYY,2102771,6770.0,Financial Services,3 - Small
+KFFB,1297341,6035.0,Financial Services,2 - Micro
+KFII,2029976,6770.0,Financial Services,3 - Small
+KFRC,930420,7363.0,Industrials,3 - Small
+KFY,56679,7361.0,Industrials,4 - Mid
+KG,2055116,6331.0,Financial Services,2 - Micro
+KGS,1767042,4922.0,Energy,4 - Mid
+KHC,1637459,2030.0,Consumer Defensive,5 - Large
+KIDS,1425450,3841.0,Healthcare,3 - Small
+KIDZ,2022308,8200.0,Consumer Defensive,3 - Small
+KIM,879101,6798.0,Real Estate,5 - Large
+KINS,33992,6331.0,Financial Services,2 - Micro
+KITT,1849820,3569.0,Industrials,3 - Small
+KKR,1404912,6282.0,Financial Services,5 - Large
+KLAC,319201,3827.0,Technology,6 - Mega
+KLC,1873529,8351.0,Consumer Defensive,4 - Mid
+KLIC,56978,3674.0,Technology,4 - Mid
+KLRA,2096997,2834.0,Healthcare,4 - Mid
+KLRS,1754068,2836.0,Healthcare,4 - Mid
+KLTR,1432133,7372.0,Technology,3 - Small
+KLXE,1738827,1389.0,Energy,3 - Small
+KMB,55785,2670.0,Consumer Defensive,5 - Large
+KMI,1506307,4922.0,Energy,5 - Large
+KMPR,860748,6331.0,Financial Services,4 - Mid
+KMT,55242,3541.0,Industrials,4 - Mid
+KMTS,1877184,3841.0,Healthcare,3 - Small
+KMX,1170010,5500.0,Consumer Cyclical,5 - Large
+KN,1587523,3651.0,Technology,4 - Mid
+KNF,1955520,1400.0,Basic Materials,4 - Mid
+KNSA,1730430,2834.0,Healthcare,4 - Mid
+KNSL,1669162,6331.0,Financial Services,5 - Large
+KNTK,1692787,4922.0,Energy,4 - Mid
+KNX,1492691,4213.0,Industrials,5 - Large
+KO,21344,2080.0,Consumer Defensive,6 - Mega
+KOD,1468748,2836.0,Healthcare,4 - Mid
+KODK,31235,3861.0,Industrials,3 - Small
+KOP,1315257,2400.0,Basic Materials,3 - Small
+KOPN,771266,3674.0,Technology,4 - Mid
+KOS,1509991,1311.0,Energy,4 - Mid
+KOSS,56701,3651.0,Technology,3 - Small
+KPET,2095297,6770.0,Financial Services,2 - Micro
+KPLT,1785424,7359.0,Technology,3 - Small
+KPRX,1372514,2834.0,Healthcare,2 - Micro
+KR,56873,5411.0,Consumer Defensive,5 - Large
+KRC,1025996,6798.0,Real Estate,4 - Mid
+KREF,1631596,6798.0,Financial Services,3 - Small
+KRG,1286043,6798.0,Real Estate,4 - Mid
+KRMD,704440,3841.0,Healthcare,3 - Small
+KRMN,2040127,3728.0,Industrials,5 - Large
+KRNY,1617242,6035.0,Financial Services,3 - Small
+KRO,1257640,2810.0,Basic Materials,4 - Mid
+KROS,1664710,2834.0,Healthcare,4 - Mid
+KRP,1657788,1311.0,Energy,3 - Small
+KRRO,1703647,2834.0,Healthcare,3 - Small
+KRSA,1755237,2834.0,Healthcare,3 - Small
+KRSP,2074872,6770.0,Financial Services,3 - Small
+KRT,1758021,3089.0,Consumer Cyclical,3 - Small
+KRUS,1772177,5812.0,Consumer Cyclical,3 - Small
+KRYS,1711279,2836.0,Healthcare,5 - Large
+KSCP,1600983,3669.0,Industrials,2 - Micro
+KSS,885639,5311.0,Consumer Cyclical,5 - Large
+KTB,1760965,2320.0,Consumer Cyclical,4 - Mid
+KTCC,719733,3672.0,Technology,2 - Micro
+KTOS,1069258,3760.0,Industrials,5 - Large
+KTTA,1841330,2834.0,Healthcare,2 - Micro
+KTWO,2086524,6770.0,Financial Services,2 - Micro
+KULR,1662684,3670.0,Technology,3 - Small
+KURA,1422143,2834.0,Healthcare,3 - Small
+KUST,1342958,7990.0,Communication Services,2 - Micro
+KVHI,1007587,4899.0,Communication Services,3 - Small
+KVYO,1835830,7372.0,Technology,5 - Large
+KWR,81362,2990.0,Basic Materials,4 - Mid
+KWY,1072627,6331.0,Consumer Cyclical,3 - Small
+KYMR,1815442,2836.0,Healthcare,5 - Large
+KYNB,921299,2834.0,Healthcare,4 - Mid
+KYTX,1994702,2836.0,Healthcare,3 - Small
+L,60086,6331.0,Financial Services,5 - Large
+LABT,2079272,2834.0,Healthcare,1 - Nano
+LAD,1023128,5500.0,Consumer Cyclical,5 - Large
+LADR,1577670,6798.0,Financial Services,4 - Mid
+LAFA,2079106,6770.0,Financial Services,2 - Micro
+LAKE,798081,3842.0,Consumer Cyclical,2 - Micro
+LAMR,1090425,6798.0,Real Estate,5 - Large
+LAND,1495240,6798.0,Real Estate,3 - Small
+LARK,1141688,6021.0,Financial Services,2 - Micro
+LASE,1807887,3690.0,Industrials,2 - Micro
+LASR,1124796,3674.0,Technology,4 - Mid
+LATA,2076427,6770.0,Financial Services,2 - Micro
+LAUR,912766,8200.0,Consumer Defensive,4 - Mid
+LAW,1625641,7372.0,Technology,4 - Mid
+LAZ,1311370,6282.0,Financial Services,4 - Mid
+LB,1995807,6792.0,Energy,4 - Mid
+LBRT,1694028,1389.0,Energy,4 - Mid
+LBRX,1691082,2834.0,Healthcare,3 - Small
+LBTYA,1570585,4841.0,Communication Services,5 - Large
+LCCC,2049248,6770.0,Financial Services,2 - Micro
+LCID,1811210,3711.0,Consumer Cyclical,5 - Large
+LCII,763744,3714.0,Consumer Cyclical,4 - Mid
+LCLN,1925283,6282.0,Financial Services,4 - Mid
+LCNB,1074902,6021.0,Financial Services,2 - Micro
+LCTX,876343,2836.0,Healthcare,3 - Small
+LCU,1339688,1000.0,Basic Materials,3 - Small
+LCUT,874396,3420.0,Consumer Cyclical,3 - Small
+LDI,1831631,6199.0,Financial Services,4 - Mid
+LDOS,1336920,7373.0,Technology,5 - Large
+LE,799288,5651.0,Consumer Cyclical,3 - Small
+LEA,842162,3714.0,Consumer Cyclical,5 - Large
+LECO,59527,3540.0,Industrials,5 - Large
+LEDR,2109823,6770.0,Financial Services,2 - Micro
+LEDS,1333822,3674.0,Technology,3 - Small
+LEE,58361,2711.0,Communication Services,4 - Mid
+LEGH,1436208,2451.0,Consumer Cyclical,3 - Small
+LEGO,2087450,6770.0,Financial Services,3 - Small
+LEN,920760,1520.0,Consumer Cyclical,5 - Large
+LENZ,1815776,2836.0,Healthcare,3 - Small
+LEU,1065059,1400.0,Energy,4 - Mid
+LEVI,94845,2300.0,Consumer Cyclical,5 - Large
+LEXX,1348362,2834.0,Healthcare,2 - Micro
+LFAC,2084563,6770.0,Financial Services,3 - Small
+LFCR,1005286,2834.0,Healthcare,3 - Small
+LFMD,948320,8011.0,Healthcare,3 - Small
+LFST,1845257,8000.0,Healthcare,5 - Large
+LFT,1547546,6798.0,Financial Services,2 - Micro
+LFTO,1850351,7374.0,Communication Services,4 - Mid
+LFUS,889331,3613.0,Technology,5 - Large
+LFVN,849146,2834.0,Consumer Defensive,3 - Small
+LFWD,1607962,3842.0,Healthcare,3 - Small
+LGCY,1836754,8200.0,Consumer Defensive,2 - Micro
+LGIH,1580670,1531.0,Consumer Cyclical,4 - Mid
+LGL,61004,3679.0,Technology,2 - Micro
+LGN,2052568,1700.0,Industrials,4 - Mid
+LGND,886163,2834.0,Healthcare,4 - Mid
+LGVN,1721484,2834.0,Healthcare,3 - Small
+LH,920148,8071.0,Healthcare,5 - Large
+LHAI,2017758,6531.0,Real Estate,2 - Micro
+LHX,202058,3812.0,Industrials,5 - Large
+LIDR,1818644,3714.0,Technology,3 - Small
+LIF,1581760,7374.0,Technology,4 - Mid
+LIFE,1788451,6411.0,Financial Services,4 - Mid
+LII,1069202,3585.0,Industrials,5 - Large
+LILA,1712184,4841.0,Communication Services,4 - Mid
+LIME,1699963,7372.0,Industrials,4 - Mid
+LIMN,1971387,2836.0,Healthcare,2 - Micro
+LIN,1707925,2810.0,Basic Materials,6 - Mega
+LINC,1286613,8200.0,Consumer Defensive,3 - Small
+LIND,1512499,4700.0,Consumer Cyclical,4 - Mid
+LINE,1868159,6798.0,Real Estate,5 - Large
+LINK,828146,3577.0,Technology,3 - Small
+LION,2052959,7812.0,Communication Services,4 - Mid
+LIQT,1307579,3590.0,Industrials,2 - Micro
+LITE,1633978,3669.0,Technology,5 - Large
+LITS,1262104,6199.0,Healthcare,3 - Small
+LIVE,1045742,5900.0,Consumer Cyclical,2 - Micro
+LIVN,1639691,3845.0,Healthcare,4 - Mid
+LKFN,721994,6022.0,Financial Services,4 - Mid
+LKQ,1065696,5010.0,Consumer Cyclical,5 - Large
+LKSP,2043508,6770.0,Financial Services,2 - Micro
+LLY,59478,2834.0,Healthcare,6 - Mega
+LLYVA,2078416,7900.0,Communication Services,4 - Mid
+LMAT,1158895,3841.0,Healthcare,4 - Mid
+LMB,1606163,1700.0,Industrials,3 - Small
+LMND,1691421,6331.0,Financial Services,5 - Large
+LMNR,1342423,100.0,Consumer Defensive,3 - Small
+LMRI,2071288,,Healthcare,3 - Small
+LMT,936468,3760.0,Industrials,5 - Large
+LNC,59558,6311.0,Financial Services,5 - Large
+LNG,3570,4924.0,Energy,5 - Large
+LNN,836157,3523.0,Industrials,3 - Small
+LNSR,1320350,3841.0,Healthcare,2 - Micro
+LNT,352541,4931.0,Utilities,5 - Large
+LNTH,1521036,2835.0,Healthcare,4 - Mid
+LNZA,1843724,2860.0,Industrials,3 - Small
+LOAN,1080340,6798.0,Financial Services,2 - Micro
+LOAR,2000178,3728.0,Industrials,4 - Mid
+LOB,1462120,6022.0,Financial Services,4 - Mid
+LOCL,1840780,100.0,Consumer Defensive,3 - Small
+LOCO,1606366,5812.0,Consumer Cyclical,3 - Small
+LODE,1120970,2860.0,Basic Materials,3 - Small
+LOGI,1032975,3577.0,Technology,5 - Large
+LONA,1620463,2836.0,Healthcare,3 - Small
+LOOP,1504678,2800.0,Basic Materials,3 - Small
+LOPE,1434588,8200.0,Consumer Defensive,4 - Mid
+LOVE,1701758,5712.0,Consumer Cyclical,3 - Small
+LOVI,2115191,6770.0,Financial Services,2 - Micro
+LOW,60667,5211.0,Consumer Cyclical,5 - Large
+LPAA,2015502,6770.0,Financial Services,3 - Small
+LPBB,2023676,6770.0,Financial Services,3 - Small
+LPCN,1535955,2834.0,Healthcare,3 - Small
+LPCV,2083728,6770.0,Financial Services,2 - Micro
+LPG,1596993,4412.0,Energy,4 - Mid
+LPLA,1397911,6200.0,Financial Services,5 - Large
+LPTH,889971,3674.0,Technology,3 - Small
+LPX,60519,2400.0,Industrials,4 - Mid
+LQDA,1819576,2834.0,Healthcare,4 - Mid
+LQDT,1235468,7389.0,Consumer Cyclical,4 - Mid
+LRCX,707549,3559.0,Technology,6 - Mega
+LRMR,1374690,2834.0,Healthcare,3 - Small
+LRN,1157408,8200.0,Consumer Defensive,4 - Mid
+LSAK,1041514,6099.0,Technology,3 - Small
+LSBK,2059653,6035.0,Financial Services,2 - Micro
+LSCC,855658,3674.0,Technology,5 - Large
+LSF,1650696,2000.0,Consumer Defensive,3 - Small
+LSTA,320017,2834.0,Healthcare,2 - Micro
+LSTR,853816,4213.0,Industrials,4 - Mid
+LTBR,1084554,2810.0,Industrials,3 - Small
+LTC,887905,6798.0,Real Estate,4 - Mid
+LTGO,2056611,2834.0,Healthcare,3 - Small
+LTGR,2104177,6770.0,Financial Services,2 - Micro
+LTH,1869198,7997.0,Consumer Cyclical,5 - Large
+LTRN,1763950,2834.0,Healthcare,2 - Micro
+LTRX,1114925,3576.0,Technology,3 - Small
+LUCD,1799011,3841.0,Healthcare,2 - Micro
+LUCK,1840572,7900.0,Consumer Cyclical,4 - Mid
+LUCY,1808377,3851.0,Healthcare,1 - Nano
+LULU,1397187,2300.0,Consumer Cyclical,5 - Large
+LUMN,18926,4813.0,Communication Services,5 - Large
+LUNG,1127537,3841.0,Healthcare,4 - Mid
+LUNR,1844452,3812.0,Industrials,4 - Mid
+LUV,92380,4512.0,Industrials,5 - Large
+LVLU,1780201,5961.0,Consumer Cyclical,3 - Small
+LVO,1491419,5812.0,Communication Services,3 - Small
+LVS,1300514,7011.0,Consumer Cyclical,5 - Large
+LVWR,1898795,3751.0,Consumer Cyclical,4 - Mid
+LW,1679273,2030.0,Consumer Defensive,5 - Large
+LWAC,2061379,6770.0,Financial Services,3 - Small
+LWAY,814586,2020.0,Consumer Defensive,3 - Small
+LWLG,1325964,3080.0,Basic Materials,4 - Mid
+LXEO,1907108,2836.0,Healthcare,3 - Small
+LXRX,1062822,2834.0,Healthcare,3 - Small
+LXU,60714,2810.0,Basic Materials,3 - Small
+LYB,1489393,2860.0,Basic Materials,5 - Large
+LYCA,1806540,2836.0,Healthcare,4 - Mid
+LYEL,1806952,2834.0,Healthcare,4 - Mid
+LYFT,1759509,7389.0,Technology,5 - Large
+LYNX,2132582,3812.0,Industrials,3 - Small
+LYTS,763532,3640.0,Technology,3 - Small
+LYV,1335258,7900.0,Communication Services,5 - Large
+LZ,1286139,7374.0,Industrials,4 - Mid
+LZB,57131,2510.0,Consumer Cyclical,4 - Mid
+LZM,1958217,1000.0,Basic Materials,3 - Small
+M,794367,5311.0,Consumer Cyclical,5 - Large
+MA,1141391,7389.0,Financial Services,6 - Mega
+MAA,912595,6798.0,Real Estate,5 - Large
+MAC,912242,6798.0,Real Estate,5 - Large
+MAGN,41719,2621.0,Basic Materials,3 - Small
+MAIA,1878313,2834.0,Healthcare,2 - Micro
+MAIN,1396440,6200.0,Financial Services,4 - Mid
+MAIR,2098430,3564.0,Industrials,5 - Large
+MAMA,1520358,2013.0,Consumer Defensive,3 - Small
+MAMO,1952853,3790.0,Consumer Cyclical,2 - Micro
+MAN,871763,7363.0,Industrials,4 - Mid
+MANE,1827635,2834.0,Healthcare,4 - Mid
+MANH,1056696,7372.0,Technology,5 - Large
+MAR,1048286,7011.0,Consumer Cyclical,5 - Large
+MARA,1507605,6199.0,Financial Services,4 - Mid
+MARPS,62362,6792.0,Energy,2 - Micro
+MAS,62996,3430.0,Industrials,5 - Large
+MASS,1555279,3826.0,Healthcare,3 - Small
+MAT,63276,3942.0,Consumer Cyclical,5 - Large
+MATV,1000623,2621.0,Basic Materials,3 - Small
+MATW,63296,3360.0,Industrials,4 - Mid
+MATX,3453,4400.0,Industrials,4 - Mid
+MAX,1818383,7389.0,Communication Services,4 - Mid
+MAYS,54187,6512.0,Real Estate,2 - Micro
+MAZE,1842295,2836.0,Healthcare,3 - Small
+MBBC,1835385,6036.0,Financial Services,1 - Nano
+MBC,1941365,2511.0,Consumer Cyclical,4 - Mid
+MBGL,2090312,7389.0,Technology,4 - Mid
+MBI,814585,6351.0,Financial Services,4 - Mid
+MBIN,1629019,6022.0,Financial Services,4 - Mid
+MBIO,1680048,2834.0,Healthcare,3 - Small
+MBLY,1910139,7372.0,Consumer Cyclical,5 - Large
+MBOT,883975,3841.0,Healthcare,3 - Small
+MBRX,1659617,2834.0,Healthcare,2 - Micro
+MBUU,1590976,3730.0,Consumer Cyclical,3 - Small
+MBVI,2073928,6770.0,Financial Services,3 - Small
+MBWM,1042729,6022.0,Financial Services,3 - Small
+MBX,1776111,2834.0,Healthcare,4 - Mid
+MC,1596967,6282.0,Financial Services,4 - Mid
+MCAH,2109876,6770.0,Financial Services,2 - Micro
+MCB,1476034,6022.0,Financial Services,3 - Small
+MCBS,1747068,6022.0,Financial Services,3 - Small
+MCD,63908,5812.0,Consumer Cyclical,6 - Mega
+MCFT,1638290,3730.0,Consumer Cyclical,3 - Small
+MCGA,2064658,6199.0,Financial Services,2 - Micro
+MCHB,1518715,6022.0,Financial Services,4 - Mid
+MCHP,827054,3674.0,Technology,5 - Large
+MCHX,1224133,7372.0,Communication Services,3 - Small
+MCK,927653,5122.0,Healthcare,5 - Large
+MCO,1059556,7320.0,Financial Services,5 - Large
+MCRB,1609809,2834.0,Healthcare,4 - Mid
+MCRI,907242,7011.0,Consumer Cyclical,4 - Mid
+MCS,62234,7830.0,Communication Services,3 - Small
+MCY,64996,6331.0,Financial Services,4 - Mid
+MD,893949,8060.0,Healthcare,4 - Mid
+MDAI,1833498,3841.0,Healthcare,3 - Small
+MDB,1441816,7372.0,Technology,5 - Large
+MDBH,1934642,6199.0,Financial Services,2 - Micro
+MDCX,1997296,2834.0,Healthcare,2 - Micro
+MDGL,1157601,2834.0,Healthcare,5 - Large
+MDIA,1784254,4832.0,Communication Services,2 - Micro
+MDLN,2046386,3841.0,Healthcare,5 - Large
+MDLZ,1103982,2000.0,Consumer Defensive,5 - Large
+MDRR,1654595,6798.0,Real Estate,1 - Nano
+MDT,1613103,3845.0,Healthcare,5 - Large
+MDU,67716,4924.0,Industrials,4 - Mid
+MDXG,1376339,3841.0,Healthcare,3 - Small
+MEC,1766368,3460.0,Industrials,3 - Small
+MED,910329,2090.0,Consumer Cyclical,4 - Mid
+MEDP,1668397,8731.0,Healthcare,5 - Large
+MEDS,2030763,5122.0,Consumer Defensive,2 - Micro
+MEI,65270,3678.0,Technology,3 - Small
+MESH,2081468,6770.0,Financial Services,3 - Small
+MET,1099219,6311.0,Financial Services,5 - Large
+META,1326801,7370.0,Communication Services,6 - Mega
+METC,1687187,1220.0,Basic Materials,3 - Small
+MEVO,2087361,6770.0,Financial Services,3 - Small
+MFA,1055160,6798.0,Financial Services,4 - Mid
+MFIC,1278752,6799.0,Financial Services,4 - Mid
+MFIN,1000209,6199.0,Financial Services,3 - Small
+MFP,2088281,3580.0,Industrials,3 - Small
+MG,1436126,8711.0,Industrials,3 - Small
+MGEE,1161728,4900.0,Utilities,4 - Mid
+MGLD,1005101,6199.0,Financial Services,2 - Micro
+MGM,789570,7011.0,Consumer Cyclical,5 - Large
+MGNI,1595974,7370.0,Communication Services,4 - Mid
+MGNX,1125345,2834.0,Healthcare,4 - Mid
+MGRC,752714,7359.0,Industrials,4 - Mid
+MGRX,1938046,8090.0,Healthcare,1 - Nano
+MGTX,1735438,2836.0,Healthcare,3 - Small
+MGX,1785279,2836.0,Healthcare,3 - Small
+MGY,1698990,1311.0,Energy,4 - Mid
+MGYR,1337068,6035.0,Financial Services,2 - Micro
+MH,1951070,2741.0,Consumer Defensive,4 - Mid
+MHH,1437226,8742.0,Industrials,2 - Micro
+MHK,851968,2273.0,Consumer Cyclical,5 - Large
+MHO,799292,1531.0,Consumer Cyclical,4 - Mid
+MIAC,2136530,6770.0,Financial Services,2 - Micro
+MIAX,1438472,6211.0,Financial Services,4 - Mid
+MIDD,769520,3580.0,Industrials,5 - Large
+MIND,926423,3812.0,Technology,3 - Small
+MIR,1809987,3829.0,Industrials,4 - Mid
+MIRA,1904286,2834.0,Healthcare,2 - Micro
+MIRM,1759425,2834.0,Healthcare,4 - Mid
+MIST,1408443,2834.0,Healthcare,3 - Small
+MITK,807863,3577.0,Technology,3 - Small
+MITQ,1770236,3861.0,Technology,1 - Nano
+MITT,1514281,6798.0,Financial Services,3 - Small
+MKC,63754,2090.0,Consumer Defensive,5 - Large
+MKL,1096343,6331.0,Financial Services,5 - Large
+MKLY,2067592,6770.0,Financial Services,2 - Micro
+MKSI,1049502,3823.0,Technology,5 - Large
+MKTW,1805651,7372.0,Technology,4 - Mid
+MKTX,1278021,6211.0,Financial Services,5 - Large
+MKZR,1550913,6798.0,Real Estate,2 - Micro
+MLAA,2094265,6770.0,Financial Services,3 - Small
+MLAB,724004,3823.0,Technology,3 - Small
+MLCI,2051820,,Financial Services,2 - Micro
+MLI,89439,3350.0,Industrials,5 - Large
+MLKN,66382,2520.0,Consumer Cyclical,4 - Mid
+MLM,916076,1400.0,Basic Materials,5 - Large
+MLP,63330,6500.0,Real Estate,3 - Small
+MLR,924822,3713.0,Consumer Cyclical,3 - Small
+MLSS,855683,3842.0,Healthcare,2 - Micro
+MLTX,1821586,2834.0,Healthcare,4 - Mid
+MLYS,1933414,2834.0,Healthcare,4 - Mid
+MMED,2062583,3841.0,Healthcare,4 - Mid
+MMI,1578732,6531.0,Real Estate,4 - Mid
+MMLP,1176334,5171.0,Energy,3 - Small
+MMM,66740,3841.0,Industrials,5 - Large
+MMS,1032220,7389.0,Industrials,4 - Mid
+MMSI,856982,3841.0,Healthcare,4 - Mid
+MMTX,2077033,7371.0,Financial Services,2 - Micro
+MNKD,899460,2834.0,Healthcare,4 - Mid
+MNOV,1226616,2834.0,Healthcare,3 - Small
+MNPR,1645469,2834.0,Healthcare,3 - Small
+MNR,1980088,1311.0,Energy,4 - Mid
+MNRO,876427,7500.0,Consumer Cyclical,4 - Mid
+MNSB,1693577,6022.0,Financial Services,2 - Micro
+MNST,865752,2086.0,Consumer Defensive,5 - Large
+MNTK,1826600,4932.0,Utilities,4 - Mid
+MNTN,1891027,7310.0,Technology,3 - Small
+MNTS,1781162,3760.0,Industrials,3 - Small
+MO,764180,2111.0,Consumer Defensive,5 - Large
+MOBI,1489993,3841.0,Healthcare,3 - Small
+MOBX,1855467,3674.0,Technology,2 - Micro
+MOD,67347,3714.0,Consumer Cyclical,5 - Large
+MODD,1074871,3841.0,Healthcare,2 - Micro
+MOG.A,67887,3590.0,Industrials,5 - Large
+MOH,1179929,6324.0,Healthcare,5 - Large
+MORN,1289419,6282.0,Financial Services,5 - Large
+MOS,1285785,2870.0,Basic Materials,5 - Large
+MOV,72573,3873.0,Consumer Cyclical,3 - Small
+MOVE,1734750,7374.0,Technology,3 - Small
+MP,1801368,1000.0,Basic Materials,5 - Large
+MPAA,918251,3714.0,Consumer Cyclical,3 - Small
+MPB,879635,6022.0,Financial Services,3 - Small
+MPC,1510295,2911.0,Energy,5 - Large
+MPLT,1770069,2834.0,Healthcare,3 - Small
+MPLX,1552000,4610.0,Energy,5 - Large
+MPT,1287865,6798.0,Real Estate,5 - Large
+MPTI,1902314,3679.0,Technology,3 - Small
+MPWR,1280452,3674.0,Technology,5 - Large
+MQ,1522540,7372.0,Technology,5 - Large
+MRAM,1438423,3674.0,Technology,3 - Small
+MRBK,1750735,6021.0,Financial Services,2 - Micro
+MRCO,2106436,6770.0,Financial Services,2 - Micro
+MRCY,1049521,3670.0,Industrials,4 - Mid
+MRDN,1437925,7372.0,Communication Services,3 - Small
+MREO,1719714,2834.0,Healthcare,3 - Small
+MRK,310158,2834.0,Healthcare,6 - Mega
+MRKR,1094038,2834.0,Healthcare,3 - Small
+MRLN,2028707,7373.0,Industrials,3 - Small
+MRNA,1682852,2836.0,Healthcare,5 - Large
+MRP,2017206,6500.0,Real Estate,4 - Mid
+MRSH,62709,6411.0,Financial Services,5 - Large
+MRTN,799167,4213.0,Industrials,3 - Small
+MRVI,1823239,2834.0,Healthcare,5 - Large
+MRVL,1835632,3674.0,Technology,5 - Large
+MS,895421,6211.0,Financial Services,6 - Mega
+MSA,66570,3842.0,Industrials,4 - Mid
+MSAI,1863990,3827.0,Technology,2 - Micro
+MSB,65172,6795.0,Basic Materials,3 - Small
+MSBI,1466026,6022.0,Financial Services,3 - Small
+MSCI,1408198,7389.0,Financial Services,5 - Large
+MSEX,66004,4941.0,Utilities,4 - Mid
+MSFT,789019,7372.0,Technology,6 - Mega
+MSGE,1952073,7990.0,Consumer Cyclical,4 - Mid
+MSGK,1636519,7990.0,Communication Services,4 - Mid
+MSGM,1821175,7372.0,Communication Services,3 - Small
+MSGR,2132873,7990.0,Consumer Cyclical,4 - Mid
+MSI,68505,3663.0,Technology,5 - Large
+MSM,1003078,5084.0,Industrials,4 - Mid
+MSN,32621,3651.0,Technology,2 - Micro
+MSS,1892292,5411.0,Consumer Defensive,2 - Micro
+MSTR,1050446,6199.0,Technology,5 - Large
+MTAK,2133136,6770.0,Financial Services,2 - Micro
+MTAL,2107724,6770.0,Financial Services,3 - Small
+MTB,36270,6022.0,Financial Services,5 - Large
+MTCH,891103,7370.0,Communication Services,5 - Large
+MTD,1037646,3826.0,Healthcare,5 - Large
+MTDR,1520006,1311.0,Energy,4 - Mid
+MTEX,1056358,2833.0,Consumer Defensive,3 - Small
+MTG,876437,6351.0,Financial Services,4 - Mid
+MTH,833079,1531.0,Consumer Cyclical,4 - Mid
+MTN,812011,7990.0,Consumer Cyclical,5 - Large
+MTNB,1582554,2834.0,Healthcare,3 - Small
+MTNE,2044817,6770.0,Financial Services,2 - Micro
+MTRI,1728328,2834.0,Healthcare,1 - Nano
+MTRN,1104657,3460.0,Basic Materials,4 - Mid
+MTRX,866273,1700.0,Industrials,3 - Small
+MTSI,1493594,3674.0,Technology,5 - Large
+MTUS,1598428,3312.0,Basic Materials,4 - Mid
+MTVA,1638287,2834.0,Healthcare,2 - Micro
+MTW,61986,3531.0,Industrials,4 - Mid
+MTX,891014,2810.0,Basic Materials,4 - Mid
+MTZ,15615,1623.0,Industrials,5 - Large
+MU,723125,3674.0,Technology,6 - Mega
+MUR,717423,1311.0,Energy,5 - Large
+MUSA,1573516,5500.0,Consumer Cyclical,5 - Large
+MUX,314203,1040.0,Basic Materials,3 - Small
+MUZE,2093484,6770.0,Financial Services,2 - Micro
+MVBF,1277902,6022.0,Financial Services,3 - Small
+MVIS,65770,3679.0,Technology,4 - Mid
+MVST,1760689,3690.0,Industrials,4 - Mid
+MWA,1350593,3490.0,Industrials,4 - Mid
+MWH,2065636,1600.0,Utilities,4 - Mid
+MWYN,2030522,5141.0,Consumer Cyclical,2 - Micro
+MX,1325702,3674.0,Technology,3 - Small
+MXC,66418,1311.0,Energy,2 - Micro
+MXCT,1287098,8731.0,Healthcare,3 - Small
+MXL,1288469,3674.0,Technology,5 - Large
+MYE,69488,3089.0,Consumer Cyclical,3 - Small
+MYFW,1327607,6022.0,Financial Services,3 - Small
+MYGN,899923,2835.0,Healthcare,4 - Mid
+MYO,1369290,3842.0,Healthcare,2 - Micro
+MYPS,1823878,7372.0,Communication Services,3 - Small
+MYRG,700923,1623.0,Industrials,4 - Mid
+MYSE,1648960,4822.0,Technology,2 - Micro
+MYSZ,1211805,7372.0,Technology,2 - Micro
+MYX,2080087,6770.0,Financial Services,2 - Micro
+MZTI,57515,2030.0,Consumer Defensive,4 - Mid
+MZYX,2097376,6770.0,Financial Services,3 - Small
+NABL,1834488,7372.0,Technology,4 - Mid
+NACB,1947463,6022.0,Financial Services,
+NAGE,1386570,2833.0,Healthcare,3 - Small
+NAII,787253,2833.0,Consumer Defensive,2 - Micro
+NAKA,1946573,6199.0,Financial Services,2 - Micro
+NANO,2101833,3559.0,Technology,3 - Small
+NARA,2138186,6036.0,Financial Services,2 - Micro
+NATL,1974138,3578.0,Technology,4 - Mid
+NATR,275053,2834.0,Consumer Defensive,3 - Small
+NAUT,1808805,3826.0,Healthcare,3 - Small
+NAVI,2152623,6211.0,Financial Services,4 - Mid
+NAVN,1639723,,Technology,4 - Mid
+NB,1512228,1000.0,Basic Materials,3 - Small
+NBBK,1979330,6036.0,Financial Services,3 - Small
+NBHC,1475841,6021.0,Financial Services,3 - Small
+NBIX,914475,2836.0,Healthcare,5 - Large
+NBN,811831,6022.0,Financial Services,2 - Micro
+NBR,1163739,1381.0,Energy,5 - Large
+NBRG,1918414,6770.0,Financial Services,2 - Micro
+NBTB,790359,6021.0,Financial Services,4 - Mid
+NC,789933,1221.0,Energy,3 - Small
+NCDL,1737924,6141.0,Financial Services,3 - Small
+NCLH,1513761,4400.0,Consumer Cyclical,5 - Large
+NCMI,1377630,7310.0,Communication Services,3 - Small
+NCNO,1902733,7372.0,Technology,4 - Mid
+NCO,2116230,6770.0,Financial Services,2 - Micro
+NCPL,1414767,6199.0,Financial Services,1 - Nano
+NCRA,1756180,200.0,Consumer Defensive,2 - Micro
+NDAQ,1120193,6200.0,Financial Services,5 - Large
+NDLS,1275158,5812.0,Consumer Cyclical,3 - Small
+NDRA,1681682,3845.0,Healthcare,2 - Micro
+NDSN,72331,3569.0,Industrials,5 - Large
+NE,1895262,1381.0,Energy,4 - Mid
+NECB,1847398,6036.0,Financial Services,3 - Small
+NEE,753308,4911.0,Utilities,6 - Mega
+NEM,1164727,1040.0,Basic Materials,5 - Large
+NEN,746514,6513.0,Real Estate,2 - Micro
+NEO,1077183,8734.0,Healthcare,4 - Mid
+NEOG,711377,2835.0,Healthcare,4 - Mid
+NEON,87050,3679.0,Technology,3 - Small
+NEOV,1748137,3690.0,Industrials,2 - Micro
+NEPH,1196298,3841.0,Healthcare,2 - Micro
+NERV,1598646,2834.0,Healthcare,3 - Small
+NESR,1698514,1389.0,Energy,4 - Mid
+NET,1477333,7372.0,Technology,5 - Large
+NEU,1282637,2860.0,Basic Materials,4 - Mid
+NEWT,1587987,6021.0,Financial Services,3 - Small
+NEXT,1612720,4923.0,Energy,4 - Mid
+NFE,1749723,4924.0,Utilities,5 - Large
+NFG,70145,4924.0,Energy,4 - Mid
+NFLX,1065280,7841.0,Communication Services,6 - Mega
+NG,1173420,1040.0,Basic Materials,4 - Mid
+NGL,1504461,4922.0,Energy,4 - Mid
+NGNE,1404644,2834.0,Healthcare,3 - Small
+NGS,1084991,1389.0,Energy,3 - Small
+NGVC,1547459,5411.0,Consumer Defensive,3 - Small
+NGVT,1653477,2800.0,Basic Materials,4 - Mid
+NHC,1047335,8051.0,Healthcare,4 - Mid
+NHI,877860,6798.0,Real Estate,4 - Mid
+NHIV,2099767,6770.0,Financial Services,2 - Micro
+NHP,1561032,6798.0,Real Estate,3 - Small
+NHTC,912061,5190.0,Consumer Cyclical,3 - Small
+NI,1111711,4931.0,Utilities,5 - Large
+NIC,1174850,6021.0,Financial Services,4 - Mid
+NIKI,1734005,3829.0,Healthcare,3 - Small
+NINE,1532286,1389.0,Energy,2 - Micro
+NIQ,2054696,7370.0,Communication Services,4 - Mid
+NIXX,1462223,7371.0,Industrials,2 - Micro
+NJR,356309,4924.0,Utilities,4 - Mid
+NKE,320187,3021.0,Consumer Cyclical,6 - Mega
+NKLR,2067627,3443.0,Utilities,3 - Small
+NKSH,796534,6021.0,Financial Services,3 - Small
+NKTR,906709,2834.0,Healthcare,5 - Large
+NKTX,1787400,2834.0,Healthcare,4 - Mid
+NL,72162,2810.0,Industrials,3 - Small
+NLOP,1952976,6798.0,Real Estate,3 - Small
+NLST,1282631,3674.0,Technology,4 - Mid
+NLY,1043219,6798.0,Financial Services,5 - Large
+NMAD,1335105,2834.0,Healthcare,2 - Micro
+NMAX,2026478,4833.0,Communication Services,5 - Large
+NMFC,1496099,6799.0,Financial Services,3 - Small
+NMIH,1547903,6351.0,Financial Services,4 - Mid
+NMP,2054876,6770.0,Financial Services,2 - Micro
+NMRA,1885522,2836.0,Healthcare,4 - Mid
+NMRK,1690680,6531.0,Real Estate,4 - Mid
+NMTC,1500198,3841.0,Healthcare,2 - Micro
+NN,1865631,3812.0,Technology,4 - Mid
+NNBR,918541,3540.0,Industrials,3 - Small
+NNDM,1643303,3672.0,Technology,4 - Mid
+NNE,1923891,4911.0,Industrials,3 - Small
+NNI,1258602,6141.0,Financial Services,4 - Mid
+NNN,751364,6798.0,Real Estate,5 - Large
+NNVC,1379006,2834.0,Healthcare,2 - Micro
+NOC,1133421,3812.0,Industrials,5 - Large
+NODK,1681206,6331.0,Financial Services,3 - Small
+NOEM,1956648,6770.0,Financial Services,2 - Micro
+NOG,1104485,1311.0,Energy,4 - Mid
+NOMA,1994214,7900.0,Consumer Cyclical,2 - Micro
+NORD,1011060,2836.0,Healthcare,2 - Micro
+NOV,1021860,3533.0,Energy,5 - Large
+NOVT,1076930,3690.0,Technology,4 - Mid
+NOW,1373715,7372.0,Technology,6 - Mega
+NP,2067129,6411.0,Financial Services,4 - Mid
+NPAC,2048948,6770.0,Financial Services,3 - Small
+NPB,1336706,6022.0,Financial Services,3 - Small
+NPCE,1528287,3841.0,Healthcare,3 - Small
+NPK,80172,3480.0,Industrials,3 - Small
+NPKI,71829,7350.0,Industrials,3 - Small
+NPO,1164863,3050.0,Industrials,4 - Mid
+NPWR,1845437,3620.0,Industrials,4 - Mid
+NRC,70487,8731.0,Healthcare,3 - Small
+NRDS,1625278,7374.0,Communication Services,3 - Small
+NRDY,1819404,8200.0,Technology,3 - Small
+NREF,1786248,6798.0,Financial Services,3 - Small
+NRG,1013871,4911.0,Utilities,5 - Large
+NRGV,1828536,3690.0,Utilities,4 - Mid
+NRIM,1163370,6035.0,Financial Services,3 - Small
+NRIX,1549595,2834.0,Healthcare,4 - Mid
+NRP,1171486,1221.0,Energy,4 - Mid
+NRXP,1719406,2834.0,Healthcare,3 - Small
+NRXS,1933567,3845.0,Healthcare,2 - Micro
+NSAI,2133719,6770.0,Financial Services,2 - Micro
+NSC,702165,4011.0,Industrials,5 - Large
+NSIT,932696,5961.0,Technology,4 - Mid
+NSLR,1509470,6799.0,Financial Services,3 - Small
+NSP,1000753,7363.0,Industrials,4 - Mid
+NSPR,1433607,3841.0,Healthcare,2 - Micro
+NSSC,69633,3669.0,Industrials,3 - Small
+NSYS,722313,3679.0,Healthcare,1 - Nano
+NTAP,1002047,3572.0,Technology,5 - Large
+NTAQ,2082119,6770.0,Financial Services,3 - Small
+NTCT,1078075,7373.0,Technology,4 - Mid
+NTGR,1122904,3576.0,Technology,4 - Mid
+NTHI,1979414,2834.0,Healthcare,2 - Micro
+NTIC,875582,3470.0,Basic Materials,2 - Micro
+NTIP,1065078,6794.0,Industrials,2 - Micro
+NTLA,1652130,2835.0,Healthcare,5 - Large
+NTNX,1618732,7372.0,Technology,5 - Large
+NTRA,1604821,8071.0,Healthcare,5 - Large
+NTRB,1676047,3842.0,Healthcare,2 - Micro
+NTRP,788611,4700.0,Consumer Cyclical,1 - Nano
+NTRS,73124,6022.0,Financial Services,5 - Large
+NTSK,2063196,7372.0,Technology,5 - Large
+NTST,1798100,6798.0,Real Estate,4 - Mid
+NTWK,1039280,7372.0,Technology,3 - Small
+NTWO,2028027,6770.0,Financial Services,2 - Micro
+NUAI,2028336,1311.0,Energy,3 - Small
+NUCL,2089283,1090.0,Energy,3 - Small
+NUE,73309,3312.0,Basic Materials,5 - Large
+NUS,1021561,5122.0,Consumer Defensive,4 - Mid
+NUTX,1479681,7389.0,Healthcare,4 - Mid
+NUVB,1811063,2834.0,Healthcare,4 - Mid
+NUWE,1506492,3845.0,Healthcare,2 - Micro
+NVA,1852551,1040.0,Basic Materials,2 - Micro
+NVAX,1000694,2836.0,Healthcare,5 - Large
+NVCR,1645113,3841.0,Healthcare,5 - Large
+NVCT,1875558,2834.0,Healthcare,3 - Small
+NVDA,1045810,3674.0,Technology,6 - Mega
+NVEC,724910,3674.0,Technology,3 - Small
+NVNO,1661053,3841.0,Healthcare,2 - Micro
+NVR,906163,1531.0,Consumer Cyclical,5 - Large
+NVRI,2104052,4953.0,Industrials,3 - Small
+NVST,1757073,3843.0,Healthcare,4 - Mid
+NVT,1720635,3550.0,Industrials,5 - Large
+NVTS,1821769,3674.0,Technology,4 - Mid
+NWAX,2074878,6770.0,Financial Services,3 - Small
+NWBI,1471265,6021.0,Financial Services,4 - Mid
+NWFL,1013272,6022.0,Financial Services,3 - Small
+NWL,814453,3089.0,Consumer Defensive,5 - Large
+NWN,1733998,4924.0,Utilities,4 - Mid
+NWPX,1001385,3317.0,Industrials,3 - Small
+NWSA,1564708,2711.0,Communication Services,5 - Large
+NWTG,1934245,3949.0,Consumer Cyclical,1 - Nano
+NX,1423221,3350.0,Industrials,3 - Small
+NXAT,2000756,7819.0,Communication Services,2 - Micro
+NXB,2067767,3730.0,Consumer Cyclical,2 - Micro
+NXDR,1846069,7370.0,Communication Services,4 - Mid
+NXDT,1356115,6798.0,Real Estate,3 - Small
+NXGL,1468929,3841.0,Healthcare,1 - Nano
+NXH,1130713,5961.0,Consumer Cyclical,4 - Mid
+NXL,1527352,3845.0,Healthcare,1 - Nano
+NXPI,1413447,3674.0,Technology,5 - Large
+NXPL,1058307,4813.0,Technology,2 - Micro
+NXRT,1620393,6798.0,Real Estate,4 - Mid
+NXST,1142417,4833.0,Communication Services,4 - Mid
+NXT,1852131,3674.0,Technology,5 - Large
+NXTS,1789192,2834.0,Basic Materials,1 - Nano
+NXTT,1784970,7374.0,Technology,3 - Small
+NYC,1595527,6798.0,Real Estate,2 - Micro
+NYT,71691,2711.0,Communication Services,5 - Large
+O,726728,6798.0,Real Estate,5 - Large
+OABI,1846253,8731.0,Healthcare,3 - Small
+OACC,2029769,6770.0,Financial Services,2 - Micro
+OBA,2034313,6770.0,Financial Services,3 - Small
+OBAI,1756064,4899.0,Technology,1 - Nano
+OBDC,1655888,6199.0,Financial Services,4 - Mid
+OBIO,1814114,3841.0,Healthcare,3 - Small
+OBK,1516912,6022.0,Financial Services,3 - Small
+OBMT,1478454,6022.0,Financial Services,2 - Micro
+OBT,1754226,6022.0,Financial Services,3 - Small
+OBX,2130606,2834.0,Healthcare,3 - Small
+OC,1370946,3290.0,Industrials,5 - Large
+OCAC,1926314,6770.0,Financial Services,2 - Micro
+OCC,1000230,3357.0,Technology,3 - Small
+OCFC,1004702,6021.0,Financial Services,3 - Small
+OCGN,1372299,2836.0,Healthcare,3 - Small
+OCLT,2137679,6770.0,Financial Services,2 - Micro
+OCSL,1414932,6799.0,Financial Services,3 - Small
+OCTV,2083632,7372.0,Technology,4 - Mid
+OCUL,1393434,2834.0,Healthcare,4 - Mid
+ODC,74046,3990.0,Basic Materials,3 - Small
+ODFL,878927,4213.0,Industrials,5 - Large
+ODTX,1882782,2836.0,Healthcare,3 - Small
+ODYS,1577445,7373.0,Technology,2 - Micro
+OEC,1609804,2890.0,Basic Materials,3 - Small
+OESX,1409375,3640.0,Industrials,3 - Small
+OFG,1030469,6022.0,Financial Services,4 - Mid
+OFIX,884624,3841.0,Healthcare,3 - Small
+OFLX,1317945,3430.0,Industrials,3 - Small
+OFRM,1696556,2000.0,Consumer Defensive,3 - Small
+OFS,1487918,6799.0,Financial Services,2 - Micro
+OGE,1021635,4911.0,Utilities,5 - Large
+OGEN,1174940,2834.0,Healthcare,2 - Micro
+OGS,1587732,4924.0,Utilities,4 - Mid
+OHAC,2090787,6770.0,Financial Services,2 - Micro
+OHI,888491,6798.0,Real Estate,5 - Large
+OI,812074,3221.0,Consumer Cyclical,4 - Mid
+OIG,2124472,6411.0,Financial Services,3 - Small
+OII,73756,1389.0,Energy,4 - Mid
+OIM,2088325,6770.0,Financial Services,3 - Small
+OIS,1121484,3533.0,Energy,4 - Mid
+OKE,1039684,4923.0,Energy,5 - Large
+OKLO,1849056,4911.0,Utilities,5 - Large
+OKTA,1660134,7372.0,Technology,5 - Large
+OKUR,1637715,2834.0,Healthcare,2 - Micro
+OLB,1314196,7389.0,Technology,2 - Micro
+OLED,1005284,3670.0,Technology,5 - Large
+OLLI,1639300,5331.0,Consumer Defensive,4 - Mid
+OLMA,1750284,2834.0,Healthcare,3 - Small
+OLN,74303,2800.0,Basic Materials,4 - Mid
+OLOX,1023994,5030.0,Industrials,2 - Micro
+OLP,712770,6798.0,Real Estate,3 - Small
+OM,1484612,3845.0,Healthcare,4 - Mid
+OMC,29989,7311.0,Communication Services,5 - Large
+OMCL,926326,3571.0,Healthcare,4 - Mid
+OMDA,1611115,8000.0,Healthcare,3 - Small
+OMER,1285819,2834.0,Healthcare,3 - Small
+OMF,1584207,6141.0,Financial Services,4 - Mid
+ON,1097864,3674.0,Technology,5 - Large
+ONB,707179,6021.0,Financial Services,5 - Large
+ONC,1651308,2834.0,Healthcare,5 - Large
+ONCH,2054272,6770.0,Financial Services,2 - Micro
+ONCO,1782107,2834.0,Healthcare,3 - Small
+ONDS,1646188,3663.0,Technology,4 - Mid
+ONEN,1846416,4911.0,Utilities,3 - Small
+ONEW,1772921,5531.0,Consumer Cyclical,3 - Small
+ONFO,1825452,7374.0,Communication Services,1 - Nano
+ONIT,873860,6162.0,Financial Services,4 - Mid
+ONL,1873923,6798.0,Real Estate,3 - Small
+ONMD,1849380,8731.0,Healthcare,2 - Micro
+ONT,1643615,8742.0,Industrials,4 - Mid
+ONTO,704532,3829.0,Technology,5 - Large
+OOMA,1327688,7374.0,Communication Services,3 - Small
+OPAD,1825024,6531.0,Real Estate,4 - Mid
+OPAL,1842279,4932.0,Utilities,3 - Small
+OPBK,1722010,6022.0,Financial Services,2 - Micro
+OPCH,1014739,8082.0,Healthcare,4 - Mid
+OPEN,1801169,6531.0,Real Estate,5 - Large
+OPFI,1818502,6199.0,Financial Services,3 - Small
+OPHC,1288855,6021.0,Financial Services,2 - Micro
+OPI,1456772,6500.0,Real Estate,3 - Small
+OPK,944809,2834.0,Healthcare,4 - Mid
+OPLN,1395942,5500.0,Consumer Cyclical,4 - Mid
+OPNW,1104038,6199.0,Technology,1 - Nano
+OPRT,1538716,6199.0,Financial Services,3 - Small
+OPRX,1448431,7389.0,Healthcare,3 - Small
+OPTT,1378140,4911.0,Industrials,1 - Nano
+OPTU,1702780,4841.0,Communication Services,5 - Large
+OPTX,1866816,3827.0,Technology,3 - Small
+OPXS,1397016,3827.0,Industrials,2 - Micro
+OPY,791963,6211.0,Financial Services,3 - Small
+ORA,1296445,4911.0,Utilities,4 - Mid
+ORBS,1892492,6199.0,Consumer Cyclical,3 - Small
+ORC,1518621,6798.0,Financial Services,3 - Small
+ORCL,1341439,7372.0,Technology,6 - Mega
+ORGO,1661181,2834.0,Healthcare,4 - Mid
+ORI,74260,6351.0,Financial Services,5 - Large
+ORIC,1796280,2834.0,Healthcare,3 - Small
+ORIQ,2044523,6770.0,Financial Services,2 - Micro
+ORKA,907654,2834.0,Healthcare,4 - Mid
+ORLY,898173,5531.0,Consumer Cyclical,5 - Large
+ORMP,1176309,2834.0,Healthcare,3 - Small
+ORN,1402829,1600.0,Industrials,3 - Small
+ORRF,826154,6022.0,Financial Services,3 - Small
+OSBC,357173,6022.0,Financial Services,3 - Small
+OSCR,1568651,6324.0,Healthcare,5 - Large
+OSG,874501,6351.0,Financial Services,3 - Small
+OSIS,1039065,3674.0,Technology,4 - Mid
+OSK,775158,3711.0,Industrials,5 - Large
+OSPN,1044777,7373.0,Technology,3 - Small
+OSPR,2113481,6770.0,Financial Services,3 - Small
+OSS,1394056,3571.0,Technology,3 - Small
+OSTX,1795091,2834.0,Healthcare,2 - Micro
+OSUR,1116463,3841.0,Healthcare,3 - Small
+OSW,1758488,7997.0,Consumer Cyclical,4 - Mid
+OTAI,2094076,6770.0,Financial Services,2 - Micro
+OTEX,1002638,7373.0,Technology,5 - Large
+OTGA,2077010,6770.0,Financial Services,3 - Small
+OTIS,1781335,3600.0,Industrials,5 - Large
+OTLK,1649989,2836.0,Healthcare,3 - Small
+OTTR,1466593,4911.0,Utilities,4 - Mid
+OUST,1816581,3569.0,Technology,4 - Mid
+OUT,1579877,6798.0,Real Estate,4 - Mid
+OVBC,894671,6022.0,Financial Services,2 - Micro
+OVID,1636651,2834.0,Healthcare,3 - Small
+OVLY,1431567,6022.0,Financial Services,2 - Micro
+OVV,1792580,1311.0,Energy,5 - Large
+OWL,1823945,6282.0,Financial Services,5 - Large
+OWLT,1816708,3829.0,Healthcare,3 - Small
+OXBR,1584831,6331.0,Financial Services,1 - Nano
+OXM,75288,2320.0,Consumer Cyclical,3 - Small
+OXSQ,1259429,6799.0,Financial Services,3 - Small
+OXY,797468,1311.0,Energy,5 - Large
+OYSE,2042182,6770.0,Financial Services,3 - Small
+OZ,1807046,6500.0,Real Estate,3 - Small
+OZK,1038205,6022.0,Financial Services,4 - Mid
+P,1474432,3572.0,Technology,5 - Large
+PAA,1070423,4610.0,Energy,5 - Large
+PAAC,2087446,6770.0,Financial Services,2 - Micro
+PAAI,894871,4841.0,Communication Services,3 - Small
+PACB,1299130,3826.0,Healthcare,4 - Mid
+PACH,2040381,6770.0,Financial Services,3 - Small
+PACK,1712463,2670.0,Consumer Cyclical,4 - Mid
+PACS,2001184,8051.0,Healthcare,4 - Mid
+PAG,1019849,5500.0,Consumer Cyclical,5 - Large
+PAGP,1581990,4610.0,Energy,4 - Mid
+PAHC,1069899,2834.0,Healthcare,4 - Mid
+PAII,2069238,6770.0,Financial Services,2 - Micro
+PAL,1998768,4700.0,Industrials,3 - Small
+PALI,1357459,2836.0,Healthcare,3 - Small
+PALO,2101562,6770.0,Financial Services,2 - Micro
+PAMT,798287,4213.0,Industrials,3 - Small
+PANL,1606909,4412.0,Industrials,3 - Small
+PANW,1327567,3577.0,Technology,6 - Mega
+PAR,708821,3578.0,Technology,4 - Mid
+PARA,1826011,7372.0,Technology,2 - Micro
+PARK,2069604,8090.0,Healthcare,2 - Micro
+PARR,821483,1311.0,Energy,4 - Mid
+PATH,1734722,7372.0,Technology,5 - Large
+PATK,76605,3714.0,Consumer Cyclical,4 - Mid
+PAVM,1624326,3841.0,Healthcare,3 - Small
+PAXG,2076561,6770.0,Financial Services,2 - Micro
+PAY,1841156,7389.0,Technology,4 - Mid
+PAYC,1590955,7372.0,Technology,5 - Large
+PAYO,1845815,7389.0,Technology,4 - Mid
+PAYS,1496443,7389.0,Technology,3 - Small
+PAYX,723531,8700.0,Industrials,5 - Large
+PB,1068851,6022.0,Financial Services,4 - Mid
+PBAM,1705284,6021.0,Financial Services,3 - Small
+PBF,1534504,2911.0,Energy,4 - Mid
+PBFS,1769663,6036.0,Financial Services,3 - Small
+PBH,1295947,2834.0,Healthcare,4 - Mid
+PBHC,1609065,6022.0,Financial Services,2 - Micro
+PBI,78814,3579.0,Industrials,5 - Large
+PBLS,1657677,2834.0,Healthcare,4 - Mid
+PBT,319654,6792.0,Energy,3 - Small
+PBYI,1401667,2834.0,Healthcare,4 - Mid
+PCAP,2056634,6770.0,Financial Services,3 - Small
+PCAR,75362,3711.0,Industrials,5 - Large
+PCB,1423869,6022.0,Financial Services,3 - Small
+PCG,1004980,4931.0,Utilities,5 - Large
+PCOR,1611052,7372.0,Technology,5 - Large
+PCSA,1533743,2834.0,Healthcare,2 - Micro
+PCT,1830033,2821.0,Industrials,4 - Mid
+PCTY,1591698,7372.0,Technology,5 - Large
+PCVX,1649094,2836.0,Healthcare,5 - Large
+PCYO,276720,4941.0,Utilities,3 - Small
+PD,1568100,7372.0,Technology,4 - Mid
+PDEX,788920,3841.0,Healthcare,2 - Micro
+PDFS,1120914,7372.0,Technology,4 - Mid
+PDLB,1874071,6035.0,Financial Services,3 - Small
+PDM,1042776,6512.0,Real Estate,4 - Mid
+PDSB,1472091,2834.0,Healthcare,3 - Small
+PDYN,1826681,7372.0,Technology,3 - Small
+PEB,1474098,6798.0,Real Estate,4 - Mid
+PEBK,1093672,6022.0,Financial Services,2 - Micro
+PEBO,318300,6022.0,Financial Services,3 - Small
+PECE,2088626,6770.0,Financial Services,2 - Micro
+PECO,1476204,6798.0,Real Estate,4 - Mid
+PED,1141197,1311.0,Energy,2 - Micro
+PEG,788784,4931.0,Utilities,5 - Large
+PEGA,1013857,7374.0,Technology,5 - Large
+PEN,1321732,3841.0,Healthcare,5 - Large
+PENG,1616533,3674.0,Technology,4 - Mid
+PENN,921738,7011.0,Consumer Cyclical,5 - Large
+PEP,77476,2080.0,Consumer Defensive,6 - Mega
+PEPG,1835597,2834.0,Healthcare,3 - Small
+PESI,891532,4955.0,Industrials,3 - Small
+PETS,1040130,5912.0,Consumer Defensive,3 - Small
+PEW,2051380,5940.0,Industrials,3 - Small
+PFE,78003,2834.0,Healthcare,6 - Mega
+PFG,1126328,6321.0,Financial Services,5 - Large
+PFGC,1618673,5141.0,Consumer Defensive,5 - Large
+PFIS,1056943,6021.0,Financial Services,3 - Small
+PFLT,1504619,6799.0,Financial Services,3 - Small
+PFS,1178970,6035.0,Financial Services,4 - Mid
+PFSA,1859807,3841.0,Healthcare,3 - Small
+PFSI,1745916,6162.0,Financial Services,4 - Mid
+PFX,1490349,6799.0,Financial Services,3 - Small
+PG,80424,2840.0,Consumer Defensive,6 - Mega
+PGAC,2030829,6770.0,Financial Services,2 - Micro
+PGC,1050743,6029.0,Financial Services,3 - Small
+PGEN,1356090,2834.0,Healthcare,4 - Mid
+PGNY,1551306,8090.0,Healthcare,4 - Mid
+PGR,80661,6331.0,Financial Services,5 - Large
+PH,76334,3490.0,Industrials,5 - Large
+PHAT,1783183,2834.0,Healthcare,3 - Small
+PHIN,1968915,3714.0,Consumer Cyclical,4 - Mid
+PHIO,1533040,2834.0,Healthcare,2 - Micro
+PHM,822416,1531.0,Consumer Cyclical,5 - Large
+PHR,1412408,7389.0,Healthcare,4 - Mid
+PHUN,1665300,7374.0,Technology,3 - Small
+PI,1114995,3679.0,Technology,4 - Mid
+PII,931015,3790.0,Consumer Cyclical,5 - Large
+PIII,1832511,8000.0,Healthcare,4 - Mid
+PINE,1786117,6798.0,Real Estate,3 - Small
+PINS,1506293,7370.0,Communication Services,5 - Large
+PIPR,1230245,6211.0,Financial Services,4 - Mid
+PJT,1626115,6282.0,Financial Services,4 - Mid
+PK,1617406,7011.0,Real Estate,4 - Mid
+PKBK,1315399,6022.0,Financial Services,3 - Small
+PKE,76267,3728.0,Industrials,3 - Small
+PKG,75677,2650.0,Consumer Cyclical,5 - Large
+PKOH,76282,3460.0,Industrials,3 - Small
+PL,1836833,3663.0,Industrials,5 - Large
+PLAB,810136,3674.0,Technology,4 - Mid
+PLAG,1117057,2030.0,Consumer Defensive,2 - Micro
+PLAY,1525769,5812.0,Communication Services,4 - Mid
+PLBC,1168455,6153.0,Financial Services,3 - Small
+PLBY,1803914,5900.0,Consumer Cyclical,3 - Small
+PLCI,2122392,6770.0,Financial Services,2 - Micro
+PLD,1045609,6798.0,Real Estate,5 - Large
+PLMK,2030482,6770.0,Financial Services,3 - Small
+PLMR,1761312,6331.0,Financial Services,4 - Mid
+PLNT,1637207,7997.0,Consumer Cyclical,4 - Mid
+PLOW,1287213,3531.0,Consumer Cyclical,3 - Small
+PLPC,80035,1623.0,Industrials,4 - Mid
+PLRX,1746473,2834.0,Healthcare,3 - Small
+PLSE,1625101,3841.0,Healthcare,4 - Mid
+PLTK,1828016,7374.0,Communication Services,5 - Large
+PLTR,1321655,7372.0,Technology,6 - Mega
+PLUG,1093691,3620.0,Industrials,5 - Large
+PLUN,2065661,6770.0,Financial Services,2 - Micro
+PLUR,1158780,2836.0,Healthcare,2 - Micro
+PLUS,1022408,5045.0,Technology,4 - Mid
+PLX,1006281,2836.0,Healthcare,4 - Mid
+PLXS,785786,3672.0,Technology,4 - Mid
+PLYX,2075320,2834.0,Healthcare,3 - Small
+PM,1413329,2111.0,Consumer Defensive,6 - Mega
+PMCB,1157075,2836.0,Healthcare,2 - Micro
+PMI,2030617,3841.0,Healthcare,3 - Small
+PMN,1374339,2834.0,Healthcare,2 - Micro
+PMT,1464423,6798.0,Financial Services,4 - Mid
+PMTR,2061473,6770.0,Financial Services,3 - Small
+PMTS,1641614,2750.0,Financial Services,3 - Small
+PMVP,1699382,2834.0,Healthcare,4 - Mid
+PNAQ,2123955,6770.0,Financial Services,2 - Micro
+PNBK,1098146,6021.0,Financial Services,3 - Small
+PNC,713676,6021.0,Financial Services,5 - Large
+PNFP,2082866,6021.0,Financial Services,5 - Large
+PNNT,1383414,6799.0,Financial Services,3 - Small
+PNR,77360,3550.0,Industrials,5 - Large
+PNRG,56868,1311.0,Energy,3 - Small
+PNTG,1766400,8000.0,Healthcare,3 - Small
+PNW,764622,4911.0,Utilities,5 - Large
+POCI,867840,3845.0,Healthcare,2 - Micro
+PODC,1940177,7370.0,Communication Services,2 - Micro
+PODD,1145197,3841.0,Healthcare,5 - Large
+POLA,1622345,3690.0,Industrials,2 - Micro
+POLE,2025341,6770.0,Financial Services,3 - Small
+PONO,2108164,6770.0,Financial Services,2 - Micro
+POOL,945841,5090.0,Industrials,5 - Large
+POR,784977,4911.0,Utilities,4 - Mid
+PORT,2148436,6770.0,Financial Services,2 - Micro
+POST,1530950,2040.0,Consumer Defensive,4 - Mid
+POWI,833640,3674.0,Technology,4 - Mid
+POWL,80420,3613.0,Industrials,5 - Large
+POWW,1015383,7389.0,Industrials,3 - Small
+PPC,802481,2015.0,Consumer Defensive,5 - Large
+PPCB,1517681,2834.0,Healthcare,1 - Nano
+PPG,79879,2851.0,Basic Materials,5 - Large
+PPHC,1903508,8742.0,Industrials,3 - Small
+PPIH,914122,3564.0,Industrials,2 - Micro
+PPL,922224,4911.0,Utilities,5 - Large
+PPLI,1800227,7370.0,Communication Services,5 - Large
+PPSI,1449792,3690.0,Industrials,2 - Micro
+PPTA,1526243,1040.0,Basic Materials,4 - Mid
+PR,1658566,1311.0,Energy,5 - Large
+PRAA,1185348,6153.0,Financial Services,4 - Mid
+PRAX,1689548,2834.0,Healthcare,5 - Large
+PRCH,1784535,6321.0,Technology,4 - Mid
+PRCT,1588978,3841.0,Healthcare,4 - Mid
+PRDO,1046568,8200.0,Consumer Defensive,4 - Mid
+PRG,1808834,7359.0,Industrials,4 - Mid
+PRGO,1585364,2834.0,Healthcare,5 - Large
+PRGS,876167,7372.0,Technology,4 - Mid
+PRHI,1502292,6331.0,Financial Services,2 - Micro
+PRI,1475922,6311.0,Financial Services,5 - Large
+PRIM,1361538,1623.0,Industrials,4 - Mid
+PRK,805676,6021.0,Financial Services,4 - Mid
+PRKS,1564902,7990.0,Consumer Cyclical,4 - Mid
+PRLB,1443669,3440.0,Industrials,4 - Mid
+PRLD,1678660,2834.0,Healthcare,4 - Mid
+PRM,1880319,2800.0,Basic Materials,4 - Mid
+PRMB,2042694,2080.0,Consumer Defensive,5 - Large
+PRME,1894562,2836.0,Healthcare,3 - Small
+PROK,1850270,2836.0,Healthcare,4 - Mid
+PROP,1162896,1311.0,Energy,2 - Micro
+PROV,1010470,6035.0,Financial Services,2 - Micro
+PRPL,1643953,2510.0,Consumer Cyclical,4 - Mid
+PRPO,1043961,3826.0,Healthcare,3 - Small
+PRSO,890394,3674.0,Technology,3 - Small
+PRSU,884219,7990.0,Consumer Cyclical,4 - Mid
+PRTA,1559053,2834.0,Healthcare,4 - Mid
+PRTH,1653558,7389.0,Technology,3 - Small
+PRTS,1378950,5531.0,Consumer Cyclical,3 - Small
+PRU,1137774,6311.0,Financial Services,5 - Large
+PRVA,1759655,8000.0,Healthcare,4 - Mid
+PS,2026053,6282.0,Financial Services,5 - Large
+PSA,1393311,6798.0,Real Estate,5 - Large
+PSBD,1794776,6211.0,Financial Services,3 - Small
+PSEC,1287032,6799.0,Financial Services,4 - Mid
+PSIX,1137091,3510.0,Industrials,4 - Mid
+PSMT,1041803,5331.0,Consumer Defensive,4 - Mid
+PSN,275880,7373.0,Technology,5 - Large
+PSTL,1759774,6798.0,Real Estate,3 - Small
+PSX,1534701,2911.0,Energy,5 - Large
+PTAC,2099095,6770.0,Financial Services,2 - Micro
+PTC,857005,7372.0,Technology,5 - Large
+PTCT,1070081,2834.0,Healthcare,4 - Mid
+PTEN,889900,1381.0,Energy,4 - Mid
+PTGX,1377121,2834.0,Healthcare,4 - Mid
+PTHS,1919246,2836.0,Healthcare,2 - Micro
+PTIV,1938109,6199.0,Financial Services,2 - Micro
+PTLO,1871509,5812.0,Consumer Cyclical,4 - Mid
+PTN,911216,2834.0,Healthcare,2 - Micro
+PTON,1639825,3949.0,Consumer Cyclical,5 - Large
+PTOR,2093912,6770.0,Financial Services,3 - Small
+PTRN,1811935,5961.0,Consumer Cyclical,4 - Mid
+PUBM,1422930,7370.0,Technology,4 - Mid
+PULM,1574235,2834.0,Healthcare,2 - Micro
+PUMP,1680247,1389.0,Energy,4 - Mid
+PURR,2078856,6199.0,Financial Services,4 - Mid
+PUSA,2009312,7997.0,Consumer Cyclical,2 - Micro
+PVH,78239,2320.0,Consumer Cyclical,5 - Large
+PVLA,1583648,2834.0,Healthcare,4 - Mid
+PW,1532619,6798.0,Real Estate,2 - Micro
+PWCM,1640384,6199.0,Financial Services,2 - Micro
+PWP,1777835,6199.0,Financial Services,4 - Mid
+PWR,1050915,1731.0,Industrials,5 - Large
+PXED,1600222,8200.0,Consumer Defensive,3 - Small
+PXLW,1040161,7372.0,Technology,3 - Small
+PYPL,1633917,7389.0,Financial Services,6 - Mega
+PYXS,1782223,2834.0,Healthcare,3 - Small
+PZG,1629210,1000.0,Basic Materials,2 - Micro
+PZZA,901491,5812.0,Consumer Cyclical,4 - Mid
+Q,2058873,3674.0,Technology,5 - Large
+QADR,2083217,6770.0,Financial Services,2 - Micro
+QBTS,1907982,7374.0,Technology,4 - Mid
+QCLS,1321834,2835.0,Healthcare,3 - Small
+QCOM,804328,3663.0,Technology,6 - Mega
+QCRH,906465,6022.0,Financial Services,3 - Small
+QDEL,1906324,2835.0,Healthcare,5 - Large
+QLEP,2102155,6770.0,Financial Services,3 - Small
+QLYS,1107843,7372.0,Technology,4 - Mid
+QMCI,1101433,7389.0,Financial Services,1 - Nano
+QMCO,709283,3572.0,Technology,4 - Mid
+QMLS,2084026,7374.0,Technology,2 - Micro
+QNBC,750558,6022.0,Financial Services,2 - Micro
+QNME,1996192,4731.0,Industrials,1 - Nano
+QNST,1117297,7389.0,Communication Services,3 - Small
+QNT,2110105,7373.0,Technology,5 - Large
+QRED,2085177,6770.0,Financial Services,2 - Micro
+QRHC,1442236,4953.0,Industrials,3 - Small
+QS,1811414,3690.0,Consumer Cyclical,5 - Large
+QSEA,2047455,6770.0,Financial Services,2 - Micro
+QSI,1816431,3829.0,Healthcare,3 - Small
+QSPC,2145371,3760.0,Industrials,3 - Small
+QSR,1618756,5812.0,Consumer Cyclical,5 - Large
+QTI,1844505,3845.0,Healthcare,2 - Micro
+QTRX,1503274,3826.0,Healthcare,4 - Mid
+QTTB,1661998,2834.0,Healthcare,3 - Small
+QTWO,1410384,7372.0,Technology,4 - Mid
+QUAD,1481792,2750.0,Industrials,4 - Mid
+QUBT,1758009,7372.0,Technology,4 - Mid
+QUIK,882508,3674.0,Technology,3 - Small
+QUIT,949858,2835.0,Healthcare,3 - Small
+QUMS,2070900,6770.0,Financial Services,2 - Micro
+QURE,1590560,2834.0,Healthcare,4 - Mid
+QVCG,1254699,5961.0,Consumer Cyclical,3 - Small
+QXL,797542,7372.0,Technology,2 - Micro
+QXO,1236275,5030.0,Industrials,5 - Large
+R,85961,7510.0,Industrials,5 - Large
+RAC,2047497,6770.0,Financial Services,3 - Small
+RACC,2118032,6770.0,Financial Services,2 - Micro
+RACD,2137777,6770.0,Financial Services,2 - Micro
+RACV,2137779,6770.0,Financial Services,
+RAIL,1320854,3743.0,Industrials,3 - Small
+RAIN,2028293,3590.0,Industrials,2 - Micro
+RAL,2041385,3823.0,Technology,4 - Mid
+RAND,81955,6799.0,Financial Services,2 - Micro
+RANG,2035644,6770.0,Financial Services,2 - Micro
+RANI,1856725,2834.0,Healthcare,3 - Small
+RAPP,2012593,2834.0,Healthcare,4 - Mid
+RARE,1515673,2834.0,Healthcare,5 - Large
+RAVE,718332,5140.0,Consumer Cyclical,2 - Micro
+RBA,1046102,7389.0,Industrials,5 - Large
+RBB,1499422,6022.0,Financial Services,3 - Small
+RBBN,1708055,7373.0,Communication Services,5 - Large
+RBC,1324948,3562.0,Industrials,5 - Large
+RBCAA,921557,6022.0,Financial Services,3 - Small
+RBKB,1751783,6036.0,Financial Services,2 - Micro
+RBLX,1315098,7372.0,Communication Services,5 - Large
+RBRK,1943896,7372.0,Technology,5 - Large
+RC,1527590,6798.0,Financial Services,3 - Small
+RCAT,748268,7372.0,Technology,3 - Small
+RCEL,1762303,3841.0,Healthcare,3 - Small
+RCKT,1281895,2834.0,Healthcare,4 - Mid
+RCKY,895456,3140.0,Consumer Cyclical,3 - Small
+RCL,884887,4400.0,Consumer Cyclical,5 - Large
+RCMT,700841,7363.0,Industrials,2 - Micro
+RCUS,1724521,2834.0,Healthcare,4 - Mid
+RDAC,2018145,6770.0,Financial Services,2 - Micro
+RDAG,2055459,6770.0,Financial Services,3 - Small
+RDDT,1713445,7374.0,Communication Services,5 - Large
+RDI,716634,7830.0,Communication Services,3 - Small
+RDN,890926,6351.0,Financial Services,4 - Mid
+RDNT,790526,8071.0,Healthcare,4 - Mid
+RDNW,1596961,7371.0,Consumer Cyclical,3 - Small
+RDVT,1720116,7372.0,Technology,3 - Small
+RDW,1819810,3760.0,Industrials,4 - Mid
+RDZN,1868640,6411.0,Technology,3 - Small
+REA,2095743,1000.0,Basic Materials,3 - Small
+REAL,1573221,5900.0,Consumer Cyclical,4 - Mid
+REAX,2136387,6531.0,Real Estate,3 - Small
+REBN,1707910,5812.0,Consumer Cyclical,1 - Nano
+REED,1140215,2086.0,Consumer Defensive,2 - Micro
+REF,1787117,2330.0,Consumer Cyclical,3 - Small
+REFI,1867949,6798.0,Financial Services,3 - Small
+REG,910606,6798.0,Real Estate,5 - Large
+REGN,872589,2834.0,Healthcare,5 - Large
+REI,1384195,1311.0,Energy,3 - Small
+REKR,1697851,3669.0,Technology,3 - Small
+RELL,355948,5065.0,Technology,3 - Small
+RELY,1782170,7389.0,Technology,4 - Mid
+RENT,1468327,5990.0,Consumer Cyclical,3 - Small
+RENX,1959023,4953.0,Real Estate,1 - Nano
+REPL,1737953,2836.0,Healthcare,4 - Mid
+REPX,1001614,1311.0,Energy,3 - Small
+RES,742278,1389.0,Energy,4 - Mid
+REVB,1810560,2834.0,Healthcare,2 - Micro
+REX,744187,2860.0,Basic Materials,3 - Small
+REXR,1571283,6798.0,Real Estate,5 - Large
+REYN,1786431,2673.0,Consumer Cyclical,4 - Mid
+REZI,1740332,5072.0,Industrials,4 - Mid
+RF,1281761,6021.0,Financial Services,5 - Large
+RFAI,2012807,6770.0,Financial Services,3 - Small
+RFAM,2091712,6770.0,Financial Services,2 - Micro
+RFIL,740664,3678.0,Industrials,2 - Micro
+RFL,1713863,2834.0,Real Estate,3 - Small
+RGA,898174,6311.0,Financial Services,5 - Large
+RGCO,1069533,4923.0,Utilities,2 - Micro
+RGEN,730272,2836.0,Healthcare,5 - Large
+RGLD,85535,6795.0,Basic Materials,5 - Large
+RGNX,1590877,2836.0,Healthcare,4 - Mid
+RGP,1084765,7389.0,Industrials,3 - Small
+RGR,95029,3480.0,Industrials,3 - Small
+RGS,716643,7200.0,Consumer Cyclical,4 - Mid
+RGTI,1838359,7371.0,Technology,5 - Large
+RH,1528849,5712.0,Consumer Cyclical,5 - Large
+RHI,315213,7363.0,Industrials,5 - Large
+RHLD,2039497,6199.0,Industrials,3 - Small
+RHP,1040829,6798.0,Real Estate,4 - Mid
+RIBB,2035016,6770.0,Financial Services,2 - Micro
+RICK,935419,5812.0,Consumer Cyclical,3 - Small
+RIG,1451505,1381.0,Energy,5 - Large
+RIGL,1034842,2834.0,Healthcare,3 - Small
+RILY,1464790,6282.0,Financial Services,4 - Mid
+RIME,923601,7373.0,Technology,2 - Micro
+RIOT,1167419,6199.0,Financial Services,5 - Large
+RITM,1556593,6798.0,Financial Services,4 - Mid
+RIVN,1874178,3711.0,Consumer Cyclical,5 - Large
+RJET,810332,4512.0,Industrials,3 - Small
+RJF,720005,6211.0,Financial Services,5 - Large
+RKDA,1469443,2080.0,Consumer Defensive,2 - Micro
+RKLB,1819994,3760.0,Industrials,5 - Large
+RKT,1805284,6162.0,Financial Services,5 - Large
+RKTO,1711786,2834.0,Technology,2 - Micro
+RL,1037038,2320.0,Consumer Cyclical,5 - Large
+RLAY,1812364,2836.0,Healthcare,4 - Mid
+RLGT,1171155,4731.0,Industrials,3 - Small
+RLI,84246,6331.0,Financial Services,4 - Mid
+RLJ,1511337,6798.0,Real Estate,4 - Mid
+RLMD,1553643,2834.0,Healthcare,3 - Small
+RM,1519401,6141.0,Financial Services,3 - Small
+RMBI,1767837,6022.0,Financial Services,2 - Micro
+RMBS,917273,3674.0,Technology,5 - Large
+RMCF,1616262,2060.0,Consumer Defensive,2 - Micro
+RMCO,1843656,6794.0,Financial Services,2 - Micro
+RMD,943819,3841.0,Healthcare,5 - Large
+RMIX,2094433,3272.0,Basic Materials,3 - Small
+RMNI,1635282,7389.0,Technology,3 - Small
+RMR,1644378,8742.0,Real Estate,4 - Mid
+RMTI,1041024,2834.0,Healthcare,3 - Small
+RMTX,1787297,2836.0,Healthcare,3 - Small
+RNA,2093101,2834.0,Healthcare,2 - Micro
+RNAC,1453687,2834.0,Healthcare,3 - Small
+RNAQ,2147219,6770.0,Financial Services,2 - Micro
+RNAZ,1829635,2834.0,Healthcare,2 - Micro
+RNG,1384905,7374.0,Technology,5 - Large
+RNGR,1699039,1389.0,Energy,3 - Small
+RNGT,2078653,6770.0,Financial Services,3 - Small
+RNR,913144,6331.0,Financial Services,5 - Large
+RNST,715072,6022.0,Financial Services,4 - Mid
+RNTX,1420565,2834.0,Healthcare,2 - Micro
+RNXT,1574094,3841.0,Healthcare,2 - Micro
+ROAD,1718227,1600.0,Industrials,4 - Mid
+ROC,2077709,7372.0,Technology,2 - Micro
+ROCK,912562,3310.0,Industrials,4 - Mid
+ROG,84748,2821.0,Technology,4 - Mid
+ROIV,1635088,2834.0,Healthcare,5 - Large
+ROK,1024478,3829.0,Industrials,5 - Large
+ROL,84839,7340.0,Consumer Cyclical,5 - Large
+ROLR,1947210,7900.0,Consumer Cyclical,2 - Micro
+ROOT,1788882,6331.0,Financial Services,4 - Mid
+ROP,882835,3823.0,Technology,5 - Large
+ROST,745732,5651.0,Consumer Cyclical,5 - Large
+RPAY,1720592,7389.0,Technology,4 - Mid
+RPC,1841968,6282.0,Financial Services,3 - Small
+RPD,1560327,7372.0,Technology,4 - Mid
+RPM,110621,2851.0,Basic Materials,5 - Large
+RPRX,1802768,2834.0,Healthcare,5 - Large
+RPT,1614806,6798.0,Financial Services,3 - Small
+RR,1963685,3569.0,Industrials,3 - Small
+RRBI,1071236,6022.0,Financial Services,3 - Small
+RRC,315852,1311.0,Energy,5 - Large
+RREV,2123969,6770.0,Financial Services,3 - Small
+RRGB,1171759,5812.0,Consumer Cyclical,3 - Small
+RRR,1653653,7011.0,Consumer Cyclical,4 - Mid
+RRX,82811,3569.0,Industrials,5 - Large
+RS,861884,5051.0,Basic Materials,5 - Large
+RSG,1060391,4953.0,Industrials,5 - Large
+RSI,1793659,7990.0,Consumer Cyclical,4 - Mid
+RSSS,1386301,7389.0,Technology,2 - Micro
+RSVR,1824403,7900.0,Communication Services,3 - Small
+RTAC,2035173,6770.0,Financial Services,3 - Small
+RTB,1419275,8742.0,Technology,3 - Small
+RTSN,2002988,2834.0,Healthcare,2 - Micro
+RTX,101829,3724.0,Industrials,6 - Mega
+RUM,1830081,7370.0,Technology,4 - Mid
+RUN,1469367,1700.0,Technology,5 - Large
+RUSHA,1012019,5500.0,Consumer Cyclical,4 - Mid
+RVLV,1746618,5961.0,Consumer Cyclical,4 - Mid
+RVMD,1628171,2836.0,Healthcare,5 - Large
+RVP,946563,3841.0,Healthcare,3 - Small
+RVSB,1041368,6035.0,Financial Services,2 - Micro
+RVTY,31791,3826.0,Healthcare,5 - Large
+RWAY,1653384,6199.0,Financial Services,3 - Small
+RWT,930236,6798.0,Financial Services,4 - Mid
+RXO,1929561,4700.0,Industrials,4 - Mid
+RXRX,1601830,2836.0,Healthcare,4 - Mid
+RXST,1111485,3851.0,Healthcare,4 - Mid
+RXT,1810019,7370.0,Technology,4 - Mid
+RYAM,1597672,2611.0,Basic Materials,3 - Small
+RYAN,1849253,6411.0,Financial Services,5 - Large
+RYM,1800637,700.0,Industrials,3 - Small
+RYN,52827,6798.0,Real Estate,4 - Mid
+RYTM,1649904,2834.0,Healthcare,4 - Mid
+RYZ,1481582,5051.0,Industrials,3 - Small
+RZLT,1509261,2834.0,Healthcare,3 - Small
+S,1583708,7372.0,Technology,5 - Large
+SAAQ,2091222,6770.0,Financial Services,3 - Small
+SABR,1597033,7370.0,Consumer Cyclical,4 - Mid
+SABS,1833214,2836.0,Healthcare,3 - Small
+SAC,2082844,6770.0,Financial Services,3 - Small
+SACH,1682220,6798.0,Financial Services,2 - Micro
+SAFE,1095651,6798.0,Real Estate,4 - Mid
+SAFT,1172052,6331.0,Financial Services,3 - Small
+SAGU,2083452,6770.0,Financial Services,2 - Micro
+SAH,1043509,5500.0,Consumer Cyclical,4 - Mid
+SAIA,1177702,4213.0,Industrials,5 - Large
+SAIC,1571123,7373.0,Technology,4 - Mid
+SAIL,2030781,7372.0,Technology,5 - Large
+SAM,949870,2082.0,Consumer Defensive,5 - Large
+SAMG,1549966,6282.0,Financial Services,3 - Small
+SAMO,2125567,6770.0,Financial Services,2 - Micro
+SANA,1770121,2836.0,Healthcare,4 - Mid
+SANM,897723,3672.0,Technology,5 - Large
+SAR,1377936,6799.0,Financial Services,3 - Small
+SARO,2025410,3724.0,Industrials,5 - Large
+SATL,1874315,3663.0,Industrials,3 - Small
+SBAC,1034054,6798.0,Real Estate,5 - Large
+SBC,1930313,8011.0,Industrials,3 - Small
+SBCF,730708,6022.0,Financial Services,4 - Mid
+SBET,1981535,6199.0,Financial Services,4 - Mid
+SBFG,767405,6022.0,Financial Services,2 - Micro
+SBFM,1402328,2834.0,Healthcare,1 - Nano
+SBGI,1971213,4833.0,Communication Services,4 - Mid
+SBH,1368458,5990.0,Consumer Cyclical,4 - Mid
+SBMT,2067674,1040.0,Basic Materials,2 - Micro
+SBRA,1492298,6798.0,Real Estate,4 - Mid
+SBSI,705432,6022.0,Financial Services,3 - Small
+SBUX,829224,5810.0,Consumer Cyclical,5 - Large
+SBXE,2081909,6770.0,Financial Services,3 - Small
+SCAT,2133239,6770.0,Financial Services,2 - Micro
+SCCO,1001838,1000.0,Basic Materials,5 - Large
+SCHL,866729,2731.0,Communication Services,4 - Mid
+SCHW,316709,6211.0,Financial Services,5 - Large
+SCI,89089,7200.0,Consumer Cyclical,5 - Large
+SCII,2076739,6770.0,Financial Services,2 - Micro
+SCL,94049,2840.0,Basic Materials,4 - Mid
+SCLX,1820190,2836.0,Healthcare,3 - Small
+SCM,1551901,6799.0,Financial Services,3 - Small
+SCNX,1382574,2834.0,Consumer Defensive,2 - Micro
+SCOR,1158172,7389.0,Communication Services,4 - Mid
+SCPQ,2083143,6770.0,Financial Services,2 - Micro
+SCQC,2131303,6770.0,Financial Services,2 - Micro
+SCSC,918965,5045.0,Technology,3 - Small
+SCTX,1853921,2836.0,Healthcare,3 - Small
+SCWO,933972,3621.0,Industrials,3 - Small
+SCYX,1178253,2834.0,Healthcare,2 - Micro
+SD,1349436,1311.0,Energy,3 - Small
+SDEV,1389545,6199.0,Financial Services,3 - Small
+SDGR,1490978,2834.0,Healthcare,4 - Mid
+SDHC,1982518,1531.0,Real Estate,3 - Small
+SDHI,2034037,6770.0,Financial Services,3 - Small
+SDOT,1701756,5810.0,Consumer Cyclical,2 - Micro
+SEAT,1856031,7990.0,Communication Services,4 - Mid
+SEB,88121,5150.0,Industrials,4 - Mid
+SECZ,2094496,6199.0,Technology,4 - Mid
+SEDG,1419612,3674.0,Technology,5 - Large
+SEER,1726445,3826.0,Healthcare,4 - Mid
+SEG,2009684,7990.0,Real Estate,3 - Small
+SEGG,1673481,7372.0,Consumer Cyclical,3 - Small
+SEI,1697500,3533.0,Energy,4 - Mid
+SEIC,350894,6211.0,Financial Services,5 - Large
+SELF,1031235,6798.0,Real Estate,2 - Micro
+SENEA,88948,2033.0,Consumer Defensive,3 - Small
+SENS,1616543,3823.0,Healthcare,3 - Small
+SEPN,1984086,2834.0,Healthcare,4 - Mid
+SER,1708599,2834.0,Healthcare,2 - Micro
+SERA,1534969,8071.0,Healthcare,3 - Small
+SERV,1832483,3569.0,Industrials,3 - Small
+SES,1819142,3690.0,Consumer Cyclical,4 - Mid
+SEV,1786471,3711.0,Consumer Cyclical,3 - Small
+SEZL,1662991,7389.0,Financial Services,4 - Mid
+SF,720672,6211.0,Financial Services,5 - Large
+SFBC,1541119,6035.0,Financial Services,2 - Micro
+SFBS,1430723,6022.0,Financial Services,4 - Mid
+SFD,91388,2011.0,Consumer Defensive,5 - Large
+SFIX,1576942,5961.0,Consumer Cyclical,5 - Large
+SFM,1575515,5411.0,Consumer Defensive,5 - Large
+SFNC,90498,6021.0,Financial Services,4 - Mid
+SFST,1090009,6021.0,Financial Services,3 - Small
+SG,1477815,5812.0,Consumer Cyclical,4 - Mid
+SGA,886136,4832.0,Communication Services,3 - Small
+SGC,95574,2300.0,Consumer Cyclical,3 - Small
+SGHT,1531177,3841.0,Healthcare,3 - Small
+SGI,1206264,2510.0,Consumer Cyclical,5 - Large
+SGLY,1422892,4731.0,Industrials,3 - Small
+SGMT,1400118,2834.0,Healthcare,3 - Small
+SGP,1778922,3841.0,Healthcare,3 - Small
+SGRY,1638833,8062.0,Healthcare,4 - Mid
+SGU,1002590,5990.0,Energy,3 - Small
+SHAK,1620533,5810.0,Consumer Cyclical,4 - Mid
+SHAZ,2068385,7374.0,Technology,4 - Mid
+SHBI,1035092,6021.0,Financial Services,3 - Small
+SHC,1822479,8090.0,Healthcare,4 - Mid
+SHEN,354963,4813.0,Communication Services,4 - Mid
+SHIM,1887944,1600.0,Industrials,2 - Micro
+SHLS,1831651,3674.0,Technology,4 - Mid
+SHO,1295810,7011.0,Real Estate,4 - Mid
+SHOE,895447,5661.0,Consumer Cyclical,3 - Small
+SHOO,913241,3140.0,Consumer Cyclical,4 - Mid
+SHOT,2104879,6770.0,Financial Services,2 - Micro
+SHPH,1757499,2834.0,Healthcare,2 - Micro
+SHW,89800,5200.0,Basic Materials,5 - Large
+SI,1699350,3841.0,Healthcare,3 - Small
+SIBN,1459839,3841.0,Healthcare,3 - Small
+SIDU,1879726,4812.0,Industrials,3 - Small
+SIEB,65596,6211.0,Financial Services,3 - Small
+SIF,90168,3724.0,Industrials,2 - Micro
+SIG,832988,5944.0,Consumer Cyclical,5 - Large
+SIGA,1010086,2834.0,Healthcare,3 - Small
+SIGI,230557,6331.0,Financial Services,4 - Mid
+SILO,1514183,2834.0,Healthcare,1 - Nano
+SIMA,2014982,6770.0,Financial Services,3 - Small
+SINT,1269026,3841.0,Healthcare,2 - Micro
+SION,2036042,2834.0,Healthcare,4 - Mid
+SIRI,908937,4832.0,Communication Services,5 - Large
+SITE,1650729,5040.0,Industrials,5 - Large
+SITM,1451809,3674.0,Technology,5 - Large
+SJM,91419,2033.0,Consumer Defensive,5 - Large
+SKIL,1774675,7372.0,Consumer Defensive,3 - Small
+SKIN,1818093,3841.0,Consumer Defensive,4 - Mid
+SKT,899715,6798.0,Real Estate,4 - Mid
+SKWD,1519449,6331.0,Financial Services,4 - Mid
+SKY,90896,2451.0,Consumer Cyclical,4 - Mid
+SKYA,1737995,6199.0,Technology,2 - Micro
+SKYD,2041610,4833.0,Communication Services,5 - Large
+SKYE,1516551,2834.0,Healthcare,3 - Small
+SKYH,1823587,6500.0,Real Estate,3 - Small
+SKYQ,1812447,4955.0,Energy,1 - Nano
+SKYW,793733,4512.0,Industrials,4 - Mid
+SKYX,1598981,3640.0,Industrials,3 - Small
+SLAB,1038074,3674.0,Technology,4 - Mid
+SLB,87347,1389.0,Energy,5 - Large
+SLDB,1707502,2836.0,Healthcare,3 - Small
+SLDE,1886428,6331.0,Financial Services,4 - Mid
+SLDP,1844862,3690.0,Industrials,4 - Mid
+SLG,1040971,6798.0,Real Estate,5 - Large
+SLGN,849869,3411.0,Consumer Cyclical,4 - Mid
+SLM,1032033,6141.0,Financial Services,5 - Large
+SLND,1883814,1600.0,Industrials,3 - Small
+SLNG,1043186,4924.0,Energy,2 - Micro
+SLNH,64463,6199.0,Financial Services,3 - Small
+SLQT,1794783,6411.0,Financial Services,4 - Mid
+SLRC,1418076,6799.0,Financial Services,3 - Small
+SLS,1390478,2834.0,Healthcare,4 - Mid
+SLSN,883107,2844.0,Consumer Defensive,3 - Small
+SLTE,1680581,2834.0,Healthcare,3 - Small
+SLVM,1856485,2621.0,Basic Materials,4 - Mid
+SLXN,2022416,2836.0,Healthcare,2 - Micro
+SM,893538,1311.0,Energy,4 - Mid
+SMA,1585389,6798.0,Real Estate,4 - Mid
+SMBC,916907,6036.0,Financial Services,3 - Small
+SMBK,1038773,6021.0,Financial Services,3 - Small
+SMC,2024218,4922.0,Energy,4 - Mid
+SMCI,1375365,3571.0,Technology,5 - Large
+SMG,825542,2870.0,Basic Materials,5 - Large
+SMHI,1690334,4412.0,Industrials,3 - Small
+SMID,924719,3272.0,Basic Materials,2 - Micro
+SMMT,1599298,2834.0,Healthcare,5 - Large
+SMP,93389,3714.0,Consumer Cyclical,3 - Small
+SMPL,1702744,2000.0,Consumer Defensive,4 - Mid
+SMR,1822966,3443.0,Industrials,5 - Large
+SMRT,1837014,7373.0,Technology,4 - Mid
+SMSI,948708,7372.0,Technology,3 - Small
+SMTC,88941,3674.0,Technology,5 - Large
+SMTI,714256,3842.0,Healthcare,3 - Small
+SMTK,1817760,3674.0,Technology,1 - Nano
+SMXT,1519472,1700.0,Technology,3 - Small
+SN,1957132,3630.0,Consumer Cyclical,5 - Large
+SNA,91440,3420.0,Industrials,5 - Large
+SNAL,1886894,7372.0,Communication Services,2 - Micro
+SNAP,1564408,7370.0,Communication Services,5 - Large
+SND,1529628,1400.0,Energy,3 - Small
+SNDA,1043000,8050.0,Healthcare,4 - Mid
+SNDK,2023554,3572.0,Technology,6 - Mega
+SNDR,1692063,4213.0,Industrials,4 - Mid
+SNDX,1395937,2834.0,Healthcare,4 - Mid
+SNES,1680378,2870.0,Basic Materials,2 - Micro
+SNEX,913760,6200.0,Financial Services,4 - Mid
+SNFCA,318673,6199.0,Financial Services,2 - Micro
+SNGX,812796,2834.0,Healthcare,2 - Micro
+SNOA,1367083,3841.0,Healthcare,2 - Micro
+SNOW,1640147,7372.0,Technology,5 - Large
+SNPS,883241,7372.0,Technology,5 - Large
+SNTI,1854270,2836.0,Healthcare,3 - Small
+SNWV,1417663,3841.0,Healthcare,3 - Small
+SNX,1177394,5045.0,Technology,5 - Large
+SO,92122,4911.0,Utilities,5 - Large
+SOAR,1853070,4522.0,Industrials,3 - Small
+SOC,1831481,1311.0,Energy,4 - Mid
+SOCA,2065948,6770.0,Financial Services,2 - Micro
+SOFI,1818874,6199.0,Financial Services,5 - Large
+SOLS,2064953,2800.0,Basic Materials,5 - Large
+SOLV,1964738,3841.0,Healthcare,5 - Large
+SON,91767,2650.0,Consumer Cyclical,4 - Mid
+SONM,1178697,3661.0,Technology,2 - Micro
+SONO,1314727,3651.0,Technology,4 - Mid
+SORN,2086263,6770.0,Financial Services,3 - Small
+SOTK,806172,3559.0,Technology,2 - Micro
+SOUL,2025608,6770.0,Financial Services,3 - Small
+SOUN,1840856,7372.0,Technology,4 - Mid
+SOWG,1490161,2000.0,Consumer Defensive,2 - Micro
+SPAI,2011208,7372.0,Industrials,2 - Micro
+SPB,109177,3690.0,Consumer Defensive,4 - Mid
+SPCE,1706946,4700.0,Industrials,5 - Large
+SPCX,1181412,7370.0,Industrials,6 - Mega
+SPEG,2028735,6770.0,Financial Services,2 - Micro
+SPFI,1163668,6022.0,Financial Services,3 - Small
+SPG,1063761,6798.0,Real Estate,5 - Large
+SPGI,64040,7320.0,Financial Services,5 - Large
+SPH,1005210,5900.0,Utilities,4 - Mid
+SPHR,1795250,7900.0,Communication Services,4 - Mid
+SPIR,1816017,4899.0,Industrials,4 - Mid
+SPNT,1576018,6331.0,Financial Services,4 - Mid
+SPOK,1289945,4812.0,Healthcare,3 - Small
+SPRB,1683553,2834.0,Healthcare,3 - Small
+SPRO,1701108,2834.0,Healthcare,3 - Small
+SPRU,1772720,4911.0,Technology,4 - Mid
+SPRY,1671858,2834.0,Healthcare,3 - Small
+SPSC,1092699,7372.0,Technology,4 - Mid
+SPT,1517375,7372.0,Technology,4 - Mid
+SPTX,2042347,2834.0,Healthcare,3 - Small
+SPWH,1132105,5940.0,Consumer Cyclical,3 - Small
+SPWR,1838987,1700.0,Technology,3 - Small
+SPXC,88205,3540.0,Industrials,5 - Large
+SQFT,1080657,6798.0,Real Estate,1 - Nano
+SR,1126956,4924.0,Utilities,4 - Mid
+SRBK,1951276,6036.0,Financial Services,2 - Micro
+SRCE,34782,6022.0,Financial Services,4 - Mid
+SRE,1032208,4932.0,Utilities,5 - Large
+SRFM,1936224,4522.0,Industrials,2 - Micro
+SRG,1628063,6500.0,Real Estate,3 - Small
+SRI,1043337,3714.0,Consumer Cyclical,3 - Small
+SRPT,873303,2834.0,Healthcare,5 - Large
+SRRK,1727196,2836.0,Healthcare,4 - Mid
+SRTA,1779128,4700.0,Healthcare,3 - Small
+SRTM,1879403,6531.0,Real Estate,1 - Nano
+SRTS,1494891,3841.0,Healthcare,2 - Micro
+SRXH,1471727,2080.0,Healthcare,2 - Micro
+SRZN,1824893,2836.0,Healthcare,3 - Small
+SSAC,2081300,6770.0,Financial Services,2 - Micro
+SSB,764038,6022.0,Financial Services,5 - Large
+SSD,920371,3420.0,Basic Materials,4 - Mid
+SSEA,2059165,6770.0,Financial Services,2 - Micro
+SSII,1676163,3841.0,Healthcare,3 - Small
+SSMR,2091017,1040.0,Basic Materials,4 - Mid
+SSNC,1402436,7372.0,Technology,5 - Large
+SSP,832428,4833.0,Communication Services,4 - Mid
+SSRM,921638,6795.0,Basic Materials,4 - Mid
+SSTK,1549346,7374.0,Communication Services,4 - Mid
+ST,1477294,3823.0,Technology,4 - Mid
+STAA,718937,3851.0,Healthcare,4 - Mid
+STAG,1479094,6798.0,Real Estate,4 - Mid
+STBA,719220,6022.0,Financial Services,3 - Small
+STC,94344,6361.0,Financial Services,4 - Mid
+STDN,2086716,2810.0,Basic Materials,4 - Mid
+STE,1757898,3842.0,Healthcare,5 - Large
+STEP,1796022,6282.0,Financial Services,4 - Mid
+STEX,1530766,6200.0,Healthcare,2 - Micro
+STGW,876883,7311.0,Communication Services,4 - Mid
+STHO,1953366,6519.0,Real Estate,2 - Micro
+STI,1881551,3690.0,Industrials,3 - Small
+STIM,1227636,3841.0,Healthcare,3 - Small
+STKS,1399520,5812.0,Consumer Cyclical,3 - Small
+STLD,1022671,3312.0,Basic Materials,5 - Large
+STLN,1799191,8011.0,Healthcare,3 - Small
+STOK,1623526,2834.0,Healthcare,4 - Mid
+STRA,1013934,8200.0,Consumer Defensive,4 - Mid
+STRL,874238,1600.0,Industrials,5 - Large
+STRO,1382101,2836.0,Healthcare,3 - Small
+STRR,1210708,7363.0,Industrials,3 - Small
+STRT,933034,3714.0,Consumer Cyclical,3 - Small
+STRW,1782430,6798.0,Real Estate,2 - Micro
+STRZ,929351,7812.0,Communication Services,3 - Small
+STT,93751,6022.0,Financial Services,5 - Large
+STTK,1680367,2834.0,Healthcare,4 - Mid
+STUB,1337634,7990.0,Communication Services,4 - Mid
+STWD,1465128,6798.0,Financial Services,4 - Mid
+STX,1137789,3572.0,Technology,5 - Large
+STXS,1289340,3845.0,Healthcare,3 - Small
+STZ,16918,2080.0,Consumer Defensive,5 - Large
+SUI,912593,6798.0,Real Estate,5 - Large
+SUIG,1425355,6199.0,Financial Services,3 - Small
+SUJA,1934114,2080.0,Consumer Defensive,3 - Small
+SUMA,2105838,6770.0,Financial Services,2 - Micro
+SUN,1552275,2911.0,Energy,5 - Large
+SUNB,2083785,7359.0,Industrials,5 - Large
+SUNC,2089661,2911.0,Energy,4 - Mid
+SUNE,22701,3674.0,Technology,2 - Micro
+SUNS,2012706,6798.0,Financial Services,2 - Micro
+SUPA,1621672,7373.0,Communication Services,2 - Micro
+SURG,1392694,4813.0,Communication Services,2 - Micro
+SVAQ,2085659,6770.0,Financial Services,2 - Micro
+SVC,945394,6798.0,Real Estate,4 - Mid
+SVCC,2033593,6770.0,Financial Services,2 - Micro
+SVCO,1943289,7372.0,Technology,3 - Small
+SVIA,2076163,6199.0,Financial Services,3 - Small
+SVIV,2098242,6770.0,Financial Services,3 - Small
+SVRA,1160308,2834.0,Healthcare,3 - Small
+SVV,1883313,5900.0,Consumer Cyclical,4 - Mid
+SW,2005951,2650.0,Consumer Cyclical,5 - Large
+SWAG,1872525,7311.0,Communication Services,2 - Micro
+SWBI,1092796,3480.0,Industrials,3 - Small
+SWIM,1833197,3089.0,Industrials,4 - Mid
+SWK,93556,3420.0,Industrials,5 - Large
+SWKS,4127,3674.0,Technology,5 - Large
+SWMR,2092574,7372.0,Technology,3 - Small
+SWRD,1795851,6153.0,Financial Services,3 - Small
+SWX,1692115,4923.0,Utilities,4 - Mid
+SXC,1514705,3312.0,Basic Materials,3 - Small
+SXI,310354,3580.0,Industrials,4 - Mid
+SXT,310142,2860.0,Basic Materials,4 - Mid
+SXTP,1946563,2834.0,Healthcare,1 - Nano
+SYBT,835324,6022.0,Financial Services,4 - Mid
+SYF,1601712,6199.0,Financial Services,5 - Large
+SYK,310764,3841.0,Healthcare,5 - Large
+SYM,1837240,3569.0,Industrials,5 - Large
+SYNA,817720,3674.0,Technology,5 - Large
+SYPR,864240,3823.0,Consumer Cyclical,3 - Small
+SYRE,1636282,2834.0,Healthcare,4 - Mid
+SYY,96021,5140.0,Consumer Defensive,5 - Large
+SZZL,2030663,6770.0,Financial Services,3 - Small
+T,732717,4813.0,Communication Services,6 - Mega
+TACH,2009183,6770.0,Financial Services,3 - Small
+TACO,2033122,6770.0,Financial Services,3 - Small
+TACT,1017303,3577.0,Technology,3 - Small
+TALO,1724965,1311.0,Energy,4 - Mid
+TAOX,1571934,6199.0,Financial Services,2 - Micro
+TAP,24545,2082.0,Consumer Defensive,5 - Large
+TARA,1359931,2836.0,Healthcare,3 - Small
+TARS,1819790,2836.0,Healthcare,4 - Mid
+TASK,1829864,7374.0,Technology,4 - Mid
+TAVI,2020385,6770.0,Financial Services,2 - Micro
+TAYD,96536,3569.0,Industrials,2 - Micro
+TBBK,1295401,6021.0,Financial Services,4 - Mid
+TBCH,1493761,3669.0,Technology,3 - Small
+TBCV,2140030,6770.0,Financial Services,3 - Small
+TBI,768899,7363.0,Industrials,3 - Small
+TBLA,1840502,7370.0,Communication Services,4 - Mid
+TBN,1997652,1311.0,Energy,3 - Small
+TCBK,356171,6022.0,Financial Services,3 - Small
+TCBS,1849466,6036.0,Financial Services,2 - Micro
+TCBX,1781730,6036.0,Financial Services,3 - Small
+TCGX,2137965,6770.0,Financial Services,2 - Micro
+TCI,733590,6798.0,Real Estate,3 - Small
+TCMD,1027838,3841.0,Healthcare,3 - Small
+TCPC,1370755,6799.0,Financial Services,3 - Small
+TCRT,1107421,2834.0,Healthcare,3 - Small
+TCRX,1783328,2836.0,Healthcare,3 - Small
+TCX,909494,7374.0,Technology,3 - Small
+TCXB,2149916,6770.0,Financial Services,2 - Micro
+TDAC,1926599,6770.0,Financial Services,2 - Micro
+TDAY,1579684,2711.0,Communication Services,3 - Small
+TDC,816761,7372.0,Technology,5 - Large
+TDG,1260221,3728.0,Industrials,5 - Large
+TDOC,1477449,8011.0,Healthcare,5 - Large
+TDS,1051512,4813.0,Communication Services,4 - Mid
+TDUP,1484778,5961.0,Consumer Cyclical,4 - Mid
+TDW,98222,4400.0,Energy,4 - Mid
+TDWD,2076616,6770.0,Financial Services,2 - Micro
+TDY,1094285,3812.0,Technology,5 - Large
+TE,1992243,3674.0,Industrials,4 - Mid
+TEAD,1454938,7370.0,Communication Services,3 - Small
+TEAM,1650372,7372.0,Technology,5 - Large
+TECX,1681087,2836.0,Healthcare,3 - Small
+TEL,1385157,5065.0,Technology,5 - Large
+TELA,1561921,3841.0,Healthcare,2 - Micro
+TELO,1971532,2834.0,Healthcare,2 - Micro
+TEM,1717115,7370.0,Healthcare,5 - Large
+TENB,1660280,7372.0,Technology,4 - Mid
+TENX,34956,2834.0,Healthcare,3 - Small
+TER,97210,3825.0,Technology,5 - Large
+TEVA,818686,2834.0,Healthcare,5 - Large
+TEX,97216,3537.0,Industrials,4 - Mid
+TFC,92230,6021.0,Financial Services,5 - Large
+TFIN,1539638,6022.0,Financial Services,4 - Mid
+TFSL,1381668,6035.0,Financial Services,4 - Mid
+TFX,96943,3841.0,Healthcare,5 - Large
+TG,850429,3350.0,Industrials,3 - Small
+TGEN,1537435,3585.0,Industrials,2 - Micro
+TGLS,1534675,3211.0,Basic Materials,4 - Mid
+TGT,27419,5331.0,Consumer Defensive,5 - Large
+TGTX,1001316,2834.0,Healthcare,4 - Mid
+TH,1712189,7000.0,Industrials,4 - Mid
+THC,70318,8062.0,Healthcare,5 - Large
+THEO,2080216,6770.0,Financial Services,2 - Micro
+THFF,714562,6022.0,Financial Services,3 - Small
+THG,944695,6331.0,Financial Services,4 - Mid
+THM,1134115,1000.0,Basic Materials,3 - Small
+THO,730263,3716.0,Consumer Cyclical,4 - Mid
+THRM,903129,3714.0,Consumer Cyclical,4 - Mid
+THRY,1556739,7310.0,Communication Services,3 - Small
+TIC,2032966,7389.0,Industrials,4 - Mid
+TIL,1789769,2836.0,Healthcare,4 - Mid
+TILE,715787,2273.0,Industrials,4 - Mid
+TIPT,1393726,6331.0,Financial Services,3 - Small
+TISI,318833,7600.0,Industrials,3 - Small
+TITN,1409171,5990.0,Industrials,3 - Small
+TJX,109198,5651.0,Consumer Cyclical,5 - Large
+TKNO,1850902,2835.0,Healthcare,3 - Small
+TKO,1973266,7900.0,Communication Services,5 - Large
+TKR,98362,3562.0,Industrials,5 - Large
+TLAC,2128462,6770.0,Financial Services,2 - Micro
+TLF,909724,3100.0,Consumer Cyclical,2 - Micro
+TLN,1622536,4911.0,Utilities,5 - Large
+TLNC,2073340,6770.0,Financial Services,3 - Small
+TLPH,1427925,2834.0,Healthcare,3 - Small
+TLRY,1731348,2833.0,Healthcare,5 - Large
+TLS,320121,7373.0,Technology,4 - Mid
+TLSI,1826667,3841.0,Healthcare,3 - Small
+TLYS,1524025,5600.0,Consumer Cyclical,3 - Small
+TMC,1798562,1000.0,Basic Materials,4 - Mid
+TMCI,1630627,3841.0,Healthcare,3 - Small
+TMDX,1756262,3845.0,Healthcare,4 - Mid
+TMO,97745,3829.0,Healthcare,6 - Mega
+TMP,1005817,6022.0,Financial Services,3 - Small
+TMQ,1543418,1040.0,Basic Materials,3 - Small
+TMS,2048951,5900.0,Financial Services,3 - Small
+TMTS,2097364,6770.0,Financial Services,3 - Small
+TMUS,1283699,4812.0,Communication Services,6 - Mega
+TNC,97134,3580.0,Industrials,4 - Mid
+TNDM,1438133,3841.0,Healthcare,4 - Mid
+TNET,937098,7389.0,Industrials,4 - Mid
+TNGX,1819133,2834.0,Healthcare,4 - Mid
+TNL,1361658,7011.0,Consumer Cyclical,5 - Large
+TNON,1560293,3841.0,Healthcare,1 - Nano
+TNXP,1430306,2834.0,Healthcare,3 - Small
+TNYA,1858848,2836.0,Healthcare,3 - Small
+TOL,794170,1531.0,Consumer Cyclical,5 - Large
+TOMZ,314227,2860.0,Industrials,2 - Micro
+TONT,1897463,7900.0,Financial Services,3 - Small
+TONX,1566610,6199.0,Technology,2 - Micro
+TOON,1355848,7812.0,Communication Services,3 - Small
+TOPP,1960847,4210.0,Industrials,1 - Nano
+TOST,1650164,7374.0,Technology,5 - Large
+TOVX,894158,2834.0,Healthcare,2 - Micro
+TPB,1290677,2100.0,Consumer Defensive,4 - Mid
+TPC,77543,1540.0,Industrials,4 - Mid
+TPCS,1328792,3440.0,Industrials,2 - Micro
+TPET,1898766,1311.0,Energy,1 - Nano
+TPG,1880661,6282.0,Financial Services,5 - Large
+TPL,1811074,6792.0,Energy,5 - Large
+TPR,1116132,3100.0,Consumer Cyclical,5 - Large
+TPST,1544227,2834.0,Healthcare,3 - Small
+TPVG,1580345,6799.0,Financial Services,3 - Small
+TR,98677,2060.0,Consumer Defensive,4 - Mid
+TRAD,2085485,6770.0,Financial Services,2 - Micro
+TRAK,50471,7374.0,Technology,3 - Small
+TRAW,1130598,2834.0,Healthcare,3 - Small
+TRAX,2091349,2834.0,Healthcare,3 - Small
+TRC,96869,6500.0,Industrials,3 - Small
+TRDA,1689375,2834.0,Healthcare,3 - Small
+TREE,1434621,6163.0,Financial Services,4 - Mid
+TREX,1069878,2400.0,Industrials,5 - Large
+TRGP,1389170,4922.0,Energy,5 - Large
+TRGS,2098780,6770.0,Financial Services,2 - Micro
+TRIN,1786108,6799.0,Financial Services,3 - Small
+TRIP,1526520,7370.0,Consumer Cyclical,5 - Large
+TRLN,1162194,2834.0,Healthcare,3 - Small
+TRLV,1754195,2833.0,Healthcare,4 - Mid
+TRMB,864749,3829.0,Technology,5 - Large
+TRMK,36146,6021.0,Financial Services,4 - Mid
+TRN,99780,3743.0,Industrials,4 - Mid
+TRNO,1476150,6500.0,Real Estate,4 - Mid
+TRNR,1785056,3600.0,Consumer Cyclical,2 - Micro
+TRNS,99302,3825.0,Industrials,3 - Small
+TRON,1956744,6199.0,Consumer Cyclical,3 - Small
+TROW,1113169,6282.0,Financial Services,5 - Large
+TROX,1530804,2810.0,Basic Materials,4 - Mid
+TRS,842633,3460.0,Consumer Cyclical,3 - Small
+TRST,357301,6022.0,Financial Services,3 - Small
+TRT,732026,3559.0,Technology,2 - Micro
+TRTX,1630472,6798.0,Financial Services,3 - Small
+TRU,1552033,7320.0,Industrials,5 - Large
+TRUG,1857086,3949.0,Communication Services,2 - Micro
+TRUP,1371285,6324.0,Financial Services,4 - Mid
+TRV,86312,6331.0,Financial Services,5 - Large
+TRVI,1563880,2834.0,Healthcare,4 - Mid
+TRXB,2139097,2836.0,Healthcare,3 - Small
+TSBK,1046050,6036.0,Financial Services,3 - Small
+TSCO,916365,5200.0,Consumer Cyclical,5 - Large
+TSGB,1905956,7389.0,Technology,1 - Nano
+TSHA,1806310,2836.0,Healthcare,4 - Mid
+TSLA,1318605,3711.0,Consumer Cyclical,6 - Mega
+TSLX,1508655,6799.0,Financial Services,4 - Mid
+TSN,100493,2015.0,Consumer Defensive,5 - Large
+TSQ,1499832,4832.0,Communication Services,2 - Micro
+TSSI,1320760,8742.0,Technology,3 - Small
+TT,1466258,3822.0,Industrials,5 - Large
+TTAN,1638826,7372.0,Technology,5 - Large
+TTC,737758,3524.0,Industrials,5 - Large
+TTD,1671933,7370.0,Technology,5 - Large
+TTEC,1013880,7363.0,Technology,4 - Mid
+TTEK,831641,8711.0,Industrials,5 - Large
+TTGT,2018064,4822.0,Technology,4 - Mid
+TTI,844965,1311.0,Energy,4 - Mid
+TTMI,1116942,3672.0,Technology,5 - Large
+TTRX,2023016,2834.0,Healthcare,3 - Small
+TTWO,946581,7372.0,Communication Services,5 - Large
+TULP,875355,100.0,Consumer Defensive,2 - Micro
+TUSK,1679268,1389.0,Industrials,3 - Small
+TVA,2033991,6770.0,Financial Services,3 - Small
+TVAI,1872228,6770.0,Financial Services,2 - Micro
+TVGN,1860871,2836.0,Healthcare,3 - Small
+TVIV,2096755,6770.0,Financial Services,2 - Micro
+TVRD,1346830,2834.0,Healthcare,3 - Small
+TVTX,1438533,2834.0,Healthcare,4 - Mid
+TW,1758730,6200.0,Financial Services,5 - Large
+TWAV,746210,7370.0,Financial Services,2 - Micro
+TWFG,2007596,6411.0,Financial Services,3 - Small
+TWI,899751,3312.0,Industrials,3 - Small
+TWIN,100378,3560.0,Industrials,3 - Small
+TWLO,1447669,7372.0,Communication Services,5 - Large
+TWLV,2052243,6770.0,Financial Services,2 - Micro
+TWST,1581280,2836.0,Healthcare,5 - Large
+TXCP,1077428,6022.0,Financial Services,4 - Mid
+TXG,1770787,3826.0,Healthcare,5 - Large
+TXMD,25743,2834.0,Healthcare,3 - Small
+TXN,97476,3674.0,Technology,6 - Mega
+TXNM,1108426,4911.0,Utilities,4 - Mid
+TXO,1559432,1311.0,Energy,3 - Small
+TXRH,1289460,5812.0,Consumer Cyclical,5 - Large
+TXT,217346,3720.0,Industrials,5 - Large
+TYGO,1855447,3674.0,Technology,3 - Small
+TYL,860731,7372.0,Technology,5 - Large
+TYRA,1863127,2834.0,Healthcare,4 - Mid
+TZOO,1133311,7310.0,Communication Services,3 - Small
+U,1810806,7372.0,Technology,5 - Large
+UAA,1336917,2300.0,Consumer Cyclical,5 - Large
+UAC,2098669,6770.0,Financial Services,2 - Micro
+UAL,100517,4512.0,Industrials,5 - Large
+UAMY,101538,3330.0,Basic Materials,3 - Small
+UAN,1425292,2870.0,Basic Materials,4 - Mid
+UAVS,8504,3721.0,Technology,3 - Small
+UBCP,731653,6022.0,Financial Services,2 - Micro
+UBER,1543151,7389.0,Technology,6 - Mega
+UBSI,729986,6022.0,Financial Services,4 - Mid
+UCB,857855,6022.0,Financial Services,4 - Mid
+UCFI,1901203,2000.0,Consumer Defensive,2 - Micro
+UCTT,1275014,3674.0,Technology,4 - Mid
+UDR,74208,6798.0,Real Estate,5 - Large
+UE,1611547,6500.0,Real Estate,4 - Mid
+UEC,1334933,1090.0,Energy,4 - Mid
+UEIC,101984,3651.0,Technology,3 - Small
+UFCS,101199,6331.0,Financial Services,3 - Small
+UFI,100726,2200.0,Consumer Cyclical,4 - Mid
+UFPI,912767,2421.0,Basic Materials,4 - Mid
+UFPT,914156,3841.0,Healthcare,4 - Mid
+UG,101295,2844.0,Consumer Defensive,2 - Micro
+UGI,884614,4932.0,Utilities,4 - Mid
+UHAL,4457,7510.0,Industrials,5 - Large
+UHS,352915,8062.0,Healthcare,5 - Large
+UHT,798783,6798.0,Real Estate,3 - Small
+UI,1511737,3663.0,Technology,5 - Large
+UIS,746838,7373.0,Technology,5 - Large
+ULBI,875657,3690.0,Industrials,3 - Small
+ULCC,1670076,4512.0,Industrials,4 - Mid
+ULH,1308208,4213.0,Industrials,3 - Small
+ULS,1901440,8734.0,Industrials,5 - Large
+ULTA,1403568,5990.0,Consumer Cyclical,5 - Large
+UMAC,1956955,3663.0,Financial Services,3 - Small
+UMBF,101382,6021.0,Financial Services,5 - Large
+UMH,752642,6798.0,Real Estate,3 - Small
+UNB,706863,6022.0,Financial Services,2 - Micro
+UNCY,1766140,2834.0,Healthcare,2 - Micro
+UNF,717954,7200.0,Industrials,4 - Mid
+UNFI,1020859,5141.0,Consumer Defensive,4 - Mid
+UNH,731766,6324.0,Healthcare,6 - Mega
+UNIT,2020795,4813.0,Real Estate,4 - Mid
+UNM,5513,6321.0,Financial Services,5 - Large
+UNP,100885,4011.0,Industrials,5 - Large
+UNTY,920427,6022.0,Financial Services,3 - Small
+UONE,1041657,4832.0,Communication Services,4 - Mid
+UP,1819516,4522.0,Industrials,4 - Mid
+UPB,2022626,2834.0,Healthcare,3 - Small
+UPBD,933036,7359.0,Technology,4 - Mid
+UPLD,1505155,7372.0,Technology,3 - Small
+UPS,1090727,4210.0,Industrials,5 - Large
+UPST,1647639,6199.0,Financial Services,5 - Large
+UPWK,1627475,7374.0,Industrials,4 - Mid
+UPXI,1775194,6199.0,Communication Services,3 - Small
+URBN,912615,5651.0,Consumer Cyclical,4 - Mid
+URG,1375205,1040.0,Energy,3 - Small
+URGN,1668243,2834.0,Healthcare,4 - Mid
+URI,1067701,7359.0,Industrials,5 - Large
+USAC,1522727,4922.0,Energy,4 - Mid
+USAR,1970622,1000.0,Basic Materials,4 - Mid
+USAU,27093,1000.0,Basic Materials,2 - Micro
+USB,36104,6021.0,Financial Services,5 - Large
+USBC,1074828,6199.0,Technology,2 - Micro
+USCB,1901637,6022.0,Financial Services,3 - Small
+USDE,2080215,6199.0,Financial Services,3 - Small
+USFD,1665918,5140.0,Consumer Defensive,5 - Large
+USGO,1947244,1040.0,Basic Materials,2 - Micro
+USIO,1088034,6099.0,Technology,2 - Micro
+USLM,82020,1400.0,Basic Materials,4 - Mid
+USNA,896264,2833.0,Consumer Defensive,4 - Mid
+USPH,885978,8000.0,Healthcare,3 - Small
+UTHR,1082554,2834.0,Healthcare,5 - Large
+UTI,1261654,8200.0,Consumer Defensive,4 - Mid
+UTL,755001,4931.0,Utilities,3 - Small
+UTMD,706698,3841.0,Healthcare,3 - Small
+UUUU,1385849,1400.0,Energy,4 - Mid
+UVE,891166,6331.0,Financial Services,3 - Small
+UVSP,102212,6022.0,Financial Services,3 - Small
+UVV,102037,5150.0,Consumer Defensive,3 - Small
+UWMC,1783398,6162.0,Financial Services,5 - Large
+UYSC,2036973,6770.0,Financial Services,2 - Micro
+V,1403161,7389.0,Financial Services,6 - Mega
+VABK,1572334,6021.0,Financial Services,2 - Micro
+VAC,1524358,6531.0,Consumer Cyclical,4 - Mid
+VAI,1711012,7510.0,Industrials,2 - Micro
+VALU,717720,6282.0,Financial Services,3 - Small
+VANI,1266806,3845.0,Healthcare,3 - Small
+VATE,1006837,3440.0,Industrials,3 - Small
+VBIO,1787740,2834.0,Healthcare,1 - Nano
+VC,1111335,3714.0,Consumer Cyclical,4 - Mid
+VCEL,887359,2836.0,Healthcare,4 - Mid

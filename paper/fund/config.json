@@ -3,7 +3,7 @@
  "capital": 100000,
  "start": "2026-12-18",
  "end": "2029-12-20",
- "cash_proxy": "BIL",
+ "cash_proxy": "SPY",
  "benchmarks": [
   "SPY",
   "IWM",
@@ -51,9 +51,11 @@
   "max_general_total": 0.7,
   "max_workouts": 4,
   "max_workout_total": 0.3,
-  "note": "One pool, as in the Buffett Partnership. Generals (cheap against value, incl. hidden assets): up to 8 and 70% of the fund; small-cap picks go in at 10% each, Partnership picks at the weight the run gives (15% for its two best, 10% otherwise). Workouts: up to 4 at 7.5%, at most 30%. The rest waits in T-bills.",
+  "note": "One pool, as in the Buffett Partnership. Generals (cheap against value, incl. hidden assets): up to 8 and 70% of the fund; small-cap picks go in at 10% each, Partnership picks at the weight the run gives (15% for its two best, 10% otherwise). Workouts: up to 4 at 7.5%, at most 30%. The rest is held in SPY (T-bills before v1.3).",
   "few_generals": 4,
   "max_workouts_scarce": 8,
   "max_workout_total_scarce": 0.6
- }
+ },
+ "tbill_proxy": "BIL",
+ "cash_note": "v1.3 (Jonathan, 20 Dec 2026, before launch): money not in a pick is held in SPY, not T-bills, because the bar is 'beat SPY'. The weekly report also shows the same fund with T-bills (BIL) for idle money."
 }

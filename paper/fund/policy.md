@@ -12,7 +12,7 @@ which parts of the engine work, and to improve them until the engine earns real 
 ## One pool of money
 
 The fund is one pool, run the way the Buffett Partnership was: every idea the engine finds competes for
-the same cash, and whatever is not used waits in T-bills. Nothing is reserved for any part of the engine,
+the same cash, and whatever is not used is held in SPY (from v1.3; T-bills before). Nothing is reserved for any part of the engine,
 so when the small-cap read finds bargains and the Partnership run finds none (or the other way round),
 the money goes where the ideas are.
 
@@ -20,7 +20,7 @@ the money goes where the ideas are.
 |---|---|---|
 | Generals | Cheap against a conservative value: small-cap deep-read buys, Graham generals, hidden-asset plays | Up to 8 positions and 70% of the fund. Small-cap picks go in at 10% each; Partnership picks at the weight its run gives (15% for its two best, 10% otherwise) |
 | Workouts | Mergers, tenders, spin-offs, liquidations with a timetable | Up to 4 at 7.5% each, at most 30%; while fewer than 4 generals are held, up to 8 and 60% (workouts stand in for cash, as in the Partnership). Only if the expected annual return after break risk and the stock's own trading costs is at least 12% |
-| T-bills | Everything else | No limit. Nothing is forced |
+| SPY (idle money; T-bills before v1.3) | Everything else | No limit. Nothing is forced |
 
 Ideas come from two parts of the engine, and each position keeps its source, so the weekly report shows
 how much money each part has put to work and what it earned on it:
@@ -35,7 +35,7 @@ isn't bought). Ranking ideas from both sources against each other when there is 
 backlog item 26.
 
 The fund as a whole is compared with SPY, IWM, IWC (micro caps), Berkshire Hathaway, T-bills, and
-SPY and IWM each mixed with T-bills in the fund's own cash share.
+SPY and IWM each mixed with T-bills in the fund's own idle share, and the same fund with idle money in T-bills.
 
 The S&P 500 quality picks (`paper/picks_YYYY-QN.json`) are **not funded**. Two reviews before launch
 pointed out that the survivorship-free backtest found no edge there (the screen matched the market, and
@@ -52,7 +52,7 @@ order larger than 10% of a day's trading, because those returns could not be had
 * Every order fills at the **close of the first trading day after the order is made**, and an order is
   never dated before the git commit that brought in its picks file or exit line. Nothing is ever
   bought at a price that was already known when the decision was made.
-* Cash that is not invested sits in T-bills (BIL total return). Dividends and distributions are
+* Money that is not in a pick sits in SPY (total return) from v1.3 (20 Dec 2026, Jonathan's choice before launch); the report also shows the same fund with that money in T-bills (BIL). Dividends and distributions are
   reinvested in the position that paid them, and splits are handled (total-return prices).
 * Taxes are ignored. Trading costs cover commissions, spreads and price impact.
 
