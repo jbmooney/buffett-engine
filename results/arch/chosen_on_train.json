@@ -1,0 +1,6 @@
+{
+  "C": "C2 Phase 1 top 15 cap-weighted",
+  "A": "A2 core 70% top 25 + biotech 30%",
+  "D": "D2 top 15, 200-day filter monthly",
+  "B": "B1 SPY -15% trigger, 18-month stop"
+}
