@@ -50,7 +50,16 @@ SLEEVES = {
     "momentum_large": {"hold": 12, "bench": "SPY", "max": 30},
     # 70% momentum top 30 (cap-weighted, bottom fifth by quality dropped), 20% biotechs below cash, 10% SPY
     "spy_barbell": {"hold": 12, "bench": "SPY", "max": 30, "start": "2027-01"},
+    # Dormant panic sleeves (20-22 Dec 2026, run_panic.py / run_value_watchlist.py): a cohort forms only in a
+    # month when SPY is down 10%+ over the last 3 months; otherwise the month is skipped.
+    "panic_buyer": {"hold": 12, "bench": "SPY", "max": 40, "panic": True},
+    "panic_buyer_jm": {"hold": 12, "bench": "SPY", "max": 40, "panic": True},
+    "panic_value": {"hold": 12, "bench": "SPY", "max": 40, "panic": True},
 }
+PANIC_SPY_3M = -0.10
+PANIC_DROP_3M = -0.30
+AIRLINE_SIC = {4512, 4522}
+VALUE_EXCL_SECTORS = {"Financial Services", "Real Estate", "Technology"}
 
 
 def side_cost(dv: float) -> float:
@@ -84,7 +93,8 @@ def tape(sym: str, d: pd.Timestamp) -> dict | None:
     dv = float((p["close"] * p["volume"].fillna(0)).tail(30).mean())
     a = p["adjclose"]
     mom = float(a.iloc[-22] / a.iloc[-253] - 1) if len(a) > 253 else np.nan
-    return {"close": float(p["close"].iloc[-1]), "dv": dv, "momentum": mom}
+    r3 = float(a.iloc[-1] / a.iloc[-64] - 1) if len(a) >= 64 else np.nan
+    return {"close": float(p["close"].iloc[-1]), "dv": dv, "momentum": mom, "ret3m": r3}
 
 
 _facts: dict[int, dict] = {}
@@ -156,6 +166,8 @@ def facts_asof(cik: int, d: pd.Timestamp) -> dict:
         "assets": last("us-gaap", ["Assets"])[0],
         "gross_profit": last("us-gaap", ["GrossProfit"], annual=True)[0],
         "net_income": last("us-gaap", ["NetIncomeLoss"], annual=True)[0],
+        "debt": np.nansum([last("us-gaap", ["LongTermDebt", "LongTermDebtNoncurrent"])[0],
+                           last("us-gaap", ["ShortTermBorrowings", "DebtCurrent"])[0]]),
     }
     if np.isnan(out["shares"]):
         out["shares"], out["shares_end"] = last("us-gaap", ["CommonStockSharesOutstanding"], "shares")
@@ -263,7 +275,8 @@ def form_biotech(d: pd.Timestamp, floor: float) -> list[dict]:
 
 
 def large_caps(d: pd.Timestamp) -> list[dict]:
-    """Large and mega caps worth at least $10B with a 12-1 month momentum figure."""
+    """Large and mega caps worth at least $10B (momentum may be NaN for a short price history; the momentum
+    sleeves drop those)."""
     if d in _large:
         return _large[d]
     u = universe()
@@ -271,7 +284,7 @@ def large_caps(d: pd.Timestamp) -> list[dict]:
     rows = []
     for r in u.itertuples():
         t = tape(r.ticker, d)
-        if not t or not np.isfinite(t["momentum"]):
+        if not t:
             continue
         f = facts_asof(int(r.cik), d)
         mcap = t["close"] * shares_now(f, r.ticker, d)[0]
@@ -280,7 +293,9 @@ def large_caps(d: pd.Timestamp) -> list[dict]:
         a = f.get("assets", np.nan)
         rows.append({"ticker": r.ticker, "cik": int(r.cik), "dv": t["dv"], "momentum": t["momentum"], "mcap": mcap,
                      "gpa": f.get("gross_profit", np.nan) / a if a and a > 0 else np.nan,
-                     "roa": f.get("net_income", np.nan) / a if a and a > 0 else np.nan})
+                     "roa": f.get("net_income", np.nan) / a if a and a > 0 else np.nan,
+                     "liab_assets": f.get("liabilities", np.nan) / a if a and a > 0 else np.nan,
+                     "ret3m": t["ret3m"], "sector": r.sector, "sic": r.siccode})
     _large[d] = rows
     return rows
 
@@ -289,7 +304,7 @@ _large: dict = {}
 
 
 def form_momentum(d: pd.Timestamp) -> list[dict]:
-    rows = [dict(r, why=f"12-1 month return {r['momentum']:+.0%}") for r in large_caps(d)]
+    rows = [dict(r, why=f"12-1 month return {r['momentum']:+.0%}") for r in large_caps(d) if np.isfinite(r["momentum"])]
     rows.sort(key=lambda x: -x["momentum"])
     return [{k: r[k] for k in ("ticker", "cik", "dv", "momentum", "why")} for r in rows[:SLEEVES["momentum_large"]["max"]]]
 
@@ -299,6 +314,8 @@ def form_barbell(d: pd.Timestamp) -> list[dict]:
     gross profit/assets and net income/assets (missing = middle); drop the bottom 20%; top 30 by momentum,
     weighted by market cap, 70% of the cohort. The cash_biotech picks share 20% equally. SPY holds 10%."""
     L = pd.DataFrame(large_caps(d))
+    if not L.empty:
+        L = L[np.isfinite(L["momentum"])]
     picks = []
     if not L.empty:
         L["quality"] = (L["gpa"].rank(pct=True).fillna(0.5) + L["roa"].rank(pct=True).fillna(0.5)) / 2
@@ -316,14 +333,110 @@ def form_barbell(d: pd.Timestamp) -> list[dict]:
     return picks
 
 
+# ---------------------------------------------------------------- dormant panic sleeves
+
+def spy_panic(d: pd.Timestamp) -> tuple[bool, float]:
+    t = tape("SPY", d)
+    r = t["ret3m"] if t else np.nan
+    return bool(np.isfinite(r) and r <= PANIC_SPY_3M), r
+
+
+def form_panic(d: pd.Timestamp, jm: bool) -> list[dict]:
+    """run_panic.py, low-debt variant: $10B+ names in the top half by quality (mean percentile of gross
+    profit/assets and ROA, missing = middle) and the lower half by liabilities/assets, down 30%+ over 3 months.
+    jm (Jonathan's version): no Technology sector, no airlines."""
+    L = pd.DataFrame(large_caps(d))
+    if L.empty:
+        return []
+    L["quality"] = (L["gpa"].rank(pct=True).fillna(0.5) + L["roa"].rank(pct=True).fillna(0.5)) / 2
+    L = L[(L["quality"] >= L["quality"].median()) & (L["liab_assets"] <= L["liab_assets"].median())
+          & (L["ret3m"] <= PANIC_DROP_3M)]
+    if jm:
+        L = L[(L["sector"] != "Technology") & ~L["sic"].isin(AIRLINE_SIC)]
+    L = L.nsmallest(SLEEVES["panic_buyer"]["max"], "ret3m")
+    return [{"ticker": r.ticker, "cik": int(r.cik), "dv": r.dv,
+             "why": f"down {r.ret3m:.0%} in 3 months, quality pct {r.quality:.0%}, liabilities {r.liab_assets:.0%} of assets"}
+            for r in L.itertuples()]
+
+
+def annual_history(cik: int, d: pd.Timestamp) -> pd.DataFrame:
+    """Fiscal-year figures from EDGAR companyfacts filed before d (latest filing of each year wins)."""
+    data = fetch.fetch_companyfacts(cik, refresh=False) or {}
+    g = data.get("facts", {}).get("us-gaap", {})
+    tags = {"revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
+            "netinc": ["NetIncomeLoss"], "opinc": ["OperatingIncomeLoss"],
+            "da": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"],
+            "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"]}
+    cols = {}
+    for k, names in tags.items():
+        for t in names:
+            rows = [r for r in g.get(t, {}).get("units", {}).get("USD", [])
+                    if r.get("fp") == "FY" and "start" in r and pd.Timestamp(r["filed"]) < d
+                    and 330 <= (pd.Timestamp(r["end"]) - pd.Timestamp(r["start"])).days <= 380]
+            if rows:
+                ser = {}
+                for r in sorted(rows, key=lambda r: r["filed"]):
+                    ser[pd.Timestamp(r["end"]).year] = float(r["val"])
+                cols[k] = pd.Series(ser)
+                break
+    return pd.DataFrame(cols).sort_index()
+
+
+def form_panic_value(d: pd.Timestamp) -> list[dict]:
+    """run_value_watchlist.py rules on EDGAR data: steady business (last 5 fiscal years filed, at least 4:
+    revenue never down >10% in a year, profit every year, operating-margin std < 5 points), not financial,
+    real estate, tech or airline, $250k+/day; buy if market cap <= median owner earnings (NI + D&A - capex)
+    / 10% + net cash (cash + short-term investments - debt)."""
+    u = universe()
+    u = u[~u["sector"].isin(VALUE_EXCL_SECTORS) & ~u["siccode"].isin(AIRLINE_SIC)]
+    rows = []
+    for r in u.itertuples():
+        t = tape(r.ticker, d)
+        if not t or t["dv"] < CFG["min_dollar_volume"]:
+            continue
+        h = annual_history(int(r.cik), d)
+        if not {"revenue", "netinc", "opinc"} <= set(h.columns):
+            continue
+        h = h.dropna(subset=["revenue", "netinc", "opinc"]).tail(5)
+        if len(h) < 4 or h.index[-1] < d.year - 2:
+            continue
+        rev = h["revenue"].values
+        if (rev <= 0).any() or (rev[1:] / rev[:-1] - 1 < -0.10).any() or (h["netinc"] <= 0).any():
+            continue
+        if (h["opinc"] / h["revenue"]).std() >= 0.05:
+            continue
+        z = lambda c: h[c].fillna(0) if c in h else 0.0
+        oe = float(np.median(h["netinc"] + z("da") - z("capex")))
+        if oe <= 0:
+            continue
+        f = facts_asof(int(r.cik), d)
+        debt = f.get("debt", np.nan)
+        net = np.nan_to_num(f["cash"]) + np.nan_to_num(f["sti"]) - np.nan_to_num(debt)
+        low = oe / 0.10 + net
+        mcap = t["close"] * shares_now(f, r.ticker, d)[0]
+        if low > 0 and 0 < mcap <= low:
+            rows.append({"ticker": r.ticker, "cik": int(r.cik), "dv": t["dv"], "p_low": mcap / low,
+                         "why": f"market cap {mcap / low:.2f}x the low end of its value range"})
+    rows.sort(key=lambda x: x["p_low"])
+    return rows[:SLEEVES["panic_value"]["max"]]
+
+
 def form(d: pd.Timestamp) -> None:
     for name, fn in [("lazy_10k", lambda: form_lazy(d)),
                      ("cash_biotech", lambda: form_biotech(d, CFG["min_dollar_volume"])),
                      ("cash_biotech_small", lambda: form_biotech(d, 5e4)),
                      ("momentum_large", lambda: form_momentum(d)),
-                     ("spy_barbell", lambda: form_barbell(d))]:
+                     ("spy_barbell", lambda: form_barbell(d)),
+                     ("panic_buyer", lambda: form_panic(d, jm=False)),
+                     ("panic_buyer_jm", lambda: form_panic(d, jm=True)),
+                     ("panic_value", lambda: form_panic_value(d))]:
         if f"{d:%Y-%m}" < SLEEVES[name].get("start", ""):
             continue
+        if SLEEVES[name].get("panic"):
+            hit, r3 = spy_panic(d)
+            if not hit:
+                print(name, f"dormant (SPY 3-month return {r3:+.1%})")
+                continue
         out = SH / name / f"{d:%Y-%m}.json"
         if out.exists():          # cohorts are add-only: never rewrite one
             print(name, "exists")
@@ -371,7 +484,8 @@ def mark() -> None:
         rows = [m for f in files if (m := mark_cohort(json.loads(f.read_text())))]
         L += [f"## {name} (hold {cfg['hold']} months, vs {cfg['bench']})", ""]
         if not rows:
-            L += ["No cohort priced yet.", ""]
+            L += ["Dormant: forms only in a month when SPY is down 10%+ over 3 months; none yet." if cfg.get("panic")
+                  else "No cohort priced yet.", ""]
             continue
         L += ["| Formed | Names | Return so far | Median name | Benchmark | Ahead | Finished |", "|---|---|---|---|---|---|---|"]
         for m in rows:
