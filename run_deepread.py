@@ -98,15 +98,12 @@ def build_universe(today: pd.Timestamp) -> pd.DataFrame:
     return df.reset_index()
 
 
-def recent_text(cik: int, idx: pd.DataFrame, today: pd.Timestamp) -> str:
-    """The latest 10-Q and the 8-Ks of the last 120 days: what happened after the annual report."""
-    from buffett import events
-    rec = events.recent_filings(cik, today, idx)
-    parts = [f"=== 10-Q (latest quarter) ===\n{events.doc_text(p, 60_000)}" for p in rec["10-Q"]]
-    if rec["8-K"]:
-        parts.append("=== 8-Ks (last 120 days) ===\n" +
-                     "\n\n---\n\n".join(events.doc_text(p, 8000) for p in rec["8-K"])[:30_000])
-    return "\n\n".join(parts)
+def recent_text(cik: int, idx: pd.DataFrame, today: pd.Timestamp) -> tuple[str, str | None]:
+    """What happened after the annual report (v1.4): the newest 10-Q, the newest earnings release with
+    its press-release exhibit (results and guidance) and later 8-Ks; and the read_through date."""
+    from buffett import freshness
+    docs, read_through = freshness.recent_reports(cik, today)
+    return "\n\n".join(f"=== {k} ===\n{v}" for k, v in docs.items()), read_through
 
 
 def dollar_volume(sym: str) -> float | None:
@@ -200,7 +197,9 @@ def main() -> None:
         idx = events.recent_index(today)
         with ThreadPoolExecutor(6) as ex:
             recent = dict(zip(ranked, ex.map(lambda c: recent_text(c, idx, today), ranked)))
-        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c], recent[c]) for c in ranked])
+        for c in ranked:
+            cos[c]["read_through"] = recent[c][1]
+        deep, u2 = dr.run_batch(client, [dr.deep_request(cos[c], docs[c][0], tri[c], recent[c][0]) for c in ranked])
     rows = []
     for k, v in deep.items():
         c = int(k[2:])
@@ -224,7 +223,8 @@ def main() -> None:
         "api_cost_usd": round(cost, 2),
         "picks": [{"symbol": r["ticker"], "reason": f"{r['hidden_value']} Catalyst: {r['catalyst']}",
                    "value_low": r["value_per_share_low"], "value_base": r["value_per_share_base"],
-                   "conviction": int(r["conviction"])} for _, r in buys.iterrows()],
+                   "conviction": int(r["conviction"]), "read_through": cos[int(r["cik"])].get("read_through")}
+                  for _, r in buys.iterrows()],
     }
     if a.limit:  # trial runs measure cost; they never create a paper-portfolio batch
         (RESULTS / f"deepread_trial_{stamp}.json").write_text(json.dumps(batch, indent=1) + "\n")

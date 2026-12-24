@@ -45,6 +45,30 @@ from run_paper import daily
 HERE = Path(__file__).parent
 PAPER = HERE / "paper"
 FUND = PAPER / "fund"
+VALUE_CHECKS = FUND / "value_checks.csv"   # add-only re-checks of a holding's value against its newest filings
+_ciks: dict | None = None
+
+
+def cik_of(sym: str) -> int | None:
+    global _ciks
+    if _ciks is None:
+        try:
+            from run_backtest import sec_tickers
+            _ciks = sec_tickers()
+        except Exception:
+            _ciks = {}
+    return _ciks.get(sym.replace("-", "."))
+
+
+def value_check(sym: str, asof: pd.Timestamp) -> dict | None:
+    """The latest value re-check of sym dated on or before asof (v1.4). Picks are never edited; a
+    re-check written by the weekly review after reading the newest filings replaces the pick's values,
+    pricing reference and read_through from its own date on."""
+    if not VALUE_CHECKS.exists():
+        return None
+    v = pd.read_csv(VALUE_CHECKS, dtype={"read_through": str})
+    v = v[(v["symbol"] == sym) & (pd.to_datetime(v["date"]) <= asof)]
+    return v.sort_values("date", kind="stable").iloc[-1].to_dict() if len(v) else None
 TRADE_COLS = ["date", "sleeve", "symbol", "side", "dollars", "price", "shares", "cost", "reason"]
 
 
@@ -85,7 +109,22 @@ def pick_info(src: str, sym: str, asof: pd.Timestamp) -> dict:
             for p in b["picks"]:
                 if p["symbol"] == sym and b["date"] >= best.get("_date", ""):
                     best = {**p, "_date": b["date"]}
+    vc = value_check(sym, asof) if best else None
+    if vc:
+        best = {**best, "value_low": vc["value_low"], "value_base": vc["value_base"],
+                "conservative_value": vc["value_base"], "entry_price": vc["price"], "entry_date": vc["date"],
+                "read_through": vc["read_through"], "_checked": vc["date"]}
     return best
+
+
+def stale(pick: dict, sym: str, d: pd.Timestamp, cfg: dict) -> str | None:
+    """v1.4 freshness rule: why a decision on sym must wait for a re-read of its newest filings, or None.
+    Applies from cfg['freshness_from']; earlier days replay exactly as they were."""
+    start = cfg.get("freshness_from")
+    if not start or d < pd.Timestamp(start):
+        return None
+    from buffett import freshness
+    return freshness.stale_reason(pick.get("read_through"), cik_of(sym), d)
 
 
 def role(pick: dict) -> str:
@@ -167,6 +206,7 @@ class Book:
     def __init__(self, cfg: dict, trades: pd.DataFrame, px: Prices, inception: pd.Timestamp):
         self.cfg, self.trades, self.px, self.inception = cfg, trades, px, inception
         self.banned: dict[str, str] = {}
+        self.waiting: dict[str, str] = {}   # decisions held until the newest filings are read (v1.4)
         bil = px.at(cfg["cash_proxy"], inception)
         if bil is None:  # no prices for the idle-money holding means no honest balance: stop rather than guess
             raise SystemExit(f"no {cfg['cash_proxy']} prices from Yahoo; try again later")
@@ -313,6 +353,13 @@ class Book:
                 print(f"not bought {s}: sold on a broken thesis {ban}; barred for a year")
                 continue
             kind = role(next(p for p in batch["picks"] if p["symbol"] == s))
+            why_stale = stale({**next(p for p in batch["picks"] if p["symbol"] == s),
+                               **({"read_through": value_check(s, d)["read_through"]} if value_check(s, d) else {})},
+                              s, d, self.cfg)
+            if why_stale:
+                print(f"not bought {s}: {why_stale}")
+                self.waiting[s] = f"not bought: {why_stale}"
+                continue
             nav = self.value(d)
             same = [(x, u) for sl in self.cfg["sleeves"] for x, u in self.holdings(sl, d).items()
                     if role(pick_info(self.cfg["sleeves"][sl]["source"], x, d)) == kind]
@@ -429,6 +476,12 @@ def run(list_filings: bool = False) -> None:
                 continue
             first_buy = book.lot(sleeve, s)["date"].min()
             target = book.target(sleeve, s, pick, asof)
+            why_stale = stale(pick, s, asof, cfg)
+            if why_stale:
+                book.waiting[s] = f"value not re-checked ({why_stale}); no value-based sale until it is"
+            if target and q[0] >= target and why_stale:
+                print(f"hold {s}: at its value {target:.2f}, but {why_stale}")
+                continue
             if target and q[0] >= target:
                 reason = f"reached engine value {target:.2f}"
             elif role(pick) == "general" and asof - first_buy >= pd.Timedelta(days=730):
@@ -555,6 +608,9 @@ def report(book: Book, cfg: dict, state: dict, nav: pd.DataFrame, asof, filing_l
     L += ["## Trades this week", ""]
     L += [f"- {r.date:%Y-%m-%d} {r.side} {r.symbol} ({r.sleeve}) ${r.dollars:,.0f} at {r.price:.2f}: {r.reason}"
           for r in recent.itertuples()] or ["- None."]
+    if getattr(book, "waiting", None):
+        L += ["", "## Waiting on a check of the newest filings (v1.4 rule)", ""] + \
+             [f"- {s}: {w}" for s, w in sorted(book.waiting.items())]
     L += ["", "## Orders for next week", ""]
     L += [f"- {o['kind']} {o.get('symbol') or o.get('batch')} ({o['sleeve']}): {o['reason']}"
           for o in state["pending"]] or ["- None."]

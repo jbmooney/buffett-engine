@@ -1,0 +1,144 @@
+"""Freshness check (backlog 23, v1.4, 24 Dec 2026): a buy must rest on the company's newest reports.
+
+The 17 Dec 2026 small-cap picks were valued from annual reports up to ten months old. eGain's earnings
+release of 3 Sep 2026 had already guided to a loss for the year, which the pick never saw. From v1.4:
+
+* Every pick records `read_through`: the filing date of the newest report its analyst read.
+* The analyst is given the newest 10-K or 10-Q, the newest earnings release (8-K item 2.02, including
+  the press-release exhibit, which carries results and guidance), and the 8-Ks since then.
+* The fund buys a pick only if no 10-K, 10-Q or earnings release was filed after `read_through` and up to
+  the buy day. A pick without `read_through`, or a company whose filings cannot be listed, is not bought.
+
+The EDGAR submissions API lists filings with their 8-K item numbers; every date used is capped at the
+as-of date, so backtests dated in the past never see later filings.
+"""
+from __future__ import annotations
+
+import re
+
+import pandas as pd
+from bs4 import BeautifulSoup
+
+from buffett.fetch import DATA_DIR, SEC_USER_AGENT, _get, _sec_limiter
+
+SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+FULL_TEXT_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}.txt"
+HEADERS = {"User-Agent": SEC_USER_AGENT}
+PERIODIC = {"10-K", "10-K/A", "10-KT", "10-Q", "10-Q/A", "20-F", "40-F"}
+_cache: dict[int, pd.DataFrame | None] = {}
+
+
+def filings(cik: int) -> pd.DataFrame | None:
+    """All recent filings of a company: form, items, filed, accession. None if EDGAR cannot be reached."""
+    if cik in _cache:
+        return _cache[cik]
+    r = _get(SUBMISSIONS_URL.format(cik=int(cik)), _sec_limiter, HEADERS)
+    if r is None:
+        _cache[cik] = None
+        return None
+    rec = r.json()["filings"]["recent"]
+    df = pd.DataFrame({"form": rec["form"], "items": rec.get("items", [""] * len(rec["form"])),
+                       "filed": pd.to_datetime(rec["filingDate"]), "accession": rec["accessionNumber"]})
+    _cache[cik] = df.sort_values("filed").reset_index(drop=True)
+    return _cache[cik]
+
+
+def is_earnings(f: pd.Series) -> bool:
+    return f["form"] in ("8-K", "8-K/A") and "2.02" in str(f["items"])
+
+
+def must_read(cik: int, asof: pd.Timestamp) -> dict | None:
+    """The newest periodic report and the newest earnings release filed on or before asof."""
+    df = filings(cik)
+    if df is None:
+        return None
+    df = df[df["filed"] <= asof]
+    per = df[df["form"].isin(PERIODIC)].tail(1)
+    ern = df[df.apply(is_earnings, axis=1)].tail(1) if len(df) else df
+    out = {"periodic": per.iloc[0].to_dict() if len(per) else None,
+           "earnings": ern.iloc[0].to_dict() if len(ern) else None}
+    dates = [x["filed"] for x in out.values() if x]
+    out["newest"] = max(dates) if dates else None
+    return out
+
+
+def stale_reason(read_through, cik: int | None, d: pd.Timestamp) -> str | None:
+    """Why a pick may not be bought on day d, or None if its read is current."""
+    if not read_through:
+        return "the pick does not record which filings were read (no read_through)"
+    if cik is None:
+        return "no SEC CIK for the symbol, so its newest filings cannot be checked"
+    m = must_read(cik, d)
+    if m is None:
+        return "EDGAR filing list could not be fetched"
+    if m["newest"] is not None and m["newest"] > pd.Timestamp(read_through):
+        late = [f"{x['form']}{' (earnings)' if k == 'earnings' else ''} filed {x['filed']:%Y-%m-%d}"
+                for k, x in m.items() if k in ("periodic", "earnings") and x and x["filed"] > pd.Timestamp(read_through)]
+        return f"read through {read_through} but {', '.join(late)}: needs a re-read"
+    return None
+
+
+def _documents(cik: int, acc: str) -> list[tuple[str, str]]:
+    """(type, plain text) of each document in a filing; cached."""
+    local = DATA_DIR / "fresh" / f"{cik}_{acc}.txt"
+    if local.exists():
+        raw = local.read_text()
+    else:
+        r = _get(FULL_TEXT_URL.format(cik=int(cik), acc=acc), _sec_limiter, HEADERS)
+        if r is None:
+            return []
+        raw = r.text
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_text(raw)
+    out = []
+    for m in re.finditer(r"<DOCUMENT>(.*?)</DOCUMENT>", raw, re.S):
+        body = m.group(1)
+        typ = re.search(r"<TYPE>([^\n<]+)", body)
+        typ = typ.group(1).strip() if typ else ""
+        if not (typ in PERIODIC or typ.startswith(("8-K", "EX-99"))):
+            continue
+        soup = BeautifulSoup(body, "lxml")
+        for t in soup(["script", "style"]):
+            t.decompose()
+        for t in soup.find_all(style=re.compile(r"display:\s*none")):
+            t.decompose()
+        text = re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t\xa0]+", " ", soup.get_text("\n"))).strip()
+        out.append((typ, text))
+    return out
+
+
+def filing_text(cik: int, acc: str, limit: int) -> str:
+    """The filing's main document and its EX-99 exhibits (press releases, guidance)."""
+    return "\n\n".join(f"[{t}]\n{x}" for t, x in _documents(cik, acc))[:limit]
+
+
+def recent_reports(cik: int, asof: pd.Timestamp, limits: dict | None = None) -> tuple[dict[str, str], str | None]:
+    """Text of everything a buy must rest on, and the read_through date to record with the pick.
+
+    The newest 10-Q (when it is newer than the newest 10-K, which the caller reads separately), the newest
+    earnings release with its exhibits, and other 8-Ks of the last 180 days with their exhibits."""
+    lim = {"10-Q": 60_000, "earnings": 25_000, "8-K": 30_000, **(limits or {})}
+    df = filings(cik)
+    if df is None:
+        return {}, None
+    df = df[df["filed"] <= asof]
+    docs, read = {}, []
+    q = df[df["form"].isin({"10-Q", "10-Q/A"})].tail(1)
+    k = df[df["form"].isin(PERIODIC - {"10-Q", "10-Q/A"})].tail(1)
+    if len(k):
+        read.append(k.iloc[0]["filed"])      # the caller reads the annual report itself
+    if len(q) and (k.empty or q.iloc[0]["filed"] > k.iloc[0]["filed"]):
+        docs[f"10-Q filed {q.iloc[0]['filed']:%Y-%m-%d}"] = filing_text(cik, q.iloc[0]["accession"], lim["10-Q"])
+        read.append(q.iloc[0]["filed"])
+    e = df[df.apply(is_earnings, axis=1)].tail(1) if len(df) else df
+    if len(e):
+        docs[f"Earnings release (8-K) filed {e.iloc[0]['filed']:%Y-%m-%d}"] = \
+            filing_text(cik, e.iloc[0]["accession"], lim["earnings"])
+        read.append(e.iloc[0]["filed"])
+    other = df[df["form"].isin({"8-K", "8-K/A"}) & (df["filed"] >= asof - pd.Timedelta(days=180))]
+    other = other[~other["accession"].isin(e["accession"] if len(e) else [])].tail(6)
+    if len(other):
+        docs["Other 8-Ks (last 180 days)"] = "\n\n---\n\n".join(
+            f"8-K filed {f['filed']:%Y-%m-%d} (items {f['items']})\n" + filing_text(cik, f["accession"], 8000)
+            for _, f in other.iterrows())[:lim["8-K"]]
+    return docs, (f"{max(read):%Y-%m-%d}" if read else None)
