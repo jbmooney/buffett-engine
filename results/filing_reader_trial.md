@@ -24,3 +24,11 @@
 | BL | buyback raised to $600M | Board approved a $100 million increase to the stock buyback program, for total authorization up to $600 million.; As of August 3, 2026, the company had repurchased 7.2 million shares, or $327.8 million, under the program. |
 | BL | founder Therese Tucker retired, consulting agreement | Company entered executive consulting agreement with founder and board member Therese Tucker at an hourly rate of $450 plus expense reimbursement; she previously retired from full-time employment effective June 2, 2026.; SoW anticipates approximately 40 billable hours per month for Tucker, who will conduct strategic meetings with customers and prospects to expand business footprint.; Tucker is a di |
 | BL | outlook lowered on the timing of customer decisions | Q3 2026 total GAAP revenue $193.4M, up 8.5% year over year; billings $170.9M, up 5.7%.; Q3 2026 GAAP net income attributable to BlackLine $10.6M, $0.18 per diluted share, versus $0.09 a year earlier.; Q3 2026 operating cash flow $67.1M and free cash flow $57.5M, versus $63.8M and $57.0M a year earlier.; Dollar-based net revenue retention was 103% and platform pricing ARR was 23% of eligible ARR at |
+
+## Checks and cost (24 Dec 2026, in session)
+
+- Recall: all 15 of 15 facts found by hand in the four holdings' filings were reported by the AI for the right filing, with figures.
+- Spot check: 8 random answers (SAFE, BL, CRWD, VTRS, RNA, DOCN, MU, LEU) compared with their quoted text: all 8 facts match their quotes; the MU cover-page DEFA14A was correctly judged "none". A 20-answer check against the full filings is still to do (nightly task).
+- Quotes: 95% found word for word; the other 5% are near-quotes (table figures, reflowed text) and need the check above.
+- Cost: $1.29, above the $1.09 estimate (billed tokens ran 27% above the character-based estimate) and above the ~$1 approved.
+- Full universe: the 20 random universe stocks filed about 29 text filings each a year, so 4,300 stocks is about 124,000 filings a year, about $400 a year (about $34 a month) at $0.0033 per filing, not the ~$10 a month first estimated. Insider and ownership forms stay free (parser).
