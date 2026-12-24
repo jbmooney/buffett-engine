@@ -116,11 +116,13 @@ fund was buying, and nothing in the engine read insider forms. From v1.5:
   waits while any filing of the stock filed since its last value check is not read in full or parsed
   (`freshness.stale_reason(..., every_filing=True)`). Activist 13Ds are parsed but must also be read in
   full, because their plans are in prose.
-* **Every stock.** The fund's holdings and candidates are gated. Shadow sleeves are rule tests and are
-  not gated (that would change the test), but every filing of every holding they own is read and
-  logged, and anything material goes in the weekly email. Reading the rest of the 4,300-stock universe
-  needs an AI reader (`run_filing_reader.py`): Jonathan approved a ~$1 trial on 24 Dec 2026; the full
-  run waits for the trial's cost and accuracy.
+* **Every stock.** Jonathan chose on 24 Dec 2026 (card) to read every new filing of all ~4,300 universe
+  stocks, once, and to read a stock's past year once when a screen first looks at it: "How can an
+  accurate decision be made with incomplete data?" `run_daily_reader.py` does it each business day
+  (insider forms parsed free, everything else read in full by Haiku; ledger in `paper/reader/ledger/`,
+  caps $6 a run and $60 a month). For fund holdings and candidates the AI read is a first pass: the
+  weekly review and the morning task read those filings in full themselves before any decision. Shadow
+  sleeves are rule tests and are not gated, but their holdings' filings are read like every other stock's.
 
 ## What runs when
 
