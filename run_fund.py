@@ -119,12 +119,14 @@ def pick_info(src: str, sym: str, asof: pd.Timestamp) -> dict:
 
 def stale(pick: dict, sym: str, d: pd.Timestamp, cfg: dict) -> str | None:
     """v1.4 freshness rule: why a decision on sym must wait for a re-read of its newest filings, or None.
-    Applies from cfg['freshness_from']; earlier days replay exactly as they were."""
+    Applies from cfg['freshness_from']; earlier days replay exactly as they were. From
+    cfg['every_filing_from'] (v1.5) every filing of any form since the last read must be in paper/reads.csv."""
     start = cfg.get("freshness_from")
     if not start or d < pd.Timestamp(start):
         return None
     from buffett import freshness
-    return freshness.stale_reason(pick.get("read_through"), cik_of(sym), d)
+    every = bool(cfg.get("every_filing_from")) and d >= pd.Timestamp(cfg["every_filing_from"])
+    return freshness.stale_reason(pick.get("read_through"), cik_of(sym), d, every_filing=every)
 
 
 def role(pick: dict) -> str:

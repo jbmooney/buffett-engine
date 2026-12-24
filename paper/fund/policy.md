@@ -96,6 +96,32 @@ eGain's earnings guidance, published before the pick, already contradicted its t
 * **Rule changes.** Every proposal at a quarterly review states which filings and data it was checked
   against, and an outside analysis is checked against the filings before any of its numbers are used.
 
+### Every filing, every stock (v1.5, 24 Dec 2026)
+
+Jonathan, 24 Dec 2026: "I want every filling read. Accurate decisions can't be made without accurate
+data", and "not just these four ... E.V.E.R.Y. stock." v1.4 still let a decision rest on the newest
+10-K, 10-Q and earnings release alone: the CEO of Safehold sold 255,000 shares on 21-23 Dec, as the
+fund was buying, and nothing in the engine read insider forms. From v1.5:
+
+* **What counts.** Every filing of every form the company files, or that is filed about it (insider
+  Forms 3/4/5 and 144, Schedules 13D/13G, proxies, prospectuses, registration statements, tender and
+  merger documents, NT late-filing notices, amendments), with every exhibit and every page, including
+  annual reports that come only as a PDF.
+* **The reading ledger.** `paper/reads.csv` (add-only, `buffett/reads.py`) has one line per filing read:
+  accession number, who read it, scope, a summary and its effect on the value or thesis. Scope is
+  `parsed` (insider, 144 and passive 13G forms, read field by field with footnotes by
+  `buffett/ownership.py`), `full` (every document read), or `partial: <what was read>`. A partial read
+  is written down honestly but does not count.
+* **The gate.** From `every_filing_from` in `config.json`, a buy, a value-based sale or a value change
+  waits while any filing of the stock filed since its last value check is not read in full or parsed
+  (`freshness.stale_reason(..., every_filing=True)`). Activist 13Ds are parsed but must also be read in
+  full, because their plans are in prose.
+* **Every stock.** The fund's holdings and candidates are gated. Shadow sleeves are rule tests and are
+  not gated (that would change the test), but every filing of every holding they own is read and
+  logged, and anything material goes in the weekly email. Reading the rest of the 4,300-stock universe
+  needs an AI reader (`run_filing_reader.py`): Jonathan approved a ~$1 trial on 24 Dec 2026; the full
+  run waits for the trial's cost and accuracy.
+
 ## What runs when
 
 | When | What | Where |

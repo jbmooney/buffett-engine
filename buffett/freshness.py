@@ -8,6 +8,8 @@ release of 3 Sep 2026 had already guided to a loss for the year, which the pick 
   the press-release exhibit, which carries results and guidance), and the 8-Ks since then.
 * The fund buys a pick only if no 10-K, 10-Q or earnings release was filed after `read_through` and up to
   the buy day. A pick without `read_through`, or a company whose filings cannot be listed, is not bought.
+* From v1.5 (config every_filing_from): every filing of any form after `read_through` must also be in the
+  reading ledger (buffett/reads.py, paper/reads.csv) before a buy, a value-based sale or a value change.
 
 The EDGAR submissions API lists filings with their 8-K item numbers; every date used is capped at the
 as-of date, so backtests dated in the past never see later filings.
@@ -62,8 +64,10 @@ def must_read(cik: int, asof: pd.Timestamp) -> dict | None:
     return out
 
 
-def stale_reason(read_through, cik: int | None, d: pd.Timestamp) -> str | None:
-    """Why a pick may not be bought on day d, or None if its read is current."""
+def stale_reason(read_through, cik: int | None, d: pd.Timestamp, every_filing: bool = False) -> str | None:
+    """Why a pick may not be bought (or valued, or sold on its value) on day d, or None if its read is
+    current. every_filing=True (v1.5): any filing of any form after read_through that is not in the
+    reading ledger also makes it wait."""
     if not read_through:
         return "the pick does not record which filings were read (no read_through)"
     if cik is None:
@@ -75,27 +79,82 @@ def stale_reason(read_through, cik: int | None, d: pd.Timestamp) -> str | None:
         late = [f"{x['form']}{' (earnings)' if k == 'earnings' else ''} filed {x['filed']:%Y-%m-%d}"
                 for k, x in m.items() if k in ("periodic", "earnings") and x and x["filed"] > pd.Timestamp(read_through)]
         return f"read through {read_through} but {', '.join(late)}: needs a re-read"
+    if every_filing:
+        from buffett import reads
+        u = reads.unread(cik, read_through, d)
+        if u is None:
+            return "EDGAR filing list could not be fetched"
+        if len(u):
+            sample = ", ".join(f"{f.form} filed {f.filed:%Y-%m-%d}" for f in u.tail(4).itertuples())
+            return f"{len(u)} filing(s) since {read_through} not yet read ({sample})"
     return None
 
 
-def _documents(cik: int, acc: str) -> list[tuple[str, str]]:
-    """(type, plain text) of each document in a filing; cached."""
+def raw_filing(cik: int, acc: str) -> str | None:
+    """The complete submission (every document and exhibit) as EDGAR serves it; cached."""
     local = DATA_DIR / "fresh" / f"{cik}_{acc}.txt"
     if local.exists():
-        raw = local.read_text()
-    else:
-        r = _get(FULL_TEXT_URL.format(cik=int(cik), acc=acc), _sec_limiter, HEADERS)
-        if r is None:
-            return []
-        raw = r.text
-        local.parent.mkdir(parents=True, exist_ok=True)
-        local.write_text(raw)
+        return local.read_text()
+    r = _get(FULL_TEXT_URL.format(cik=int(cik), acc=acc), _sec_limiter, HEADERS)
+    if r is None:
+        return None
+    local.parent.mkdir(parents=True, exist_ok=True)
+    local.write_text(r.text)
+    return r.text
+
+
+def _pdf_text(body: str) -> str:
+    """Text of a uuencoded PDF document (annual reports to shareholders often come only as a PDF)."""
+    import binascii
+    import io
+    m = re.search(r"^begin \d{3} [^\n]*\n(.*?)^end", body, re.M | re.S)
+    if not m:
+        return ""
+    data = bytearray()
+    for line in m.group(1).splitlines():
+        if not line or line == "`":
+            continue
+        try:
+            data += binascii.a2b_uu(line)
+        except binascii.Error:
+            nbytes = (((ord(line[0]) - 32) & 63) * 4 + 5) // 3
+            data += binascii.a2b_uu(line[:nbytes])
+    try:
+        import logging
+        from pypdf import PdfReader
+        logging.getLogger("pypdf").setLevel(logging.ERROR)
+        return "\n".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(bytes(data))).pages).strip()
+    except Exception:
+        return ""
+
+
+def _documents(cik: int, acc: str, every: bool = False) -> list[tuple[str, str]]:
+    """(type, plain text) of each document in a filing. every=True keeps every text document and
+    exhibit (v1.5); otherwise only the periodic report, 8-K and EX-99 exhibits."""
+    raw = raw_filing(cik, acc)
+    if raw is None:
+        return []
     out = []
     for m in re.finditer(r"<DOCUMENT>(.*?)</DOCUMENT>", raw, re.S):
         body = m.group(1)
         typ = re.search(r"<TYPE>([^\n<]+)", body)
         typ = typ.group(1).strip() if typ else ""
-        if not (typ in PERIODIC or typ.startswith(("8-K", "EX-99"))):
+        if every:
+            fn = re.search(r"<FILENAME>([^\n<]+)", body)
+            fn = fn.group(1).strip().lower() if fn else ""
+            is_pdf = fn.endswith(".pdf")
+            skip = (typ.startswith(("GRAPHIC", "ZIP", "EXCEL", "JSON", "EX-101")) or typ == "XML"
+                    or typ.endswith((".SCH", ".CAL", ".DEF", ".LAB", ".PRE"))
+                    or fn.endswith((".jpg", ".jpeg", ".gif", ".png", ".zip", ".xlsx", ".xls", ".js", ".css", ".json"))
+                    or (not is_pdf and re.search(r"^begin \d{3} ", body, re.M)))
+            if skip:
+                continue          # images, spreadsheets, encoded binaries
+            if fn.endswith(".pdf"):
+                text = _pdf_text(body)
+                if text:
+                    out.append((typ, text))
+                continue
+        elif not (typ in PERIODIC or typ.startswith(("8-K", "EX-99"))):
             continue
         soup = BeautifulSoup(body, "lxml")
         for t in soup(["script", "style"]):
@@ -107,9 +166,10 @@ def _documents(cik: int, acc: str) -> list[tuple[str, str]]:
     return out
 
 
-def filing_text(cik: int, acc: str, limit: int) -> str:
-    """The filing's main document and its EX-99 exhibits (press releases, guidance)."""
-    return "\n\n".join(f"[{t}]\n{x}" for t, x in _documents(cik, acc))[:limit]
+def filing_text(cik: int, acc: str, limit: int | None = None, every: bool = False) -> str:
+    """The filing's documents as text. With every=True and no limit: every document and exhibit, whole."""
+    text = "\n\n".join(f"[{t}]\n{x}" for t, x in _documents(cik, acc, every))
+    return text if limit is None else text[:limit]
 
 
 def recent_reports(cik: int, asof: pd.Timestamp, limits: dict | None = None) -> tuple[dict[str, str], str | None]:
