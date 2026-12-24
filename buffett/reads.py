@@ -31,14 +31,41 @@ READS = ROOT / "paper" / "reads.csv"
 COLUMNS = ["read_on", "symbol", "cik", "accession", "form", "filed", "reader", "scope", "summary", "effect"]
 # scope: "full" (every document and exhibit read), "parsed" (structured form, every field read by the parser),
 # or "partial: <what was read>". Only full and parsed count as read; a partial read keeps the stock waiting.
-COUNTS_AS_READ = ("full", "parsed")
+COUNTS_AS_READ = ("full", "parsed", "ai")
+# "ai": read in full, every page, by the daily AI reader (run_daily_reader.py, approved by Jonathan 24 Dec 2026
+# for all ~4,300 universe stocks). For a fund holding or candidate the weekly review still re-reads in full any
+# filing the AI judged material before deciding.
+LEDGER = ROOT / "paper" / "reader" / "ledger"   # universe-wide reads, one gzipped CSV per month
 STRUCTURED = ("3", "4", "5", "3/A", "4/A", "5/A", "144", "144/A")
 
 
+_ledger_cache: dict = {}
+
+
 def load() -> pd.DataFrame:
-    if not READS.exists():
+    """The hand ledger (paper/reads.csv) plus the AI reader's monthly ledgers."""
+    parts = [pd.read_csv(READS, dtype=str)] if READS.exists() else []
+    for f in sorted(LEDGER.glob("*.csv.gz")) if LEDGER.exists() else []:
+        key = (f, f.stat().st_mtime)
+        if key not in _ledger_cache:
+            _ledger_cache[key] = pd.read_csv(f, dtype=str)
+        parts.append(_ledger_cache[key])
+    if not parts:
         return pd.DataFrame(columns=COLUMNS)
-    return pd.read_csv(READS, dtype=str).fillna("")
+    return pd.concat(parts, ignore_index=True).fillna("")
+
+
+def log_bulk(rows: list[dict], month: str) -> None:
+    """Append AI-reader rows to paper/reader/ledger/<month>.csv.gz (kept out of reads.csv for size)."""
+    if not rows:
+        return
+    LEDGER.mkdir(parents=True, exist_ok=True)
+    f = LEDGER / f"{month}.csv.gz"
+    new = pd.DataFrame([{**{k: r.get(k, "") for k in COLUMNS}, "read_on": r.get("read_on") or str(date.today())}
+                        for r in rows])
+    old = pd.read_csv(f, dtype=str) if f.exists() else pd.DataFrame(columns=COLUMNS)
+    out = pd.concat([old, new], ignore_index=True).drop_duplicates("accession", keep="first")
+    out.to_csv(f, index=False, compression="gzip")
 
 
 def log(rows: list[dict]) -> None:
