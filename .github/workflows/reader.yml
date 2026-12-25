@@ -1,0 +1,44 @@
+name: Daily filing reader
+# Jonathan approved 24 Dec 2026: read every new SEC filing of all ~4,300 universe stocks, once (~$34/month).
+# Caps: $6 a run, $60 a month (run_daily_reader.py). Schedules run only from main; until then the morning
+# task dispatches this workflow on the working branch.
+on:
+  schedule:
+    - cron: "23 10 * * 2-6"     # 5:23 AM Toronto, Tue-Sat: reads the previous business day's filings
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List and estimate only"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reader
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Read new filings
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python run_daily_reader.py ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Commit the reads
+        if: always()
+        run: |
+          git config user.name "buffett-engine bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add paper/reader/ results/llm_archive/ || true
+          git commit -m "daily reader $(date +%F)" || echo "nothing to commit"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

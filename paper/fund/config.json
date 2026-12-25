@@ -58,5 +58,8 @@
   "max_workout_total_scarce": 0.6
  },
  "tbill_proxy": "BIL",
- "cash_note": "v1.3 (Jonathan, 20 Dec 2026, before launch): money not in a pick is held in SPY, not T-bills, because the bar is 'beat SPY'. The weekly report also shows the same fund with T-bills (BIL) for idle money."
+ "cash_note": "v1.3 (Jonathan, 20 Dec 2026, before launch): money not in a pick is held in SPY, not T-bills, because the bar is 'beat SPY'. The weekly report also shows the same fund with T-bills (BIL) for idle money.",
+ "freshness_from": "2026-12-24",
+ "every_filing_from": "2026-12-24",
+ "version": "1.5"
 }

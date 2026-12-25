@@ -9,7 +9,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [deepread, deepread_resume, blind_backtest, blind_partnership, partnership, archive, redline_pilot, redline_pilot_reuse, redline_stage3, redline_stage3_reuse]
+        options: [deepread, deepread_resume, blind_backtest, blind_partnership, partnership, archive, redline_pilot, redline_pilot_reuse, redline_stage3, redline_stage3_reuse, filing_reader_trial, filing_reader_trial_reuse, daily_reader]
         default: deepread
       limit:
         description: "Trial run on the first N companies (blank = all)"
@@ -48,6 +48,16 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_redline_pilot.py --stage3 ${{ inputs.job == 'redline_stage3_reuse' && '--reuse' || '' }}
+      - name: AI filing reader trial (75 stocks, every page, ~$1, approved 24 Dec 2026)
+        if: ${{ inputs.job == 'filing_reader_trial' || inputs.job == 'filing_reader_trial_reuse' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python run_filing_reader.py ${{ inputs.job == 'filing_reader_trial_reuse' && '--reuse' || '' }}
+      - name: Daily filing reader, all universe stocks (approved 24 Dec 2026, caps $6/run $60/month)
+        if: ${{ inputs.job == 'daily_reader' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python run_daily_reader.py
       - name: Archive batch answers
         if: ${{ inputs.job == 'archive' }}
         env:
@@ -59,12 +69,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_partnership.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }}
       - name: Read 10-Ks and pick
-        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'partnership' && inputs.job != 'archive' && inputs.job != 'redline_pilot' && inputs.job != 'redline_pilot_reuse' && inputs.job != 'redline_stage3' && inputs.job != 'redline_stage3_reuse' }}
+        if: ${{ inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'partnership' && inputs.job != 'archive' && inputs.job != 'redline_pilot' && inputs.job != 'redline_pilot_reuse' && inputs.job != 'redline_stage3' && inputs.job != 'redline_stage3_reuse' && inputs.job != 'filing_reader_trial' && inputs.job != 'filing_reader_trial_reuse' && inputs.job != 'daily_reader' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run_deepread.py ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} ${{ inputs.job == 'deepread_resume' && '--resume' || '' }}
       - name: Record entry prices
-        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'deepread_resume' && inputs.job != 'archive' && inputs.job != 'redline_pilot' && inputs.job != 'redline_pilot_reuse' && inputs.job != 'redline_stage3' && inputs.job != 'redline_stage3_reuse' }}
+        if: ${{ !inputs.limit && inputs.job != 'blind_backtest' && inputs.job != 'blind_partnership' && inputs.job != 'deepread_resume' && inputs.job != 'archive' && inputs.job != 'redline_pilot' && inputs.job != 'redline_pilot_reuse' && inputs.job != 'redline_stage3' && inputs.job != 'redline_stage3_reuse' && inputs.job != 'filing_reader_trial' && inputs.job != 'filing_reader_trial_reuse' && inputs.job != 'daily_reader' }}
         run: |
           f=$(ls -t paper/picks_*.json | head -1)
           python run_paper.py --record "$f"

@@ -64,13 +64,65 @@ order larger than 10% of a day's trading, because those returns could not be had
    A new picks file only adds names: holdings leave through these rules, never because a later file
    does not list them again.
 3. **Deal done or delisted.** A holding with no price for 10 trading days is cashed out at its last price.
-4. **Thesis broken.** In the weekly review, Claude reads every new 8-K, 10-Q and deal filing of each
-   holding. A holding is sold only when the fact its valuation rests on is no longer true: a merger
+4. **Thesis broken.** In the weekly review, Claude reads every new 8-K (with its exhibits), 10-Q, 10-K,
+   earnings release and deal filing of each holding. A holding is sold only when the fact its valuation rests on is no longer true: a merger
    terminated, an asset sale collapsed, a restatement or fraud, a going-concern warning, or new shares
    diluting holders by more than 20%. A falling price alone is never a reason. Each such sale is a line in
    `manual_exits.csv` with a link to the filing, so every judgement call is on the record.
 
 Workouts are held until the deal closes or breaks.
+
+## Check first: every decision rests on the newest filings (v1.4, 24 Dec 2026)
+
+Jonathan's standing rule (24 Dec 2026): "everything has to be checked before things are decided. Not
+just this time." The 17 Dec small-cap picks were valued from annual reports up to ten months old, and
+eGain's earnings guidance, published before the pick, already contradicted its thesis. From v1.4:
+
+* **Buys.** A pick records `read_through`, the filing date of the newest report its reader saw. Both
+  readers are given the newest 10-K or 10-Q, the newest earnings release *with its press-release
+  exhibit* (results and guidance) and the later 8-Ks (`buffett/freshness.py`). The fund buys only if no
+  10-K, 10-Q or earnings release was filed after `read_through` and up to the fill day. A pick without
+  `read_through`, or a company whose filing list can't be fetched, is not bought; the report lists it
+  under "Waiting on a check of the newest filings".
+* **Values and sells.** A holding's value is re-checked whenever the company files a new 10-K, 10-Q or
+  earnings release. The weekly review reads it and adds a line to `value_checks.csv` (date, new low and
+  base values, price, `read_through`, verdict and the facts behind it). Picks are never edited; the
+  latest check replaces the pick's values from its own date. A value-based sale waits while a holding's
+  value has not been re-checked against its newest report. Time limits (two years) and cash-outs of
+  stocks with no price still apply as before.
+* **Holds and thesis breaks.** The weekly review reads every new filing before deciding to hold or sell,
+  and says in the journal which filings it read. If a filing can't be fetched or read, the decision
+  waits and the journal says so.
+* **Rule changes.** Every proposal at a quarterly review states which filings and data it was checked
+  against, and an outside analysis is checked against the filings before any of its numbers are used.
+
+### Every filing, every stock (v1.5, 24 Dec 2026)
+
+Jonathan, 24 Dec 2026: "I want every filling read. Accurate decisions can't be made without accurate
+data", and "not just these four ... E.V.E.R.Y. stock." v1.4 still let a decision rest on the newest
+10-K, 10-Q and earnings release alone: the CEO of Safehold sold 255,000 shares on 21-23 Dec, as the
+fund was buying, and nothing in the engine read insider forms. From v1.5:
+
+* **What counts.** Every filing of every form the company files, or that is filed about it (insider
+  Forms 3/4/5 and 144, Schedules 13D/13G, proxies, prospectuses, registration statements, tender and
+  merger documents, NT late-filing notices, amendments), with every exhibit and every page, including
+  annual reports that come only as a PDF.
+* **The reading ledger.** `paper/reads.csv` (add-only, `buffett/reads.py`) has one line per filing read:
+  accession number, who read it, scope, a summary and its effect on the value or thesis. Scope is
+  `parsed` (insider, 144 and passive 13G forms, read field by field with footnotes by
+  `buffett/ownership.py`), `full` (every document read), or `partial: <what was read>`. A partial read
+  is written down honestly but does not count.
+* **The gate.** From `every_filing_from` in `config.json`, a buy, a value-based sale or a value change
+  waits while any filing of the stock filed since its last value check is not read in full or parsed
+  (`freshness.stale_reason(..., every_filing=True)`). Activist 13Ds are parsed but must also be read in
+  full, because their plans are in prose.
+* **Every stock.** Jonathan chose on 24 Dec 2026 (card) to read every new filing of all ~4,300 universe
+  stocks, once, and to read a stock's past year once when a screen first looks at it: "How can an
+  accurate decision be made with incomplete data?" `run_daily_reader.py` does it each business day
+  (insider forms parsed free, everything else read in full by Haiku; ledger in `paper/reader/ledger/`,
+  caps $6 a run and $60 a month). For fund holdings and candidates the AI read is a first pass: the
+  weekly review and the morning task read those filings in full themselves before any decision. Shadow
+  sleeves are rule tests and are not gated, but their holdings' filings are read like every other stock's.
 
 ## What runs when
 

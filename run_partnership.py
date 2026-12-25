@@ -67,14 +67,17 @@ def tenk_doc(cik: int) -> str:
                             mdna_cap=30_000, notes_first=True) if len(text) > 5000 else ""
 
 
+READ_THROUGH: dict[int, str | None] = {}
+
+
 def docs_for(row: pd.Series, idx: pd.DataFrame, today: pd.Timestamp) -> dict[str, str]:
     cik = int(row["cik"])
-    rec = events.recent_filings(cik, today, idx)
+    from buffett import freshness
     docs = {"10-K (latest annual report)": tenk_doc(cik)}
-    if rec["10-Q"]:
-        docs["10-Q (latest quarter)"] = events.doc_text(rec["10-Q"][0], LIMITS["10-Q"])
-    if rec["8-K"]:
-        docs["8-Ks (last 120 days)"] = "\n\n---\n\n".join(events.doc_text(p, 8000) for p in rec["8-K"])[:LIMITS["8-K"]]
+    # v1.4: the newest 10-Q, the newest earnings release with its press-release exhibit (results and
+    # guidance) and the later 8-Ks; the date of the newest one read goes on the pick as read_through.
+    recent, READ_THROUGH[cik] = freshness.recent_reports(cik, today, {"10-Q": LIMITS["10-Q"], "8-K": LIMITS["8-K"]})
+    docs.update(recent)
     if isinstance(row.get("event_path"), str):
         docs[f"{row['event_form']} ({row['event']}, filed {row['event_filed']:%Y-%m-%d})"] = \
             events.doc_text(row["event_path"], LIMITS["event"])
@@ -142,7 +145,7 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
     for i, (_, r) in enumerate(gens.iterrows()):
         picks.append({"symbol": r["ticker"], "play": r["play"], "weight": 0.15 if i < 2 else 0.10,
                       "price": r["price"], "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
-                      "reason": r["valuation_basis"]})
+                      "read_through": READ_THROUGH.get(int(r["cik"])), "reason": r["valuation_basis"]})
     while sum(x["weight"] for x in picks) > 0.70 + 1e-9:
         picks[-1]["weight"] = round(picks[-1]["weight"] - 0.05, 2)
         if picks[-1]["weight"] <= 0:
@@ -152,7 +155,8 @@ def portfolio(reads: pd.DataFrame) -> list[dict]:
                       "price": r["price"], "conservative_value": r["conservative_value_ps"], "downside_value": r["downside_value_ps"],
                       "probability": r["event_probability"], "months": r["months_to_realise"],
                       "expected_annualized": round(float(r["annualized"]), 3),
-                      "net_spread": round(float(r["net_spread"]), 3), "reason": r["valuation_basis"]})
+                      "net_spread": round(float(r["net_spread"]), 3), "read_through": READ_THROUGH.get(int(r["cik"])),
+                      "reason": r["valuation_basis"]})
     return picks
 
 
