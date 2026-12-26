@@ -1,0 +1,24 @@
+{
+ "applied": {
+  "smallcap": "picks_smallcap_2026-12-17.json"
+ },
+ "exited": {
+  "smallcap": [
+   "IMXI",
+   "AIV",
+   "STRS"
+  ]
+ },
+ "pending": [],
+ "manual_done": [
+  "2026-12-18|smallcap|IMXI",
+  "2026-12-18|smallcap|AIV",
+  "2026-12-18|smallcap|STRS"
+ ],
+ "inception": "2026-12-21",
+ "banned": {
+  "IMXI": "2026-12-18",
+  "AIV": "2026-12-18",
+  "STRS": "2026-12-18"
+ }
+}
