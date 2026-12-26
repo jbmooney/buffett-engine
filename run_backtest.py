@@ -29,6 +29,9 @@ def sec_tickers() -> dict[str, int]:
     path = fetch.DATA_DIR / "company_tickers.json"
     if not path.exists():
         r = fetch._get(TICKERS_URL, fetch._sec_limiter, {"User-Agent": fetch.SEC_USER_AGENT})
+        if r is None:
+            raise RuntimeError(f"could not fetch {TICKERS_URL}")
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(r.content)
     data = json.loads(path.read_text())
     return {v["ticker"].replace("-", "."): int(v["cik_str"]) for v in data.values()}

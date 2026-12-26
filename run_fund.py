@@ -55,8 +55,13 @@ def cik_of(sym: str) -> int | None:
         try:
             from run_backtest import sec_tickers
             _ciks = sec_tickers()
-        except Exception:
+        except Exception as e:  # the Friday Action once lost every CIK this way (26 Dec 2026): say so, use the saved map
+            print(f"SEC ticker map unavailable ({e}); using paper/fund/ciks.json")
             _ciks = {}
+        saved = FUND / "ciks.json"
+        if saved.exists():
+            for k, v in json.loads(saved.read_text()).items():
+                _ciks.setdefault(k, int(v))
     return _ciks.get(sym.replace("-", "."))
 
 
