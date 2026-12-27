@@ -95,6 +95,9 @@ def load_csv(path: Path) -> list[dict]:
     return list(csv.DictReader(path.open())) if path.exists() else []
 
 
+MAX_PARSED_ROWS = 15
+
+
 def reads_section(day: str, since: str) -> list:
     rows = [r for r in load_csv(ROOT / "paper/reads.csv") if since <= r["read_on"] <= day]
     story = [Paragraph("Documents read", H2)]
@@ -115,8 +118,24 @@ def reads_section(day: str, since: str) -> list:
         by_sym.setdefault(r["symbol"], []).append(r)
     for sym in sorted(by_sym):
         story.append(Paragraph(f"{escape(sym)} ({len(by_sym[sym])})", H3))
+        rows_s = by_sym[sym]
+        parsed_s = [r for r in rows_s if r["scope"] == "parsed"]
+        if len(parsed_s) > MAX_PARSED_ROWS:
+            # A first catch-up of a year of insider forms would fill hundreds of pages: count them instead,
+            # and still list every open-market buy, the signal worth seeing.
+            effects: dict[str, int] = {}
+            for r in parsed_s:
+                effects[r["effect"] or "no trade signal"] = effects.get(r["effect"] or "no trade signal", 0) + 1
+            forms = sorted({r["form"] for r in parsed_s})
+            story.append(P(f"{len(parsed_s)} structured forms parsed ({', '.join(forms)}), filed "
+                           f"{min(r['filed'] for r in parsed_s)} to {max(r['filed'] for r in parsed_s)}: "
+                           + "; ".join(f"{n} {escape(k)}" for k, n in sorted(effects.items(), key=lambda x: -x[1]))
+                           + ". Open-market buys are listed below; the rest are in paper/reads.csv."))
+            rows_s = [r for r in rows_s if r["scope"] != "parsed" or "buy" in (r["effect"] or "")]
+            if not rows_s:
+                continue
         tbl = [["Form / filed", "Scope", "Key findings", "Effect on thesis or value"]]
-        for r in sorted(by_sym[sym], key=lambda x: x["filed"]):
+        for r in sorted(rows_s, key=lambda x: x["filed"]):
             tbl.append([Paragraph(f"{escape(r['form'])}<br/>{escape(r['filed'])}<br/>"
                                   f"<font size=6 color='grey'>{escape(r['accession'])}</font>", SMALL),
                         P(r["scope"]), P(r["summary"]), P(r["effect"])])
