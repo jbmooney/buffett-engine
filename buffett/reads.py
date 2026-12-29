@@ -106,7 +106,11 @@ def auto_read(symbol: str, cik: int, since, asof) -> int:
     if todo is None:
         return 0
     rows = []
+    led = load()
+    parsed_before = set(led.loc[led["reader"] == "parser", "accession"]) if len(led) else set()
     for f in todo[todo["form"].map(is_structured)].itertuples():
+        if f.accession in parsed_before:
+            continue                       # 13D cover already parsed; its prose still waits for a full read
         raw = freshness.raw_filing(cik, f.accession)
         if raw is None:
             continue
