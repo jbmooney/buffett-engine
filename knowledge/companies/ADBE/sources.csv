@@ -1,0 +1,15 @@
+date,type,title,url,read,what_it_added
+2026-12-09,filing,Q4 FY2026 results (8-K),https://www.sec.gov/Archives/edgar/data/796343/0000796343-26-000177.txt,full,"2027 forecast, new revenue split, contracts"
+2026-09-22,filing,Q3 FY2026 10-Q,https://www.sec.gov/Archives/edgar/data/796343/0000796343-26-000156.txt,parts,"Semrush price, FTC case, ARR of 11.2% one quarter before it fell to 9.5%"
+2026-01-15,filing,FY2025 10-K,https://www.sec.gov/Archives/edgar/data/796343/0000796343-26-000003.txt,parts,"business, competition, contracts a year earlier"
+2026-12-17,filing,Narayen Form 4 (Dec) and earlier Form 4s,https://www.sec.gov/Archives/edgar/data/796343/0000796343-26-000185.txt,full,share sales by the departing CEO
+2018-2025,filing,December results releases for eight years,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=796343&type=8-K,parts,targets against results
+2026-12-09,call,Q4 FY2026 earnings call,https://www.fool.com/earnings/call-transcripts/2026/12/10/adobe-adbe-q4-2026-earnings-call-transcript/,machine summary,"why ARR missed, shorter contracts, 108% enterprise retention"
+2026-03-12,call,Q1 FY2026 earnings call,https://www.fool.com/earnings/call-transcripts/2026/03/12/adobe-adbe-q1-2026-earnings-call-transcript/,machine summary,stock-photo decline and CEO exit
+2026-12-10,news,Investing.com: earnings questions answered,https://www.investing.com/news/stock-market-news/adobe-earnings-analysis-questions-answered-and-next-catalysts-93CH-5080247,machine summary,analyst downgrades and targets of $180 to $240
+2026-12-10,news,"Stocktwits: ""stuck with few possible catalysts""",https://stocktwits.com/news-articles/markets/equity/adbe-stock-stuck-with-few-possible-catalysts-says-bernstein-analysts-cut-targets-amid-slowing-arr-growth/cN5Nc21R9x0,machine summary,the bear side on Wall Street
+2026-12-18,news,WireSift: Is AI really killing Adobe?,https://wiresift.substack.com/p/is-ai-really-killing-adobe-9x-pe,machine summary,"both sides; Firefly downloads after Gemini's editor"
+2026-12-14,news,PetaPixel: awkward AI balancing act,https://petapixel.com/2026/12/14/adobes-record-revenue-is-overshadowed-by-its-awkward-ai-balancing-act/,machine summary,photographers' complaints
+2026-12-10,news,Market Research Media: Creative Cloud stalls,https://marketresearchmedia.com/adobe-q4-fy2026-earnings/,machine summary,how much of EPS growth is buybacks
+2026-11-04,competitor,Figma Q3 2026 results,https://www.sec.gov/Archives/edgar/data/0001579878/000162828026070133/q326pressrelease.htm,machine summary,"growth, retention, margins"
+2026-11,competitor,Sacra: Canva estimates,https://sacra.com/c/canva/,machine summary,"revenue estimate, users, layoffs"

@@ -10,8 +10,10 @@ Sources (all in the repo, nothing is invented here):
   paper/reader/today.md        the AI filing reader's daily summary, if it ran
   paper/fund/IMPROVEMENT.md    weekly-log entries dated that day (nightly tests, reading notes)
   paper/daily/notes/<date>.md  the session's own judgement: what is wise to do / not do, open questions
+  knowledge/lessons/<date>.md  what the Engine learned about an industry or business; knowledge/ holds the files
 
-Usage: python run_daily_journal.py [YYYY-MM-DD] [--since YYYY-MM-DD]
+Usage: python run_daily_journal.py [YYYY-MM-DD] [--since YYYY-MM-DD] [--lessons-since YYYY-MM-DD]
+       python run_daily_journal.py --knowledge OUT.pdf   the whole circle of competence as one PDF
 Writes paper/daily/<date>.pdf. --since widens the reads window (e.g. a day the job was skipped).
 """
 from __future__ import annotations
@@ -27,12 +29,13 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer, Table,
+from reportlab.platypus import (PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "paper" / "daily"
 NOTES = OUT / "notes"
+KNOW = ROOT / "knowledge"
 HOLD_CIK = {"SAFE": "1095651", "EGAN": "1066194", "FRPH": "844059", "BL": "1666134"}
 
 ss = getSampleStyleSheet()
@@ -41,6 +44,7 @@ H2 = ParagraphStyle("h2", parent=ss["Heading2"], fontSize=13, spaceBefore=10, sp
 H3 = ParagraphStyle("h3", parent=ss["Heading3"], fontSize=11, spaceBefore=6, spaceAfter=2)
 BODY = ParagraphStyle("b", parent=ss["BodyText"], fontSize=9.5, leading=12.5)
 SMALL = ParagraphStyle("s", parent=BODY, fontSize=8, leading=10)
+BULLET = ParagraphStyle("bl", parent=BODY, leftIndent=14, bulletIndent=2, spaceAfter=2)
 GREY = ParagraphStyle("g", parent=SMALL, textColor=colors.grey)
 
 
@@ -49,31 +53,53 @@ def P(text: str, style=BODY) -> Paragraph:
 
 
 def md_inline(text: str) -> str:
-    """Escape, then turn **bold** into <b>."""
-    t = escape(text)
+    """Escape, then turn **bold** into <b> and *italic* into <i>; a [link](target) keeps its words."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", escape(text)).replace("`", "")
+    t = re.sub(r"(?<![*\w])\*(?![*\s])([^*]+?)\*(?!\*)", r"<i>\1</i>", t)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
 
 
 def md_block(md: str) -> list:
-    """Tiny markdown: '## ' headings, '- ' bullets, paragraphs."""
-    out, para = [], []
+    """Tiny markdown: headings, bullets, numbered lists, tables, paragraphs."""
+    out, para, item, rows = [], [], [], []
 
     def flush():
         if para:
             out.append(Paragraph(md_inline(" ".join(para)), BODY))
             para.clear()
+        if item:
+            out.append(Paragraph(md_inline(" ".join(item[1:])), BULLET, bulletText=item[0]))
+            item.clear()
+        if rows:
+            cells = [[Paragraph(md_inline(c.strip()), SMALL) for c in r.strip("|").split("|")] for r in rows
+                     if not re.fullmatch(r"[|\s:-]+", r)]
+            n = max(len(r) for r in cells)
+            cells = [r + [Paragraph("", SMALL)] * (n - len(r)) for r in cells]
+            out.extend([table(cells, [7.3 * inch / n] * n), Spacer(1, 6)])
+            rows.clear()
 
     for line in md.splitlines():
         s = line.strip()
-        if not s:
+        mark = re.match(r"([-*]|\d+\.) +(.*)", s)
+        if s.startswith("|"):
+            if not rows:
+                flush()
+            rows.append(s)
+        elif not s:
             flush()
         elif s.startswith("## "):
             flush(); out.append(Paragraph(md_inline(s[3:]), H2))
         elif s.startswith("### "):
             flush(); out.append(Paragraph(md_inline(s[4:]), H3))
-        elif s.startswith("- "):
-            flush(); out.append(Paragraph(md_inline(s[2:]), BODY, bulletText="•"))
+        elif s.startswith("# "):
+            flush(); out.append(Paragraph(md_inline(s[2:]), H1))
+        elif mark:
+            flush(); item.extend(["•" if mark[1] in "-*" else mark[1], mark[2]])
+        elif item:
+            item.append(s)
         else:
+            if rows:
+                flush()
             para.append(s)
     flush()
     return out
@@ -195,6 +221,36 @@ def log_section(day: str) -> list:
     return [Paragraph("Engine work log", H2)] + [P(e) for e in entries]
 
 
+def knowledge_section(day: str, since: str) -> list:
+    """The day's lessons, then the circle of competence as it stands."""
+    out = []
+    for p in sorted((KNOW / "lessons").glob("*.md")):
+        if since <= p.stem <= day:
+            out += md_block(p.read_text()) + [Spacer(1, 4)]
+    if not out:
+        return []
+    out = [Paragraph("What the Engine learned", H2)] + out
+    circle = KNOW / "CIRCLE.md"
+    if circle.exists():
+        body = circle.read_text().split("\n", 1)[1]
+        out += [Paragraph("Circle of competence", H2)] + md_block(body.replace("\n## ", "\n### "))
+    return out
+
+
+def knowledge_book(out: Path) -> Path:
+    """Every industry lesson and company file in one PDF, to read away from the repo."""
+    files = [KNOW / "CIRCLE.md", *sorted((KNOW / "industries").glob("*.md")),
+             *sorted((KNOW / "companies").glob("*/business.md"))]
+    story = []
+    for f in files:
+        story += ([PageBreak()] if story else []) + md_block(f.read_text())
+    story += [Spacer(1, 10), P("Written by an AI for testing the engine on paper; not advice.", GREY)]
+    SimpleDocTemplate(str(out), pagesize=letter, leftMargin=0.55 * inch, rightMargin=0.55 * inch,
+                      topMargin=0.6 * inch, bottomMargin=0.6 * inch,
+                      title="Buffett Engine: circle of competence").build(story, onFirstPage=_footer, onLaterPages=_footer)
+    return out
+
+
 def ai_reader_section() -> list:
     p = ROOT / "paper/reader/today.md"
     if not p.exists():
@@ -203,7 +259,7 @@ def ai_reader_section() -> list:
     return [Paragraph("AI filing reader: latest summary", H2), P("\n".join(txt), SMALL)]
 
 
-def build(day: str, since: str) -> Path:
+def build(day: str, since: str, lessons_since: str | None = None) -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{day}.pdf"
     d = dt.date.fromisoformat(day)
@@ -214,6 +270,7 @@ def build(day: str, since: str) -> Path:
         story += md_block(notes.read_text())
     else:
         story.append(P("No judgement notes were written for this day."))
+    story += knowledge_section(day, lessons_since or since)
     story += fund_section(day)
     story += values_section(day)
     story += reads_section(day, since)
@@ -238,5 +295,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("day", nargs="?", default=str(dt.date.today()))
     ap.add_argument("--since")
+    ap.add_argument("--lessons-since")
+    ap.add_argument("--knowledge", metavar="OUT.pdf")
     a = ap.parse_args()
-    print(build(a.day, a.since or a.day))
+    print(knowledge_book(Path(a.knowledge)) if a.knowledge
+          else build(a.day, a.since or a.day, a.lessons_since))
