@@ -123,9 +123,35 @@ def _pdf_text(body: str) -> str:
         import logging
         from pypdf import PdfReader
         logging.getLogger("pypdf").setLevel(logging.ERROR)
-        return "\n".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(bytes(data))).pages).strip()
+        text = "\n".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(bytes(data))).pages).strip()
     except Exception:
+        text = ""
+    if len(text) < 200:
+        text = _ocr_pdf(bytes(data)) or text   # scanned exhibits (signature pages, sales tables) have no text layer
+    return text
+
+
+def _ocr_pdf(data: bytes) -> str:
+    """OCR a PDF with pdftoppm + tesseract when they are installed; "" otherwise."""
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    if not data or not (shutil.which("pdftoppm") and shutil.which("tesseract")):
         return ""
+    with tempfile.TemporaryDirectory() as d:
+        pdf = Path(d) / "x.pdf"
+        pdf.write_bytes(data)
+        try:
+            subprocess.run(["pdftoppm", "-r", "200", "-png", str(pdf), str(Path(d) / "p")], check=True,
+                           capture_output=True, timeout=600)
+        except Exception:
+            return ""
+        pages = []
+        for png in sorted(Path(d).glob("p-*.png")):
+            r = subprocess.run(["tesseract", str(png), "-", "--psm", "6"], capture_output=True, text=True, timeout=300)
+            pages.append(r.stdout)
+        return "\n".join(pages).strip()
 
 
 def _documents(cik: int, acc: str, every: bool = False) -> list[tuple[str, str]]:
@@ -151,8 +177,8 @@ def _documents(cik: int, acc: str, every: bool = False) -> list[tuple[str, str]]
                 continue          # images, spreadsheets, encoded binaries
             if fn.endswith(".pdf"):
                 text = _pdf_text(body)
-                if text:
-                    out.append((typ, text))
+                # never drop a document silently: a reader must see that this exhibit had no readable text
+                out.append((typ, text or "(PDF document: no text could be extracted or OCR'd; read it by hand)"))
                 continue
         elif not (typ in PERIODIC or typ.startswith(("8-K", "EX-99"))):
             continue
