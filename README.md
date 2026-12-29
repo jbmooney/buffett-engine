@@ -28,6 +28,13 @@ next-close fills, trading costs, T-bill cash and the engine's sell rules. GitHub
 market every Friday (`.github/workflows/fund.yml`) and a weekly review emails a summary. Rules are in
 `paper/fund/policy.md`; the improvement backlog and the bar for real money are in `paper/fund/IMPROVEMENT.md`.
 
+## Circle of competence
+
+`knowledge/` is what the engine has learned about businesses and industries: a plain-English file and a scenario
+valuation per company, a lesson per industry, and dated predictions that are scored when they come due.
+[knowledge/CIRCLE.md](knowledge/CIRCLE.md) is the map, [knowledge/METHOD.md](knowledge/METHOD.md) the method.
+Run `python run_knowledge.py` to see what is studied next. No paid AI; files inform the fund but do not trade.
+
 ## Layout
 
 | File | What it does |

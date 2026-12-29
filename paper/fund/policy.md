@@ -124,6 +124,13 @@ fund was buying, and nothing in the engine read insider forms. From v1.5:
   weekly review and the morning task read those filings in full themselves before any decision. Shadow
   sleeves are rule tests and are not gated, but their holdings' filings are read like every other stock's.
 
+## Circle of competence (29 Dec 2026)
+
+When a stock looks interesting, the nightly session studies the whole business and files it under `knowledge/`
+(method: `knowledge/METHOD.md`). These files inform; they do not trade. A valuation call in one is not a buy or a
+sell, and every rule on this page still applies. Whether a buy should first need a finished file is a rule
+change, to be decided at the quarterly review of 14 March 2027.
+
 ## What runs when
 
 | When | What | Where |

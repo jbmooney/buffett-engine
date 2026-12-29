@@ -1,0 +1,80 @@
+{
+ "symbol": "VITL",
+ "name": "Vital Farms",
+ "cik": 1579733,
+ "industry": "eggs",
+ "updated": "2026-12-29",
+ "read_from": "2025-12-28",
+ "price": 9.35,
+ "price_date": "2026-12-28",
+ "units": "$ millions, shares in millions",
+ "moat": {
+  "width": "narrow",
+  "trend": "eroding"
+ },
+ "shares": 44.5,
+ "net_cash": -72,
+ "segments": {
+  "Eggs": 712
+ },
+ "scenarios": {
+  "low": {
+   "odds": 0.35,
+   "why": "Cheap eggs last into 2028, the cash runs short, and the company sells new shares near $5",
+   "growth": {
+    "Eggs": [
+     -0.03,
+     0.02
+    ]
+   },
+   "margin": [
+    -0.01,
+    0.03
+   ],
+   "terminal_growth": 0.02,
+   "one_off": {
+    "1": -80,
+    "2": -20
+   },
+   "new_equity": 75,
+   "new_shares": 15
+  },
+  "base": {
+   "odds": 0.45,
+   "why": "Margins recover to about where they were in 2023, before the bird flu boom years",
+   "growth": {
+    "Eggs": [
+     0.04,
+     0.04
+    ]
+   },
+   "margin": [
+    0.005,
+    0.055
+   ],
+   "terminal_growth": 0.025,
+   "one_off": {
+    "1": -80,
+    "2": -10
+   }
+  },
+  "high": {
+   "odds": 0.2,
+   "why": "The brand returns to near 2024-25 margins and fills the plant it has",
+   "growth": {
+    "Eggs": [
+     0.09,
+     0.05
+    ]
+   },
+   "margin": [
+    0.02,
+    0.08
+   ],
+   "terminal_growth": 0.025,
+   "one_off": {
+    "1": -80
+   }
+  }
+ }
+}

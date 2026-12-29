@@ -1,0 +1,19 @@
+{
+ "symbol": "ADBE", "name": "Adobe", "cik": 796343, "industry": "creative-software",
+ "updated": "2026-12-29", "read_from": "2025-12-28", "price": 207.25, "price_date": "2026-12-28",
+ "units": "$ millions, shares in millions",
+ "moat": {"width": "narrow", "trend": "eroding"},
+ "shares": 384, "net_cash": -145,
+ "segments": {"Creativity": 11890, "Productivity": 7490, "CXO": 6390, "Other": 871},
+ "scenarios": {
+  "low": {"odds": 0.30, "why": "AI tools take the casual and freelance users, enterprises buy fewer seats, and price cuts eat the margin",
+   "growth": {"Creativity": [-0.04, -0.08], "Productivity": [0.05, 0.0], "CXO": [0.07, 0.02], "Other": [-0.10, -0.10]},
+   "margin": [0.285, 0.22], "terminal_growth": -0.02},
+  "base": {"odds": 0.50, "why": "Creativity stays flat as guided and then slips a little; documents and marketing keep growing but slow",
+   "growth": {"Creativity": [0.0, -0.01], "Productivity": [0.08, 0.03], "CXO": [0.09, 0.03], "Other": [-0.10, -0.05]},
+   "margin": [0.285, 0.275], "terminal_growth": 0.02},
+  "high": {"odds": 0.20, "why": "Free users convert, enterprises pay for AI volume, and Creativity grows again",
+   "growth": {"Creativity": [0.02, 0.04], "Productivity": [0.10, 0.05], "CXO": [0.11, 0.05], "Other": [-0.05, 0.0]},
+   "margin": [0.29, 0.31], "terminal_growth": 0.03}
+ }
+}
