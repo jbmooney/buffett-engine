@@ -16,6 +16,11 @@ Sleeves (each backed by a free, survivorship-free backtest on Sharadar 2017-2025
   cash_biotech_small  the same rule down to $50k a day, positions sized $2-5k (the small-capacity idea).
   momentum_large  the 30 US companies over $10B with the best 12-1 month return; 12 months; benchmark SPY.
                 results/quality_momentum.md: 2017-25 +19.7% vs SPY +15.5%, but carried by a few names.
+  buyback_tender  companies that filed their own tender offer for common shares (first original SC TO-I in a
+                year; cover title common/ordinary/class A/units, not notes, warrants, options, preferred) in the 3
+                months before formation; $100M-$10B, >= $250k a day, price >= $2; 12 months; benchmark IWM.
+                results/self_tender.md: sealed 2021-24 +17.5%/yr vs IWM +0.9%, but only ~30 names and the
+                sealed years were seen twice. Forward record only, from January 2027 (backlog 48).
 
 Free data only: EDGAR (index, filings, companyfacts, submissions), Yahoo prices. The list of companies to
 consider for cash_biotech and momentum_large comes from paper/shadows/universe.csv (Sharadar's ticker table,
@@ -48,6 +53,8 @@ SLEEVES = {
     "cash_biotech": {"hold": 12, "bench": "XBI", "max": 30},
     "cash_biotech_small": {"hold": 12, "bench": "XBI", "max": 30},
     "momentum_large": {"hold": 12, "bench": "SPY", "max": 30},
+    # Company tenders for its own common shares (backlog 48, rule fixed 29-30 Dec 2026 from run_self_tender.py)
+    "buyback_tender": {"hold": 12, "bench": "IWM", "max": 30, "start": "2027-01"},
     # 70% momentum top 30 (cap-weighted, bottom fifth by quality dropped), 20% biotechs below cash, 10% SPY
     "spy_barbell": {"hold": 12, "bench": "SPY", "max": 30, "start": "2027-01"},
     # Dormant panic sleeves (20-22 Dec 2026, run_panic.py / run_value_watchlist.py): a cohort forms only in a
@@ -274,6 +281,54 @@ def form_biotech(d: pd.Timestamp, floor: float) -> list[dict]:
     return rows[:SLEEVES["cash_biotech"]["max"]]
 
 
+def tender_title(cik: int, accession: str) -> str:
+    """The words just before "(Title of Class of Securities)" on a Schedule TO cover, as run_self_tender.kinds."""
+    from buffett import freshness
+    raw = freshness.raw_filing(int(cik), accession) or ""
+    t = re.sub(r"\s+", " ", re.sub(r"&#?\w+;", " ", re.sub(r"<[^>]+>", " ", raw[:400000])))
+    i = t.lower().find("(title of class of securities)")
+    return t[max(0, i - 250):i] if i > 0 else ""
+
+
+def is_common_title(title: str) -> bool:
+    tail = title[-140:]
+    return (bool(re.search(r"common|ordinary|class a|units", tail, re.I))
+            and not re.search(r"preferred|rights|warrant|option|note|debenture", tail, re.I))
+
+
+def form_buyback_tender(d: pd.Timestamp) -> list[dict]:
+    """Same event as run_self_tender.py: an original SC TO-I filed in the 3 months before d, the company's first
+    in 365 days, for common shares. The backtest's universe panel (run_redline) is replaced by the same
+    filters on live data: a current ticker, price >= $2, 30-day dollar volume >= the fund floor, $100M-$10B."""
+    qs = pd.period_range(d - pd.Timedelta(days=470), d - pd.Timedelta(days=1), freq="Q")
+    idx = pd.concat([events._index(q.year, q.quarter) for q in qs], ignore_index=True)
+    idx = idx[(idx["form"] == "SC TO-I") & (idx["filed"] < d)].drop_duplicates("path").sort_values("filed")
+    idx["accession"] = idx["path"].str.extract(r"/([\d-]+)\.txt$")[0]
+    prev = idx.groupby("cik")["filed"].shift()
+    ev = idx[(prev.isna() | (idx["filed"] - prev > pd.Timedelta(days=365)))
+             & (idx["filed"] >= d - pd.DateOffset(months=3))]
+    tmap = tickers()
+    rows = []
+    for r in ev.drop_duplicates("cik", keep="last").itertuples():
+        sym = tmap.get(int(r.cik))
+        if not sym:
+            continue
+        t = tape(sym, d)
+        if not t or t["close"] < 2 or t["dv"] < CFG["min_dollar_volume"]:
+            continue
+        f = facts_asof(int(r.cik), d)
+        mcap = t["close"] * shares_now(f, sym, d)[0]
+        if not (1e8 <= mcap <= 1e10):
+            continue
+        title = tender_title(int(r.cik), r.accession)
+        if not is_common_title(title):
+            continue
+        rows.append({"ticker": sym, "cik": int(r.cik), "dv": t["dv"],
+                     "why": f"own tender offer (SC TO-I {r.accession}) filed {r.filed:%Y-%m-%d}; "
+                            f"cover: {title[-80:].strip()}; market value ${mcap / 1e6:,.0f}M"})
+    return rows[-SLEEVES["buyback_tender"]["max"]:]
+
+
 def large_caps(d: pd.Timestamp) -> list[dict]:
     """Large and mega caps worth at least $10B (momentum may be NaN for a short price history; the momentum
     sleeves drop those)."""
@@ -426,6 +481,7 @@ def form(d: pd.Timestamp) -> None:
                      ("cash_biotech", lambda: form_biotech(d, CFG["min_dollar_volume"])),
                      ("cash_biotech_small", lambda: form_biotech(d, 5e4)),
                      ("momentum_large", lambda: form_momentum(d)),
+                     ("buyback_tender", lambda: form_buyback_tender(d)),
                      ("spy_barbell", lambda: form_barbell(d)),
                      ("panic_buyer", lambda: form_panic(d, jm=False)),
                      ("panic_buyer_jm", lambda: form_panic(d, jm=True)),

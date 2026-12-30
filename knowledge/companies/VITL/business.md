@@ -1,6 +1,6 @@
 # Vital Farms (VITL)
 
-Updated 29 December 2026. Price $9.35 (28 December close). Industry: [eggs](../../industries/eggs.md).
+Updated 30 December 2026 (reading pass; call unchanged). Price $9.35 (28 December close). Industry: [eggs](../../industries/eggs.md).
 
 ## In short
 
@@ -12,7 +12,7 @@ loses money and has borrowed at almost 15%. The brand is real; the finances are 
 ## How it makes money
 
 More than 600 family farms raise hens with at least 108 square feet of pasture each. Vital Farms buys the eggs under contracts lasting
-several years, washes and packs them at one plant in Springfield, Missouri, and sells to grocers. Eggs are 97% of sales.
+several years, washes and packs them at one plant in Springfield, Missouri, and sells to grocers. Eggs are 97% of sales; shell eggs alone are 93%. Butter is being dropped (an $8M to $13M write-down, $7.8M of it already booked).
 
 The profit is the gap between a premium shelf price and what it must pay farmers. **The catch is in the contracts:** it must buy
 all the eggs its farmers produce, whether or not it can sell them. Unsold eggs go to "breakers", who
@@ -21,7 +21,8 @@ turn them into liquid egg and pay very little.
 ## Customers
 
 * Whole Foods is about 20% of retail sales and Kroger about 12%. Kroger, Sprouts, Target, Walmart and others are the rest of a 24,500-store network.
-* About 10% of American households buy the brand.
+* About 10% of American households buy the brand (9.8% in the November 10-Q).
+* UNFI, the distributor that serves Whole Foods, was 20% of revenue in the September quarter.
 * **Loyal buyers stayed. Light buyers left.** Management says most of the lost volume went back to store-brand eggs those shoppers
   bought before bird flu. Some of 2024 and 2025's growth was borrowed from a shortage.
 
@@ -56,7 +57,9 @@ average of about $16.43 between January and the spring, then had to borrow.
 
 In its favour: sales grew from $107 million in 2018 to $759 million in 2025, it admitted the pricing mistake
 plainly, and it is halting work on the second plant. In May, five executives and six directors bought shares at about $8 to $9, mostly small amounts.
-Against that, founder Matt O'Hayer, who still owns about 6.5 million shares, has kept selling under a pre-arranged plan, near $20 in March and near $9.60 in November and December.
+Against that, founder Matt O'Hayer, who still owns about 6.5 million shares, left the board on 24 February 2026 and has kept selling under a pre-arranged plan, near $20 in March and near $9.60 in November and December.
+
+It cut about 12% of its remote staff in 2026. It is a public benefit corporation: directors must weigh farmers, staff and communities as well as shareholders, and a takeover paid in stock by a company that is not one needs two-thirds of all shares to vote yes. The board is staggered. Together these make a takeover rescue less likely.
 
 ## The money
 
@@ -67,7 +70,9 @@ Against that, founder Matt O'Hayer, who still owns about 6.5 million shares, has
 * **Paying the loan off early is expensive.** The lender must receive at least 1.3 times the $125 million in total. That makes a cheap refinancing or
   a takeover harder in the first years. Held for three years, ordinary interest covers most or all of it.
 * From August 2027 the bank line also requires profits to cover fixed charges 1.1 times.
-* A shareholder lawsuit over earlier statements is pending.
+* A shareholder lawsuit over earlier statements (filed 27 March 2026 in Texas) is pending, with a related derivative suit on hold.
+* **Shares:** 42.94 million on 3 November, plus 2.66 million options and restricted shares. The model keeps 44.5 million, roughly the count once the restricted shares vest; the S-8 filed in May registers another 2.2 million for future awards.
+* **The farmer payments are leases in the accounts.** The contracts that bind it to buy every egg are booked as operating leases ($79.9 million of variable lease cost in the September quarter alone). The "supply control" deals that pay farmers to produce less added $30.7 million of new lease obligations, and the 10-Q says "a portion of these costs are included in the future minimum lease payments": $15.1 million due in the rest of 2026 and $17.6 million in 2027. So part of the $35M to $45M is already a liability on the balance sheet, though not counted as debt. The model counts all of it as cash going out in year one, so nothing is missed and nothing is counted twice.
 
 ## The case for
 
@@ -108,7 +113,6 @@ The market may be right that recovery comes sooner. This is a bet on egg prices 
 ## What I don't know
 
 * How much Vital Farms pays a farmer per dozen. Without it, the margin forecast is a judgment.
-* How much of the farmer payments is already inside reported costs. I assumed most is extra cash.
+* ~~How much of the farmer payments is already inside reported costs.~~ Answered 30 December: they are lease payments, partly already on the balance sheet (see The money). They are still cash going out.
 * Year-end cash. I assumed about $60 million.
-* **Reading still to do, so this call is provisional:** I read the November and August loan and results announcements and the parts that matter here of the
-  November 10-Q and the 10-K. The loan agreements, the other 10-Qs, the proxy and the bylaws still need a full read.
+* **Reading still to do, so this call is provisional.** Read in full on 30 December: the February, May, June, August and November 8-Ks, the proxy supplement, the S-8, and the whole November 10-Q apart from its loan agreements. Still to read: the three loan agreements (about 1.7 million characters), the 10-K, the annual report, the proxy, the May and August 10-Qs, and the August bylaws. Nothing read so far changes the values.
