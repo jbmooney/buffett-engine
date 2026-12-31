@@ -21,6 +21,14 @@ Sleeves (each backed by a free, survivorship-free backtest on Sharadar 2017-2025
                 months before formation; $100M-$10B, >= $250k a day, price >= $2; 12 months; benchmark IWM.
                 results/self_tender.md: sealed 2021-24 +17.5%/yr vs IWM +0.9%, but only ~30 names and the
                 sealed years were seen twice. Forward record only, from January 2027 (backlog 48).
+  otc_netnet    "less picked-over ponds" (backlog 37): SEC-reporting US companies whose stock trades over the
+                counter (SEC company_tickers_exchange.json, exchange "OTC"), filing 10-Ks with US GAAP (a 10-K
+                within 15 months), priced below net current asset value (current assets - all liabilities);
+                no blank-check shells (SIC 6770), no business address outside the US (Chinese net-nets lost in
+                run_smallcap.py), no reverse split in 2 years, no burn that eats half the NCAV within a year;
+                price >= $0.10, market value >= $3M, >= $5k a day (positions would be $2-5k, the small-capacity
+                idea); the 20 cheapest by price/NCAV; 12 months; benchmark IWC; costs 5% a side under $100k/day.
+                UNTESTED: Sharadar has no OTC prices, so this is a forward record only, from January 2027.
 
 Free data only: EDGAR (index, filings, companyfacts, submissions), Yahoo prices. The list of companies to
 consider for cash_biotech and momentum_large comes from paper/shadows/universe.csv (Sharadar's ticker table,
@@ -55,6 +63,8 @@ SLEEVES = {
     "momentum_large": {"hold": 12, "bench": "SPY", "max": 30},
     # Company tenders for its own common shares (backlog 48, rule fixed 29-30 Dec 2026 from run_self_tender.py)
     "buyback_tender": {"hold": 12, "bench": "IWM", "max": 30, "start": "2027-01"},
+    # Over-the-counter net-nets (backlog 37, rule fixed 31 Dec 2026), untestable backwards: forward record only
+    "otc_netnet": {"hold": 12, "bench": "IWC", "max": 20, "start": "2027-01"},
     # 70% momentum top 30 (cap-weighted, bottom fifth by quality dropped), 20% biotechs below cash, 10% SPY
     "spy_barbell": {"hold": 12, "bench": "SPY", "max": 30, "start": "2027-01"},
     # Dormant panic sleeves (20-22 Dec 2026, run_panic.py / run_value_watchlist.py): a cohort forms only in a
@@ -171,6 +181,10 @@ def facts_asof(cik: int, d: pd.Timestamp) -> dict:
         "buybacks": last("us-gaap", ["PaymentsForRepurchaseOfCommonStock"], annual=True)[0],
         "issuance": last("us-gaap", ["ProceedsFromIssuanceOfCommonStock"], annual=True)[0],
         "assets": last("us-gaap", ["Assets"])[0],
+        "current_assets": last("us-gaap", ["AssetsCurrent"])[0],
+        "last_10k": max([pd.Timestamp(r["filed"]) for r in f.get("us-gaap", {}).get("Assets", {}).get("units", {})
+                         .get("USD", []) if r.get("form") == "10-K" and pd.Timestamp(r["filed"]) < d] or [None],
+                        key=lambda x: x or pd.Timestamp(0)),
         "gross_profit": last("us-gaap", ["GrossProfit"], annual=True)[0],
         "net_income": last("us-gaap", ["NetIncomeLoss"], annual=True)[0],
         "debt": np.nansum([last("us-gaap", ["LongTermDebt", "LongTermDebtNoncurrent"])[0],
@@ -329,6 +343,71 @@ def form_buyback_tender(d: pd.Timestamp) -> list[dict]:
     return rows[-SLEEVES["buyback_tender"]["max"]:]
 
 
+US_STATES = set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY "
+                "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR".split())
+
+
+def otc_list() -> pd.DataFrame:
+    """SEC's ticker list with exchanges (current; fine for a forward-only sleeve)."""
+    from buffett.freshness import HEADERS, _get, _sec_limiter
+    r = _get("https://www.sec.gov/files/company_tickers_exchange.json", _sec_limiter, HEADERS)
+    if r is None:
+        raise SystemExit("SEC ticker/exchange list not reachable")
+    j = r.json()
+    df = pd.DataFrame(j["data"], columns=j["fields"])
+    return df[df["exchange"] == "OTC"].drop_duplicates("cik")
+
+
+def company_profile(cik: int) -> dict:
+    from buffett.freshness import HEADERS, SUBMISSIONS_URL, _get, _sec_limiter
+    r = _get(SUBMISSIONS_URL.format(cik=int(cik)), _sec_limiter, HEADERS)
+    if r is None:
+        return {}
+    j = r.json()
+    addr = (j.get("addresses") or {}).get("business") or {}
+    return {"sic": str(j.get("sic") or ""), "state": addr.get("stateOrCountry") or ""}
+
+
+def form_otc_netnet(d: pd.Timestamp) -> list[dict]:
+    O = otc_list()
+    with ThreadPoolExecutor(6) as ex:
+        F = list(ex.map(lambda c: facts_asof(int(c), d), O["cik"]))
+    rows = []
+    for (cik, name, sym), f in zip(O[["cik", "name", "ticker"]].itertuples(index=False), F):
+        if not f.get("last_10k") or f["last_10k"] < d - pd.Timedelta(days=455):
+            continue
+        ncav = f.get("current_assets", np.nan) - f.get("liabilities", np.nan)
+        if not (np.isfinite(ncav) and ncav > 0 and np.isfinite(f["shares"]) and f["shares"] > 0):
+            continue
+        burn = max(-(f["ocf"] if np.isfinite(f["ocf"]) else 0.0), 0.0)
+        if burn > ncav / 2:
+            continue
+        rows.append({"cik": int(cik), "ticker": sym, "name": name, "f": f, "ncav": ncav})
+    out = []
+    for r in rows:
+        t = tape(r["ticker"], d)
+        if not t or t["close"] < 0.10 or t["dv"] < 5e3:
+            continue
+        shares, reverse = shares_now(r["f"], r["ticker"], d)
+        mcap = t["close"] * shares
+        if reverse or mcap < 3e6 or mcap >= r["ncav"]:
+            continue
+        out.append({**r, "dv": t["dv"], "mcap": mcap, "ratio": mcap / r["ncav"]})
+    out.sort(key=lambda r: r["ratio"])
+    picks = []
+    for r in out:
+        prof = company_profile(r["cik"])
+        if prof.get("sic") == "6770" or prof.get("state", "") not in US_STATES:
+            continue
+        picks.append({"ticker": r["ticker"], "cik": r["cik"], "dv": r["dv"],
+                      "why": f"OTC, {r['name']}: market value ${r['mcap'] / 1e6:,.1f}M vs net current assets "
+                             f"${r['ncav'] / 1e6:,.1f}M ({r['ratio']:.2f}x); last 10-K {r['f']['last_10k']:%Y-%m-%d}; "
+                             f"{prof.get('state')}, SIC {prof.get('sic')}"})
+        if len(picks) >= SLEEVES["otc_netnet"]["max"]:
+            break
+    return picks
+
+
 def large_caps(d: pd.Timestamp) -> list[dict]:
     """Large and mega caps worth at least $10B (momentum may be NaN for a short price history; the momentum
     sleeves drop those)."""
@@ -482,6 +561,7 @@ def form(d: pd.Timestamp) -> None:
                      ("cash_biotech_small", lambda: form_biotech(d, 5e4)),
                      ("momentum_large", lambda: form_momentum(d)),
                      ("buyback_tender", lambda: form_buyback_tender(d)),
+                     ("otc_netnet", lambda: form_otc_netnet(d)),
                      ("spy_barbell", lambda: form_barbell(d)),
                      ("panic_buyer", lambda: form_panic(d, jm=False)),
                      ("panic_buyer_jm", lambda: form_panic(d, jm=True)),
