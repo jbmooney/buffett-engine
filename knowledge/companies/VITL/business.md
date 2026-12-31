@@ -1,6 +1,6 @@
 # Vital Farms (VITL)
 
-Updated 30 December 2026 (reading pass; call unchanged). Price $9.35 (28 December close). Industry: [eggs](../../industries/eggs.md).
+Updated 31 December 2026 (reading pass; call unchanged). Price $9.35 (28 December close). Industry: [eggs](../../industries/eggs.md).
 
 ## In short
 
@@ -53,13 +53,15 @@ turn them into liquid egg and pay very little.
 ## Management's record
 
 Poor this year. It cut its forecast twice, the second time three months after repeating it. It bought 2.1 million shares at an
-average of about $16.43 between January and the spring, then had to borrow.
+average of about $16.43 in March and April ($35 million; 1.0 million at $19.97 in March, 1.1 million at $13.29 in April), then had to borrow. At $9.35 those shares are worth about $20 million, a loss of about $15 million. Cash and securities fell from $51.4 million at the end of March to $21.2 million at the end of June, before the loan.
+
+Its own 12-month spending estimates moved every quarter: the second plant $55-65 million (May), $55-80 million (August), $40-55 million (November); payments to farmers to produce less $35-50 million (May), then $35-45 million.
 
 In its favour: sales grew from $107 million in 2018 to $759 million in 2025, it admitted the pricing mistake
 plainly, and it is halting work on the second plant. In May, five executives and six directors bought shares at about $8 to $9, mostly small amounts.
 Against that, founder Matt O'Hayer, who still owns about 6.5 million shares, left the board on 24 February 2026 and has kept selling under a pre-arranged plan, near $20 in March and near $9.60 in November and December.
 
-It cut about 12% of its remote staff in 2026. It is a public benefit corporation: directors must weigh farmers, staff and communities as well as shareholders, and a takeover paid in stock by a company that is not one needs two-thirds of all shares to vote yes. The board is staggered. Together these make a takeover rescue less likely.
+It cut about 12% of its remote staff in 2026. The CEO set up a pre-arranged plan on 28 May 2026 to sell up to 575,669 shares by November 2027. In August the board rewrote the bylaws: stockholders cannot call special meetings, anyone nominating directors must disclose much more (including any bets on competitors) and their nominees must sit for a board interview, and changing the bylaws by a stockholder vote needs two-thirds of all shares. It is a public benefit corporation: directors must weigh farmers, staff and communities as well as shareholders, and a takeover paid in stock by a company that is not one needs two-thirds of all shares to vote yes. The board is staggered. Together these make a takeover rescue less likely.
 
 ## The money
 
@@ -115,4 +117,4 @@ The market may be right that recovery comes sooner. This is a bet on egg prices 
 * How much Vital Farms pays a farmer per dozen. Without it, the margin forecast is a judgment.
 * ~~How much of the farmer payments is already inside reported costs.~~ Answered 30 December: they are lease payments, partly already on the balance sheet (see The money). They are still cash going out.
 * Year-end cash. I assumed about $60 million.
-* **Reading still to do, so this call is provisional.** Read in full on 30 December: the February, May, June, August and November 8-Ks, the proxy supplement, the S-8, and the whole November 10-Q apart from its loan agreements. Still to read: the three loan agreements (about 1.7 million characters), the 10-K, the annual report, the proxy, the May and August 10-Qs, and the August bylaws. Nothing read so far changes the values.
+* **Reading still to do, so this call is provisional.** Read in full: the February, May, June, August and November 8-Ks, the proxy supplement, the S-8 and the whole November 10-Q apart from its loan agreements (30 December); the May and August 10-Qs and the August bylaws (31 December). Still to read: the three loan agreements (about 1.7 million characters), the 10-K, the annual report and the proxy. Nothing read so far changes the values.
