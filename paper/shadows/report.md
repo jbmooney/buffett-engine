@@ -6,25 +6,33 @@ Each monthly cohort: equal weight (spy_barbell: its stated weights), bought at t
 
 | Formed | Names | Return so far | Median name | Benchmark | Ahead | Finished |
 |---|---|---|---|---|---|---|
-| 2026-12-20 | 8 | -1.5% | -1.2% | +0.2% | no | no |
+| 2026-12-20 | 8 | -4.9% | -5.2% | -2.9% | no | no |
 
 ## cash_biotech (hold 12 months, vs XBI)
 
 | Formed | Names | Return so far | Median name | Benchmark | Ahead | Finished |
 |---|---|---|---|---|---|---|
-| 2026-12-20 | 11 | -4.5% | -5.1% | -0.6% | no | no |
+| 2026-12-20 | 11 | -7.0% | -6.1% | -3.9% | no | no |
 
 ## cash_biotech_small (hold 12 months, vs XBI)
 
 | Formed | Names | Return so far | Median name | Benchmark | Ahead | Finished |
 |---|---|---|---|---|---|---|
-| 2026-12-20 | 12 | -4.8% | -5.7% | -0.6% | no | no |
+| 2026-12-20 | 12 | -7.4% | -7.0% | -3.9% | no | no |
 
 ## momentum_large (hold 12 months, vs SPY)
 
 | Formed | Names | Return so far | Median name | Benchmark | Ahead | Finished |
 |---|---|---|---|---|---|---|
-| 2026-12-20 | 30 | -1.3% | -0.4% | +1.2% | no | no |
+| 2026-12-20 | 30 | -2.7% | -1.8% | -1.1% | no | no |
+
+## buyback_tender (hold 12 months, vs IWM)
+
+No cohort priced yet.
+
+## otc_netnet (hold 12 months, vs IWC)
+
+No cohort priced yet.
 
 ## spy_barbell (hold 12 months, vs SPY)
 
