@@ -1,0 +1,106 @@
+{
+ "sleeve": "cash_biotech_small",
+ "formed": "2027-01-01",
+ "hold_months": 12,
+ "benchmark": "XBI",
+ "picks": [
+  {
+   "ticker": "TENX",
+   "cik": 34956,
+   "dv": 1510814.9464515846,
+   "p_cash": 0.4473892653667195,
+   "why": "price 0.45x net cash, runway 35 months"
+  },
+  {
+   "ticker": "LENZ",
+   "cik": 1815776,
+   "dv": 1984035.5545584362,
+   "p_cash": 0.44918870509070097,
+   "why": "price 0.45x net cash, runway 33 months"
+  },
+  {
+   "ticker": "OKUR",
+   "cik": 1637715,
+   "dv": 759940.8050457636,
+   "p_cash": 0.5764853778418795,
+   "why": "price 0.58x net cash, runway 37 months"
+  },
+  {
+   "ticker": "ENGN",
+   "cik": 1980845,
+   "dv": 1275581.2254623573,
+   "p_cash": 0.5791469772834394,
+   "why": "price 0.58x net cash, runway 25 months"
+  },
+  {
+   "ticker": "XBIT",
+   "cik": 1626878,
+   "dv": 141472.33351071677,
+   "p_cash": 0.6128431007601942,
+   "why": "price 0.61x net cash, runway 30 months"
+  },
+  {
+   "ticker": "JANX",
+   "cik": 1817713,
+   "dv": 7813543.187192281,
+   "p_cash": 0.672988570524407,
+   "why": "price 0.67x net cash, runway 127 months"
+  },
+  {
+   "ticker": "IKT",
+   "cik": 1750149,
+   "dv": 1005212.9516808192,
+   "p_cash": 0.6934487326798366,
+   "why": "price 0.69x net cash, runway 133 months"
+  },
+  {
+   "ticker": "ARTV",
+   "cik": 1817241,
+   "dv": 5815798.350981872,
+   "p_cash": 0.7460431253759484,
+   "why": "price 0.75x net cash, runway 46 months"
+  },
+  {
+   "ticker": "RNA",
+   "cik": 2093101,
+   "dv": 1997668.5517756145,
+   "p_cash": 0.7863125577571587,
+   "why": "price 0.79x net cash, runway 999 months"
+  },
+  {
+   "ticker": "BIOA",
+   "cik": 1709941,
+   "dv": 7888561.964015961,
+   "p_cash": 0.8204531104282319,
+   "why": "price 0.82x net cash, runway 39 months"
+  },
+  {
+   "ticker": "BDTX",
+   "cik": 1701541,
+   "dv": 1142710.5700000126,
+   "p_cash": 0.8788255714906035,
+   "why": "price 0.88x net cash, runway 999 months"
+  },
+  {
+   "ticker": "KROS",
+   "cik": 1664710,
+   "dv": 3133918.58282725,
+   "p_cash": 0.8938265459283743,
+   "why": "price 0.89x net cash, runway 999 months"
+  },
+  {
+   "ticker": "QTTB",
+   "cik": 1661998,
+   "dv": 4627814.166854222,
+   "p_cash": 0.9189069208124628,
+   "why": "price 0.92x net cash, runway 100 months"
+  },
+  {
+   "ticker": "CTNM",
+   "cik": 1855175,
+   "dv": 2782275.6866423287,
+   "p_cash": 0.9223246061027572,
+   "why": "price 0.92x net cash, runway 51 months"
+  }
+ ]
+}

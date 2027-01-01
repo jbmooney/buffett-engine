@@ -1,0 +1,20 @@
+{
+ "sleeve": "buyback_tender",
+ "formed": "2027-01-01",
+ "hold_months": 12,
+ "benchmark": "IWM",
+ "picks": [
+  {
+   "ticker": "RWT",
+   "cik": 930236,
+   "dv": 10451816.33032004,
+   "why": "own tender offer (SC TO-I 0001104659-26-128773) filed 2026-11-17; cover: , Inc. (Name of Filing Person (Issuer)) Common Stock, par value $0.01 per share; market value $268M"
+  },
+  {
+   "ticker": "GTE",
+   "cik": 1273441,
+   "dv": 4915519.096031189,
+   "why": "own tender offer (SC TO-I 0001193125-26-503422) filed 2026-12-18; cover: ct Company (Issuer) and Filing Person (Offeror)) Common Stock, $0.001 par value; market value $348M"
+  }
+ ]
+}

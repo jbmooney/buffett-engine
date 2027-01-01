@@ -1,0 +1,360 @@
+{
+ "sleeve": "spy_barbell",
+ "formed": "2027-01-01",
+ "hold_months": 12,
+ "benchmark": "SPY",
+ "picks": [
+  {
+   "ticker": "SNDK",
+   "cik": 2023554,
+   "dv": 9401303878.495941,
+   "part": "momentum",
+   "weight": 0.017900752555944754,
+   "why": "12-1 month return +213%, quality pct 97%"
+  },
+  {
+   "ticker": "DELL",
+   "cik": 1571996,
+   "dv": 2765134241.358032,
+   "part": "momentum",
+   "weight": 0.04235915029940739,
+   "why": "12-1 month return +179%, quality pct 45%"
+  },
+  {
+   "ticker": "MU",
+   "cik": 723125,
+   "dv": 27088289493.668823,
+   "part": "momentum",
+   "weight": 0.14433730460342004,
+   "why": "12-1 month return +150%, quality pct 90%"
+  },
+  {
+   "ticker": "MPC",
+   "cik": 1510295,
+   "dv": 915704749.7658285,
+   "part": "momentum",
+   "weight": 0.019378333763467856,
+   "why": "12-1 month return +135%, quality pct 47%"
+  },
+  {
+   "ticker": "GKOS",
+   "cik": 1192448,
+   "dv": 295107208.53449506,
+   "part": "momentum",
+   "weight": 0.003035763928885045,
+   "why": "12-1 month return +132%, quality pct 36%"
+  },
+  {
+   "ticker": "AMD",
+   "cik": 2488,
+   "dv": 13310685892.963968,
+   "part": "momentum",
+   "weight": 0.14358792421267047,
+   "why": "12-1 month return +115%, quality pct 50%"
+  },
+  {
+   "ticker": "STX",
+   "cik": 1137789,
+   "dv": 2104001395.3364055,
+   "part": "momentum",
+   "weight": 0.02585349441637955,
+   "why": "12-1 month return +113%, quality pct 74%"
+  },
+  {
+   "ticker": "SN",
+   "cik": 1957132,
+   "dv": 555566895.526123,
+   "part": "momentum",
+   "weight": 0.006340930135924442,
+   "why": "12-1 month return +111%, quality pct 87%"
+  },
+  {
+   "ticker": "DINO",
+   "cik": 1915657,
+   "dv": 195169523.53686014,
+   "part": "momentum",
+   "weight": 0.002887626135360808,
+   "why": "12-1 month return +105%, quality pct 41%"
+  },
+  {
+   "ticker": "PSX",
+   "cik": 1534701,
+   "dv": 791183431.2654114,
+   "part": "momentum",
+   "weight": 0.01905927336668767,
+   "why": "12-1 month return +99%, quality pct 52%"
+  },
+  {
+   "ticker": "APA",
+   "cik": 1841666,
+   "dv": 223506582.72561392,
+   "part": "momentum",
+   "weight": 0.0026875796351803973,
+   "why": "12-1 month return +98%, quality pct 61%"
+  },
+  {
+   "ticker": "HPE",
+   "cik": 1645590,
+   "dv": 853864325.1938757,
+   "part": "momentum",
+   "weight": 0.012006477417490637,
+   "why": "12-1 month return +96%, quality pct 52%"
+  },
+  {
+   "ticker": "CRWD",
+   "cik": 1535527,
+   "dv": 2925921287.3079934,
+   "part": "momentum",
+   "weight": 0.052153157328635937,
+   "why": "12-1 month return +96%, quality pct 37%"
+  },
+  {
+   "ticker": "WDC",
+   "cik": 106040,
+   "dv": 2071565365.694275,
+   "part": "momentum",
+   "weight": 0.024316777793909148,
+   "why": "12-1 month return +92%, quality pct 94%"
+  },
+  {
+   "ticker": "ALKS",
+   "cik": 1520262,
+   "dv": 131395689.51109569,
+   "part": "momentum",
+   "weight": 0.0020514263551247606,
+   "why": "12-1 month return +83%, quality pct 53%"
+  },
+  {
+   "ticker": "RPRX",
+   "cik": 1802768,
+   "dv": 255121867.52187094,
+   "part": "momentum",
+   "weight": 0.00487810138482444,
+   "why": "12-1 month return +82%, quality pct 47%"
+  },
+  {
+   "ticker": "TGT",
+   "cik": 27419,
+   "dv": 722766752.8418986,
+   "part": "momentum",
+   "weight": 0.013339286272767868,
+   "why": "12-1 month return +82%, quality pct 46%"
+  },
+  {
+   "ticker": "FTNT",
+   "cik": 1262039,
+   "dv": 1026576402.1378073,
+   "part": "momentum",
+   "weight": 0.02946997091425759,
+   "why": "12-1 month return +81%, quality pct 90%"
+  },
+  {
+   "ticker": "ENTG",
+   "cik": 1101302,
+   "dv": 442261811.7412567,
+   "part": "momentum",
+   "weight": 0.004000020585626186,
+   "why": "12-1 month return +80%, quality pct 39%"
+  },
+  {
+   "ticker": "MRVL",
+   "cik": 1835632,
+   "dv": 3767984362.1269736,
+   "part": "momentum",
+   "weight": 0.02564223474564918,
+   "why": "12-1 month return +77%, quality pct 59%"
+  },
+  {
+   "ticker": "BTSG",
+   "cik": 1865782,
+   "dv": 199146729.81033325,
+   "part": "momentum",
+   "weight": 0.0025008659708799213,
+   "why": "12-1 month return +76%, quality pct 48%"
+  },
+  {
+   "ticker": "FROG",
+   "cik": 1800667,
+   "dv": 285650702.1895854,
+   "part": "momentum",
+   "weight": 0.002917548945172725,
+   "why": "12-1 month return +73%, quality pct 34%"
+  },
+  {
+   "ticker": "TXN",
+   "cik": 97476,
+   "dv": 2142999053.2226562,
+   "part": "momentum",
+   "weight": 0.048651278112907814,
+   "why": "12-1 month return +72%, quality pct 78%"
+  },
+  {
+   "ticker": "SIRI",
+   "cik": 908937,
+   "dv": 114922285.48957825,
+   "part": "momentum",
+   "weight": 0.002090818138570942,
+   "why": "12-1 month return +70%, quality pct 41%"
+  },
+  {
+   "ticker": "NTAP",
+   "cik": 1002047,
+   "dv": 349778249.55790204,
+   "part": "momentum",
+   "weight": 0.007424263547403158,
+   "why": "12-1 month return +68%, quality pct 84%"
+  },
+  {
+   "ticker": "ATI",
+   "cik": 1018963,
+   "dv": 318598698.89475507,
+   "part": "momentum",
+   "weight": 0.0054862352863315035,
+   "why": "12-1 month return +67%, quality pct 59%"
+  },
+  {
+   "ticker": "GNRC",
+   "cik": 1474735,
+   "dv": 211121027.3524475,
+   "part": "momentum",
+   "weight": 0.0026088439959903948,
+   "why": "12-1 month return +67%, quality pct 48%"
+  },
+  {
+   "ticker": "LNG",
+   "cik": 3570,
+   "dv": 1219696405.5284626,
+   "part": "momentum",
+   "weight": 0.011951782358452661,
+   "why": "12-1 month return +67%, quality pct 65%"
+  },
+  {
+   "ticker": "TRGP",
+   "cik": 1389170,
+   "dv": 397543101.5042114,
+   "part": "momentum",
+   "weight": 0.01253862947842249,
+   "why": "12-1 month return +65%, quality pct 37%"
+  },
+  {
+   "ticker": "P",
+   "cik": 1474432,
+   "dv": 346823788.9362335,
+   "part": "momentum",
+   "weight": 0.008544148314254313,
+   "why": "12-1 month return +64%, quality pct 63%"
+  },
+  {
+   "ticker": "TENX",
+   "cik": 34956,
+   "dv": 1510814.9464515846,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.45x net cash, runway 35 months"
+  },
+  {
+   "ticker": "LENZ",
+   "cik": 1815776,
+   "dv": 1984035.5545584362,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.45x net cash, runway 33 months"
+  },
+  {
+   "ticker": "OKUR",
+   "cik": 1637715,
+   "dv": 759940.8050457636,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.58x net cash, runway 37 months"
+  },
+  {
+   "ticker": "ENGN",
+   "cik": 1980845,
+   "dv": 1275581.2254623573,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.58x net cash, runway 25 months"
+  },
+  {
+   "ticker": "JANX",
+   "cik": 1817713,
+   "dv": 7813543.187192281,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.67x net cash, runway 127 months"
+  },
+  {
+   "ticker": "IKT",
+   "cik": 1750149,
+   "dv": 1005212.9516808192,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.69x net cash, runway 133 months"
+  },
+  {
+   "ticker": "ARTV",
+   "cik": 1817241,
+   "dv": 5815798.350981872,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.75x net cash, runway 46 months"
+  },
+  {
+   "ticker": "RNA",
+   "cik": 2093101,
+   "dv": 1997668.5517756145,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.79x net cash, runway 999 months"
+  },
+  {
+   "ticker": "BIOA",
+   "cik": 1709941,
+   "dv": 7888561.964015961,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.82x net cash, runway 39 months"
+  },
+  {
+   "ticker": "BDTX",
+   "cik": 1701541,
+   "dv": 1142710.5700000126,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.88x net cash, runway 999 months"
+  },
+  {
+   "ticker": "KROS",
+   "cik": 1664710,
+   "dv": 3133918.58282725,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.89x net cash, runway 999 months"
+  },
+  {
+   "ticker": "QTTB",
+   "cik": 1661998,
+   "dv": 4627814.166854222,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.92x net cash, runway 100 months"
+  },
+  {
+   "ticker": "CTNM",
+   "cik": 1855175,
+   "dv": 2782275.6866423287,
+   "part": "biotech",
+   "weight": 0.015384615384615385,
+   "why": "price 0.92x net cash, runway 51 months"
+  },
+  {
+   "ticker": "SPY",
+   "cik": 0,
+   "dv": 10000000000.0,
+   "part": "spy",
+   "weight": 0.1,
+   "why": "index ballast"
+  }
+ ]
+}

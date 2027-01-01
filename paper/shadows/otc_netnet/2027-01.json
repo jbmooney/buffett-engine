@@ -1,0 +1,20 @@
+{
+ "sleeve": "otc_netnet",
+ "formed": "2027-01-01",
+ "hold_months": 12,
+ "benchmark": "IWC",
+ "picks": [
+  {
+   "ticker": "SNFI",
+   "cik": 1759546,
+   "dv": 25107.433304786682,
+   "why": "OTC, Stark Novus Financial Inc.: market value $22.1M vs net current assets $27.0M (0.82x); last 10-K 2026-03-26; NY, SIC 3711"
+  },
+  {
+   "ticker": "MAPS",
+   "cik": 1779474,
+   "dv": 75297.94659748673,
+   "why": "OTC, WM TECHNOLOGY, INC.: market value $24.6M vs net current assets $29.3M (0.84x); last 10-K 2026-03-12; CA, SIC 7372"
+  }
+ ]
+}
