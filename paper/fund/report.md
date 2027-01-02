@@ -1,52 +1,41 @@
-# Buffett Engine Fund (paper): week ending 2026-12-24
+# Buffett Engine Fund (paper): week ending 2026-12-31
 
-Started with $100,000 on 2026-12-21; runs to 2029-12-20 (trading day 4).
+Started with $100,000 on 2026-12-21; runs to 2029-12-20 (trading day 8).
 
-**Value $100,197**: +0.6% this week, +0.2% since the start.
+**Value $97,574**: -2.6% this week, -2.4% since the start.
 
 | | This week | Since start | Worst drop |
 |---|---|---|---|
-| **Fund** | +0.6% | +0.2% | -0.6% |
-| Same fund, idle money in T-bills | -0.1% | -0.5% | -0.8% |
-| SPY | +1.2% | +1.2% | -0.4% |
-| IWM | +0.2% | +0.2% | -0.8% |
-| IWC | -0.1% | -0.1% | -0.8% |
-| BRK-B | +1.7% | +1.7% | +0.0% |
-| SPY + T-bills, same idle share | +0.5% | +0.5% | -0.1% |
-| IWM + T-bills, same idle share | +0.1% | +0.1% | -0.3% |
-| T-bills (BIL) | +0.1% | +0.1% | +0.0% |
+| **Fund** | -2.6% | -2.4% | -2.8% |
+| Same fund, idle money in T-bills | -1.0% | -1.5% | -1.3% |
+| SPY | -2.3% | -1.1% | -2.3% |
+| IWM | -3.0% | -2.9% | -3.0% |
+| IWC | -3.5% | -3.5% | -3.5% |
+| BRK-B | -0.1% | +1.6% | -0.7% |
+| SPY + T-bills, same idle share | -0.6% | -0.1% | -0.6% |
+| IWM + T-bills, same idle share | -0.9% | -0.8% | -0.9% |
+| T-bills (BIL) | +0.1% | +0.2% | +0.0% |
 
-Benchmarks are $100,000 bought the same day. The fund holds 60% of its money outside picks, in SPY ($60,412).
+Benchmarks are $100,000 bought the same day. The fund holds 70% of its money outside picks, in SPY ($68,421).
 
 ## Each part of the engine
 
 | Source | Invested now | Return on money it used | Following |
 |---|---|---|---|
-| Small-cap deep read | $39,785 | -1.1% | picks_smallcap_2026-12-17.json |
+| Small-cap deep read | $29,152 | -3.7% | picks_smallcap_2026-12-17.json |
 | Partnership (generals, workouts, hidden assets) | $0 | nothing bought yet | no picks file yet |
 
 ## Holdings
 
 | Holding | Source | Kind | Value | Weight | Return | Sell at | Price now |
 |---|---|---|---|---|---|---|---|
-| FRPH | smallcap | general | $10,066 | 10% | +0.9% | 29.20 | 17.40 |
-| BL | smallcap | general | $10,029 | 10% | +0.6% | 40.00 | 26.51 |
-| SAFE | smallcap | general | $9,869 | 10% | -1.3% | 16.40 | 8.62 |
-| EGAN | smallcap | general | $9,821 | 10% | -1.7% | 6.40 | 4.66 |
+| FRPH | smallcap | general | $10,020 | 10% | +0.4% | 29.20 | 17.32 |
+| BL | smallcap | general | $9,825 | 10% | -1.4% | 40.00 | 25.97 |
+| SAFE | smallcap | general | $9,308 | 10% | -6.9% | 16.06 | 7.96 |
 
 ## Trades this week
 
-- 2026-12-21 buy SAFE (smallcap) $9,995 at 8.73: smallcap-2026-12-17: general, target 10.0% of the fund
-- 2026-12-21 buy EGAN (smallcap) $9,989 at 4.74: smallcap-2026-12-17: general, target 10.0% of the fund
-- 2026-12-21 buy FRPH (smallcap) $9,979 at 17.25: smallcap-2026-12-17: general, target 10.0% of the fund
-- 2026-12-21 buy BL (smallcap) $9,969 at 26.35: smallcap-2026-12-17: general, target 10.0% of the fund
-
-## Waiting on a check of the newest filings (v1.4 rule)
-
-- BL: value not re-checked (no SEC CIK for the symbol, so its newest filings cannot be checked); no value-based sale until it is
-- EGAN: value not re-checked (no SEC CIK for the symbol, so its newest filings cannot be checked); no value-based sale until it is
-- FRPH: value not re-checked (no SEC CIK for the symbol, so its newest filings cannot be checked); no value-based sale until it is
-- SAFE: value not re-checked (no SEC CIK for the symbol, so its newest filings cannot be checked); no value-based sale until it is
+- 2026-12-28 sell EGAN (smallcap) $9,779 at 4.64: review: Thesis broken (weekly review 26 Dec 2026): the pick's value rested on margins rising to about 9%, but eGain guides fiscal 2027 to a GAAP net loss of $2-3M and an adjusted EBITDA margin of 1-2% on revenue down 5-7% (8-K 2026-09-03, edgar/data/1066194/0001066194-26-000014.txt), and the Q1 FY27 10-Q (2026-11-13) shows revenue down 7% and the legacy business shrinking about 25%. Re-checked low value $4.10 is below the $4.74 paid. Both filings read in full. Sell at the next close.
 
 ## Orders for next week
 
@@ -54,7 +43,6 @@ Benchmarks are $100,000 bought the same day. The fund holds 60% of its money out
 
 ## New SEC filings by holdings (last 8 days)
 
-- SAFE (smallcap): 2 insider forms (3/4/144)
-- BL (smallcap): SCHEDULE 13D/A filed 2026-12-22 https://www.sec.gov/Archives/edgar/data/1666134/0001213900-26-132042.txt
+- None.
 
-Costs paid so far: $300 on stock trades, $70 moving money in and out of SPY. Paper money; not advice.
+Costs paid so far: $495 on stock trades, $75 moving money in and out of SPY. Paper money; not advice.
