@@ -29,6 +29,8 @@ Sleeves (each backed by a free, survivorship-free backtest on Sharadar 2017-2025
                 price >= $0.10, market value >= $3M, >= $5k a day (positions would be $2-5k, the small-capacity
                 idea); the 20 cheapest by price/NCAV; 12 months; benchmark IWC; costs 5% a side under $100k/day.
                 UNTESTED: Sharadar has no OTC prices, so this is a forward record only, from January 2027.
+                From February 2027 it also skips companies with a Form 25 or Form 15 in the past two years
+                (going dark; found when MAPS, in the January cohort, said it will stop reporting).
 
 Free data only: EDGAR (index, filings, companyfacts, submissions), Yahoo prices. The list of companies to
 consider for cash_biotech and momentum_large comes from paper/shadows/universe.csv (Sharadar's ticker table,
@@ -368,6 +370,22 @@ def company_profile(cik: int) -> dict:
     return {"sic": str(j.get("sic") or ""), "state": addr.get("stateOrCountry") or ""}
 
 
+DARK_FORMS = ("25", "25-NSE", "15-12B", "15-12G", "15-15D", "15F-12B", "15F-12G", "15F-15D")
+
+
+def going_dark(cik: int, d: pd.Timestamp) -> bool:
+    """A delisting notice (Form 25) or a notice that SEC reporting stops (Form 15) in the two years before d.
+    Added 2 Jan 2027 after MAPS, picked for the first otc_netnet cohort, said it will file a Form 15 in January 2027:
+    a company about to stop reporting can't be followed, which the sleeve's 'SEC-reporting' rule meant to require.
+    Fix applies from the February 2027 cohort; the January cohort is kept as formed (add-only)."""
+    from buffett import freshness
+    f = freshness.filings(int(cik))
+    if f is None:
+        return True          # can't check, so don't pick
+    f = f[(f["filed"] < d) & (f["filed"] >= d - pd.Timedelta(days=730))]
+    return bool(f["form"].isin(DARK_FORMS).any())
+
+
 def form_otc_netnet(d: pd.Timestamp) -> list[dict]:
     O = otc_list()
     with ThreadPoolExecutor(6) as ex:
@@ -398,6 +416,8 @@ def form_otc_netnet(d: pd.Timestamp) -> list[dict]:
     for r in out:
         prof = company_profile(r["cik"])
         if prof.get("sic") == "6770" or prof.get("state", "") not in US_STATES:
+            continue
+        if going_dark(r["cik"], d):
             continue
         picks.append({"ticker": r["ticker"], "cik": r["cik"], "dv": r["dv"],
                       "why": f"OTC, {r['name']}: market value ${r['mcap'] / 1e6:,.1f}M vs net current assets "
